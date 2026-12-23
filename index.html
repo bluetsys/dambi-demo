@@ -1,125 +1,899 @@
-<!doctype html><html lang="ko"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>dambi · 성능 테스트 결과</title>
-<style>
-body{background:#f1f5f8;color:#172943;font:16px/1.65 "Malgun Gothic",sans-serif;margin:0 auto;padding:24px;max-width:1120px}
-article,section,nav{background:white;border:1px solid #dae3ed;border-radius:12px;padding:18px;margin:14px 0}
-nav{position:sticky;top:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 4px 12px #1329420d}
-input,select{padding:9px;font:inherit;border:1px solid #b7c7d2;border-radius:6px;min-width:0}input{flex:1}
-section{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
-td,th{padding:9px;text-align:right;border-bottom:1px solid #e1e8ee}#scores tr:first-child,thead{background:#1a3556;color:white}
-#scores td:nth-child(3),th:first-child{text-align:left;font-weight:bold}h3,h1{margin:0 0 12px}small,b{color:#09695e}
-.machine{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between}
-.machine b{display:block;font-size:14px}.scroll{overflow-x:auto;margin:12px 0}
-#speed tbody tr:first-child{background:#e0f5ed;color:#085946;font-weight:bold}
-#speed p{margin:0;font-size:14px}section small{display:block;margin-top:10px}
-article div{display:grid;grid-template-columns:135px 1fr;padding:8px;border-top:1px solid #edf1f4;overflow-wrap:anywhere}
-.ref,.best{background:#e0f5ed;color:#085946;font-weight:bold}p{color:#455a70}
-header{padding:26px 30px;background:#fff;border:1px solid #dae3ed;border-radius:14px;word-break:keep-all}
-header h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.04em}header h1 strong{color:#087568}
-header p{margin:6px 0 0}header h2{margin:0;font-size:18px}
-.run{display:flex;flex-wrap:wrap;gap:6px 28px;padding:10px 14px;margin-bottom:16px;background:#e9f6f3;border-radius:8px;font-variant-numeric:tabular-nums}
-.run b{margin-right:10px}.origin{border-top:1px solid #dae3ed;padding-top:14px;margin-top:18px}.origin a{color:#09695e}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:22px}
-.steps div{border-top:2px solid #b8dcd6;padding-top:12px}.steps b{margin-right:7px}
-.steps p{font-size:15px}.steps em{color:#0a625a;font-style:normal;font-weight:bold}
-.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
-.chart{background:#f8fafc;border:1px solid #dee7ef;border-radius:10px;padding:16px;min-width:0}
-.chart label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:bold}
-.chart select{font-size:14px;padding:5px 8px;max-width:100%;color:#193b53;background:white;cursor:pointer}
-.chart small{margin:5px 0 12px;color:#50677e;font-size:13px}
-.barrow{display:grid;grid-template-columns:75px minmax(0,1fr) 82px;gap:8px;align-items:center;font-size:14px;min-height:32px;font-variant-numeric:tabular-nums}
-.barrow strong{text-align:right;font-weight:600}.track{background:#e2eaf2;height:13px;border-radius:4px;overflow:hidden}
-.track i{display:block;height:100%;border-radius:4px;background:#577da4}
-.barrow.ours{font-weight:bold;color:#006758}.ours .track i{background:#098571}
-.barrow.na{color:#637386}.na .track{background:none}
-@media(max-width:880px){.charts{grid-template-columns:1fr}.chart{padding:12px}.barrow{grid-template-columns:65px minmax(0,1fr) 72px;gap:5px;font-size:13px}}
-@media(max-width:760px){body{padding:8px}article div,.steps{grid-template-columns:1fr}nav{padding:8px}header{padding:18px}.steps{gap:14px}}
-</style>
-<header>
-<h1><strong>dambi</strong> 한국어 형태소 분석 성능 테스트</h1>
-<div class="run"><span><b>테스트 시작 일시</b><time datetime="2026-12-23T11:29:36+09:00">2026년 12월 23일 11:29:36 (한국시간)</time></span><span><b>전체 테스트 소요 시간</b>16.06초</span></div>
-<p><b>dambi</b>는 지금 C++로 개발하고 있는 한국어 형태소 분석기입니다. ‘나는 새를 본다’에서 ‘나는’은 대명사 ‘나’에 조사 ‘는’이 붙은 말입니다. ‘하늘을 나는 새’에서는 동사 ‘날다’의 어간 ‘날’에 어미 ‘는’이 붙으면서 ‘ㄹ’이 탈락합니다. dambi가 이런 차이를 구별하도록 사전과 분석 규칙을 다듬고 있습니다.</p>
-<div class="steps">
-<div><h2><b>01</b>사전을 만듭니다</h2><p>표준국어대사전, 우리말샘, 한국어기초사전에서 표제어와 활용형을 모읍니다. 여기에 인명과 지명, 상호명과 제품명을 더하고, 빠르게 검색할 수 있도록 바이너리 사전으로 변환합니다.</p></div>
-<div><h2><b>02</b>어절을 분석합니다</h2><p>사전과 규칙을 함께 적용해 ‘설치합니다’를 <em>설치</em>(명사), <em>하</em>(동사 파생 접미사), <em>ㅂ니다</em>(종결 어미)로 나눕니다. ‘나는’처럼 여러 해석이 가능한 표현은 앞뒤 어절도 살펴봅니다.</p></div>
-<div><h2><b>03</b>틀린 분석을 고칩니다</h2><p>같은 문장을 dambi, MeCab, Kiwi, Okt, Komoran으로 분석하고 결과가 다른 부분을 직접 살펴봅니다. 놓친 단어는 사전에 보완하고, 반복되는 오류는 규칙을 고친 뒤 기존 예문도 다시 검사합니다.</p></div>
-</div>
-<p class="origin"><b>테스트를 만든 과정</b>　<a href="https://github.com/bab2min/kiwipiepy/tree/bfd22dc84ea73482238c3fb121c1dc711ad43e70/benchmark/sentence_split">Kiwi의 문장 분리 벤치마크</a>에서 테스트 데이터와 평가 절차를 가져와 한국어 형태소 분석에 맞게 테스트 코드를 다시 작성했습니다. 다섯 분석기에 같은 문장을 입력해 형태소와 품사, 처리 속도를 비교합니다. 분석 품질은 별도로 작성한 참조 예문으로 채점합니다.</p>
-</header>
-<h2>개발 및 테스트 환경</h2>
-<section class="machine"><div><b>CPU</b>13th Gen Intel(R) Core(TM) i9-13900K · 24코어 32스레드</div><div><b>RAM</b>128 GB (32 GB × 4)</div><div><b>실행 환경</b>Microsoft Windows 11 Pro · Python 3.12.16</div></section>
-<h2>형태소 분석 성능 테스트</h2>
-<section id="speed">
-<b>1,223문장 · 13,495어절</b>
-<div class="charts">
-<div class="chart"><label>처리량<select id="throughput"><option value="3">초당 문장 수</option><option value="4">초당 어절 수</option></select></label>
-<small>높을수록 빠릅니다.</small><div id="rates" aria-live="polite"></div></div>
-<div class="chart"><label>처리 시간<select id="duration"><option value="6">P99 (ms)</option><option value="5">P95 (ms)</option><option value="1">초기화 (ms)</option><option value="2">전체 분석 (ms)</option></select></label>
-<small>낮을수록 빠릅니다.</small><div id="times" aria-live="polite"></div></div>
-</div>
-<div class="scroll"><table aria-label="분석기별 처리 속도와 지연 시간">
-<thead><tr><th>분석기</th><th>초기화(ms)</th><th>전체 분석(ms)</th><th>문장/초</th><th>어절/초</th><th>P95(ms)</th><th>P99(ms)</th></tr></thead>
-<tbody><tr><th scope="row">dambi</th><td>0.43</td><td>42.22</td><td>28,969</td><td>319,657</td><td>0.1152</td><td>0.2547</td></tr><tr><th scope="row">MeCab</th><td>0.62</td><td>162.95</td><td>7,506</td><td>82,819</td><td>0.3012</td><td>0.4793</td></tr><tr><th scope="row">Komoran</th><td>1,036.13</td><td>456.36</td><td>2,680</td><td>29,571</td><td>0.9550</td><td>1.6517</td></tr><tr><th scope="row">Kiwi</th><td>1,355.63</td><td>460.88</td><td>2,654</td><td>29,281</td><td>0.8902</td><td>1.4224</td></tr><tr><th scope="row">Okt</th><td>1,416.54</td><td>803.69</td><td>1,522</td><td>16,791</td><td>1.7630</td><td>3.8039</td></tr></tbody></table></div>
-<p>각 분석기에 같은 문장을 한 번에 한 문장씩 입력했습니다. 초기화에는 첫 예열을 포함했습니다. dambi는 C++ 내부에서, 나머지는 Python 호출과 결과 변환을 포함해 측정했습니다.</p>
-<p>P95와 P99는 문장별 처리 시간의 95·99백분위수입니다.</p>
-</section>
-<h2>형태소 분석 결과 비교</h2>
-<nav><b>참조 예문 유형</b><select aria-label="문장 유형"><option>전체</option><option>조사</option><option>고유명사</option><option>용언 활용</option><option>문맥</option><option>실용 문장</option></select></nav>
-<section id="scores">
-<div class="charts">
-<div class="chart"><label>분석 품질<select id="accuracy"><option value="4">형태+공통 품사 F1</option><option value="3">형태 F1</option><option value="7">문장 일치율</option></select></label>
-<small>0~100% · 높을수록 참조 분석과 가깝습니다.</small><div id="qualityBars" aria-live="polite"></div></div>
-<div class="chart"><label>명사 추출<select id="nouns"><option value="5">명사 F1</option><option value="6">고유명사 F1</option></select></label>
-<small>0~100% · 평가할 수 없는 항목은 —로 표시합니다.</small><div id="nounBars" aria-live="polite"></div></div>
-</div>
-<div class="scroll"><table><tr data-group="유형"><td>유형</td><td>문장 수</td><td>분석기</td><td>형태 F1</td><td>형태+공통 품사 F1</td><td>명사 F1</td><td>고유명사 F1</td><td>문장 일치율</td></tr><tr data-group="전체"><td>전체</td><td>40</td><td>dambi</td><td>99.36%</td><td>98.93%</td><td>100.00%</td><td>94.74%</td><td>95.00%</td></tr><tr data-group="전체"><td>전체</td><td>40</td><td>MeCab</td><td>82.51%</td><td>80.27%</td><td>98.46%</td><td>100.00%</td><td>30.00%</td></tr><tr data-group="전체"><td>전체</td><td>40</td><td>Kiwi</td><td>96.58%</td><td>96.58%</td><td>100.00%</td><td>100.00%</td><td>80.00%</td></tr><tr data-group="전체"><td>전체</td><td>40</td><td>Okt</td><td>61.43%</td><td>56.02%</td><td>85.29%</td><td>—</td><td>7.50%</td></tr><tr data-group="전체"><td>전체</td><td>40</td><td>Komoran</td><td>95.93%</td><td>92.93%</td><td>93.85%</td><td>72.00%</td><td>72.50%</td></tr><tr data-group="조사"><td>조사</td><td>8</td><td>dambi</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>—</td><td>100.00%</td></tr><tr data-group="조사"><td>조사</td><td>8</td><td>MeCab</td><td>87.50%</td><td>87.50%</td><td>100.00%</td><td>—</td><td>50.00%</td></tr><tr data-group="조사"><td>조사</td><td>8</td><td>Kiwi</td><td>96.00%</td><td>96.00%</td><td>100.00%</td><td>—</td><td>75.00%</td></tr><tr data-group="조사"><td>조사</td><td>8</td><td>Okt</td><td>71.11%</td><td>68.89%</td><td>90.91%</td><td>—</td><td>12.50%</td></tr><tr data-group="조사"><td>조사</td><td>8</td><td>Komoran</td><td>96.97%</td><td>96.97%</td><td>93.33%</td><td>0.00%</td><td>87.50%</td></tr><tr data-group="고유명사"><td>고유명사</td><td>8</td><td>dambi</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>94.74%</td><td>100.00%</td></tr><tr data-group="고유명사"><td>고유명사</td><td>8</td><td>MeCab</td><td>86.36%</td><td>86.36%</td><td>100.00%</td><td>100.00%</td><td>50.00%</td></tr><tr data-group="고유명사"><td>고유명사</td><td>8</td><td>Kiwi</td><td>97.83%</td><td>97.83%</td><td>100.00%</td><td>100.00%</td><td>87.50%</td></tr><tr data-group="고유명사"><td>고유명사</td><td>8</td><td>Okt</td><td>64.20%</td><td>64.20%</td><td>90.32%</td><td>—</td><td>25.00%</td></tr><tr data-group="고유명사"><td>고유명사</td><td>8</td><td>Komoran</td><td>96.77%</td><td>92.47%</td><td>90.91%</td><td>81.82%</td><td>75.00%</td></tr><tr data-group="용언 활용"><td>용언 활용</td><td>8</td><td>dambi</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>—</td><td>100.00%</td></tr><tr data-group="용언 활용"><td>용언 활용</td><td>8</td><td>MeCab</td><td>66.67%</td><td>66.67%</td><td>100.00%</td><td>—</td><td>12.50%</td></tr><tr data-group="용언 활용"><td>용언 활용</td><td>8</td><td>Kiwi</td><td>94.87%</td><td>94.87%</td><td>100.00%</td><td>—</td><td>75.00%</td></tr><tr data-group="용언 활용"><td>용언 활용</td><td>8</td><td>Okt</td><td>49.23%</td><td>49.23%</td><td>94.12%</td><td>—</td><td>0.00%</td></tr><tr data-group="용언 활용"><td>용언 활용</td><td>8</td><td>Komoran</td><td>97.44%</td><td>97.44%</td><td>100.00%</td><td>—</td><td>87.50%</td></tr><tr data-group="문맥"><td>문맥</td><td>8</td><td>dambi</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>—</td><td>100.00%</td></tr><tr data-group="문맥"><td>문맥</td><td>8</td><td>MeCab</td><td>86.05%</td><td>81.40%</td><td>100.00%</td><td>—</td><td>37.50%</td></tr><tr data-group="문맥"><td>문맥</td><td>8</td><td>Kiwi</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>—</td><td>100.00%</td></tr><tr data-group="문맥"><td>문맥</td><td>8</td><td>Okt</td><td>67.50%</td><td>47.50%</td><td>69.23%</td><td>—</td><td>0.00%</td></tr><tr data-group="문맥"><td>문맥</td><td>8</td><td>Komoran</td><td>96.63%</td><td>89.89%</td><td>94.74%</td><td>0.00%</td><td>62.50%</td></tr><tr data-group="실용 문장"><td>실용 문장</td><td>8</td><td>dambi</td><td>97.25%</td><td>95.41%</td><td>100.00%</td><td>—</td><td>75.00%</td></tr><tr data-group="실용 문장"><td>실용 문장</td><td>8</td><td>MeCab</td><td>82.69%</td><td>76.92%</td><td>93.75%</td><td>—</td><td>0.00%</td></tr><tr data-group="실용 문장"><td>실용 문장</td><td>8</td><td>Kiwi</td><td>94.44%</td><td>94.44%</td><td>100.00%</td><td>—</td><td>62.50%</td></tr><tr data-group="실용 문장"><td>실용 문장</td><td>8</td><td>Okt</td><td>52.75%</td><td>48.35%</td><td>82.76%</td><td>—</td><td>0.00%</td></tr><tr data-group="실용 문장"><td>실용 문장</td><td>8</td><td>Komoran</td><td>92.59%</td><td>88.89%</td><td>93.75%</td><td>0.00%</td><td>50.00%</td></tr></table></div>
-<small>개발에 사용한 참조 예문 40개를 기준으로 채점했습니다. 초록색은 각 열의 최고점입니다. Okt는 고유명사를 별도 태그로 구분하지 않습니다.</small></section>
+<!doctype html>
+<html lang="ko">
 
-<script>
-const select=document.querySelector('nav select');
-const rows=Array.from(document.querySelectorAll('#scores tr')).slice(1);
-const speedRows=Array.from(document.querySelectorAll('#speed tbody tr'));
-function chart(control,target,source,nameIndex,percent=false){
- const menu=document.getElementById(control),panel=document.getElementById(target);
- function draw(){
-  const points=source().map(r=>{
-   const text=r.cells[Number(menu.value)].textContent;
-   return {name:r.cells[nameIndex].textContent,text,value:parseFloat(text.replaceAll(',',''))};
-  });
-  const max=percent?100:Math.max(1e-9,...points.map(p=>p.value));
-  panel.replaceChildren();
-  for(const p of points){
-   const row=document.createElement('div'),valid=Number.isFinite(p.value);
-   row.className='barrow'+(p.name==='dambi'?' ours':'')+(valid?'':' na');
-   const track=document.createElement('span'),bar=document.createElement('i'),value=document.createElement('strong');
-   track.className='track';
-   bar.style.width=(valid?p.value/max*100:0)+'%';
-   value.textContent=p.text;
-   track.append(bar);
-   row.append(p.name,track,value);
-   panel.append(row);
-  }
- }
- menu.onchange=draw;
- draw();
- return draw;
-}
-chart('throughput','rates',()=>speedRows,0);
-chart('duration','times',()=>speedRows,0);
-const current=()=>rows.filter(r=>!r.hidden);
-const drawQuality=chart('accuracy','qualityBars',current,2,true);
-const drawNouns=chart('nouns','nounBars',current,2,true);
-function update(){
- rows.forEach(r=>r.hidden=r.dataset.group!==select.value);
- const visible=rows.filter(r=>!r.hidden);
- document.querySelector('#scores').hidden=!visible.length;
- for(let i=3;i<8;i++){
-  const cells=visible.map(r=>r.cells[i]);
-  const high=Math.max(...cells.map(c=>parseFloat(c.textContent)).filter(Number.isFinite));
-  cells.forEach(c=>c.classList.toggle('best',parseFloat(c.textContent)===high));
- }
- drawQuality();drawNouns();
-}
-select.onchange=update;update();
-</script></html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-E10YHPJ1VJ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag("js", new Date());
+
+        gtag("config", "G-E10YHPJ1VJ");
+    </script>
+    <title>dambi · 성능 테스트 결과</title>
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/github-fork-ribbon-css/0.2.3/gh-fork-ribbon.min.css" />
+    <style>
+        .github-fork-ribbon:before {
+            background-color: #090;
+        }
+    </style>
+    <style>
+        body {
+            background: #f1f5f8;
+            color: #172943;
+            font: 16px/1.65 "Malgun Gothic", sans-serif;
+            margin: 0 auto;
+            padding: 24px;
+            max-width: 1120px
+        }
+
+        article,
+        section,
+        nav {
+            background: white;
+            border: 1px solid #dae3ed;
+            border-radius: 12px;
+            padding: 18px;
+            margin: 14px 0
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 12px #1329420d
+        }
+
+        input,
+        select {
+            padding: 9px;
+            font: inherit;
+            border: 1px solid #b7c7d2;
+            border-radius: 6px;
+            min-width: 0
+        }
+
+        input {
+            flex: 1
+        }
+
+        section {
+            overflow: auto
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums
+        }
+
+        td,
+        th {
+            padding: 9px;
+            text-align: right;
+            border-bottom: 1px solid #e1e8ee
+        }
+
+        #scores tr:first-child,
+        thead {
+            background: #1a3556;
+            color: white
+        }
+
+        #scores td:nth-child(3),
+        th:first-child {
+            text-align: left;
+            font-weight: bold
+        }
+
+        h3,
+        h1 {
+            margin: 0 0 12px
+        }
+
+        small,
+        b {
+            color: #09695e
+        }
+
+        .machine {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 32px;
+            justify-content: space-between
+        }
+
+        .machine b {
+            display: block;
+            font-size: 14px
+        }
+
+        .scroll {
+            overflow-x: auto;
+            margin: 12px 0
+        }
+
+        #speed tbody tr:first-child {
+            background: #e0f5ed;
+            color: #085946;
+            font-weight: bold
+        }
+
+        #speed p {
+            margin: 0;
+            font-size: 14px
+        }
+
+        section small {
+            display: block;
+            margin-top: 10px
+        }
+
+        article div {
+            display: grid;
+            grid-template-columns: 135px 1fr;
+            padding: 8px;
+            border-top: 1px solid #edf1f4;
+            overflow-wrap: anywhere
+        }
+
+        .ref,
+        .best {
+            background: #e0f5ed;
+            color: #085946;
+            font-weight: bold
+        }
+
+        p {
+            color: #455a70
+        }
+
+        header {
+            padding: 26px 30px;
+            background: #fff;
+            border: 1px solid #dae3ed;
+            border-radius: 14px;
+            word-break: keep-all
+        }
+
+        header h1 {
+            font-size: clamp(25px, 4vw, 36px);
+            letter-spacing: -.04em
+        }
+
+        header h1 strong {
+            color: #087568
+        }
+
+        header p {
+            margin: 6px 0 0
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 18px
+        }
+
+        .run {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 28px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            background: #e9f6f3;
+            border-radius: 8px;
+            font-variant-numeric: tabular-nums
+        }
+
+        .run b {
+            margin-right: 10px
+        }
+
+        .origin {
+            border-top: 1px solid #dae3ed;
+            padding-top: 14px;
+            margin-top: 18px
+        }
+
+        .origin a {
+            color: #09695e
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 22px
+        }
+
+        .steps div {
+            border-top: 2px solid #b8dcd6;
+            padding-top: 12px
+        }
+
+        .steps b {
+            margin-right: 7px
+        }
+
+        .steps p {
+            font-size: 15px
+        }
+
+        .steps em {
+            color: #0a625a;
+            font-style: normal;
+            font-weight: bold
+        }
+
+        .charts {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin: 16px 0
+        }
+
+        .chart {
+            background: #f8fafc;
+            border: 1px solid #dee7ef;
+            border-radius: 10px;
+            padding: 16px;
+            min-width: 0
+        }
+
+        .chart label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-weight: bold
+        }
+
+        .chart select {
+            font-size: 14px;
+            padding: 5px 8px;
+            max-width: 100%;
+            color: #193b53;
+            background: white;
+            cursor: pointer
+        }
+
+        .chart small {
+            margin: 5px 0 12px;
+            color: #50677e;
+            font-size: 13px
+        }
+
+        .barrow {
+            display: grid;
+            grid-template-columns: 75px minmax(0, 1fr) 82px;
+            gap: 8px;
+            align-items: center;
+            font-size: 14px;
+            min-height: 32px;
+            font-variant-numeric: tabular-nums
+        }
+
+        .barrow strong {
+            text-align: right;
+            font-weight: 600
+        }
+
+        .track {
+            background: #e2eaf2;
+            height: 13px;
+            border-radius: 4px;
+            overflow: hidden
+        }
+
+        .track i {
+            display: block;
+            height: 100%;
+            border-radius: 4px;
+            background: #577da4
+        }
+
+        .barrow.ours {
+            font-weight: bold;
+            color: #006758
+        }
+
+        .ours .track i {
+            background: #098571
+        }
+
+        .barrow.na {
+            color: #637386
+        }
+
+        .na .track {
+            background: none
+        }
+
+        @media(max-width:880px) {
+            .charts {
+                grid-template-columns: 1fr
+            }
+
+            .chart {
+                padding: 12px
+            }
+
+            .barrow {
+                grid-template-columns: 65px minmax(0, 1fr) 72px;
+                gap: 5px;
+                font-size: 13px
+            }
+        }
+
+        @media(max-width:760px) {
+            body {
+                padding: 8px
+            }
+
+            article div,
+            .steps {
+                grid-template-columns: 1fr
+            }
+
+            nav {
+                padding: 8px
+            }
+
+            header {
+                padding: 18px
+            }
+
+            .steps {
+                gap: 14px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a class="github-fork-ribbon right-top fixed" href="https://github.com/bluetsys/dambi-demo"
+            data-ribbon="Fork me on GitHub" title="Fork me on GitHub" target="_blank">Fork me on GitHub</a>
+        <h1><strong>dambi</strong> 한국어 형태소 분석 성능 테스트</h1>
+        <div class="run"><span><b>테스트 시작 일시</b><time datetime="2026-12-23T11:29:36+09:00">2026년 12월 23일 11:29:36
+                    (한국시간)</time></span><span><b>전체 테스트 소요 시간</b>16.06초</span></div>
+        <p><b>dambi</b>는 지금 C++로 개발하고 있는 한국어 형태소 분석기입니다. ‘나는 새를 본다’에서 ‘나는’은 대명사 ‘나’에 조사 ‘는’이 붙은 말입니다. ‘하늘을 나는 새’에서는 동사
+            ‘날다’의
+            어간 ‘날’에 어미 ‘는’이 붙으면서 ‘ㄹ’이 탈락합니다. dambi가 이런 차이를 구별하도록 사전과 분석 규칙을 다듬고 있습니다.</p>
+        <div class="steps">
+            <div>
+                <h2><b>01</b>사전을 만듭니다</h2>
+                <p>표준국어대사전, 우리말샘, 한국어기초사전에서 표제어와 활용형을 모읍니다. 여기에 인명과 지명, 상호명과 제품명을 더하고, 빠르게 검색할 수 있도록 바이너리 사전으로 변환합니다.
+                </p>
+            </div>
+            <div>
+                <h2><b>02</b>어절을 분석합니다</h2>
+                <p>사전과 규칙을 함께 적용해 ‘설치합니다’를 <em>설치</em>(명사), <em>하</em>(동사 파생 접미사), <em>ㅂ니다</em>(종결 어미)로 나눕니다. ‘나는’처럼 여러
+                    해석이
+                    가능한 표현은 앞뒤 어절도 살펴봅니다.</p>
+            </div>
+            <div>
+                <h2><b>03</b>틀린 분석을 고칩니다</h2>
+                <p>같은 문장을 dambi, MeCab, Kiwi, Okt, Komoran으로 분석하고 결과가 다른 부분을 직접 살펴봅니다. 놓친 단어는 사전에 보완하고, 반복되는 오류는 규칙을 고친
+                    뒤 기존
+                    예문도 다시 검사합니다.</p>
+            </div>
+        </div>
+        <p class="origin"><b>테스트를 만든 과정</b>　<a
+                href="https://github.com/bab2min/kiwipiepy/tree/bfd22dc84ea73482238c3fb121c1dc711ad43e70/benchmark/sentence_split">Kiwi의
+                문장 분리 벤치마크</a>에서 테스트 데이터와 평가 절차를 가져와 한국어 형태소 분석에 맞게 테스트 코드를 다시 작성했습니다. 다섯 분석기에 같은 문장을 입력해 형태소와 품사, 처리
+            속도를
+            비교합니다. 분석 품질은 별도로 작성한 참조 예문으로 채점합니다.</p>
+    </header>
+    <h2>개발 및 테스트 환경</h2>
+    <section class="machine">
+        <div><b>CPU</b>13th Gen Intel(R) Core(TM) i9-13900K · 24코어 32스레드</div>
+        <div><b>RAM</b>128 GB (32 GB × 4)</div>
+        <div><b>실행 환경</b>Microsoft Windows 11 Pro · Python 3.12.16</div>
+    </section>
+    <h2>형태소 분석 성능 테스트</h2>
+    <section id="speed">
+        <b>1,223문장 · 13,495어절</b>
+        <div class="charts">
+            <div class="chart"><label>처리량<select id="throughput">
+                        <option value="3">초당 문장 수</option>
+                        <option value="4">초당 어절 수</option>
+                    </select></label>
+                <small>높을수록 빠릅니다.</small>
+                <div id="rates" aria-live="polite"></div>
+            </div>
+            <div class="chart"><label>처리 시간<select id="duration">
+                        <option value="6">P99 (ms)</option>
+                        <option value="5">P95 (ms)</option>
+                        <option value="1">초기화 (ms)</option>
+                        <option value="2">전체 분석 (ms)</option>
+                    </select></label>
+                <small>낮을수록 빠릅니다.</small>
+                <div id="times" aria-live="polite"></div>
+            </div>
+        </div>
+        <div class="scroll">
+            <table aria-label="분석기별 처리 속도와 지연 시간">
+                <thead>
+                    <tr>
+                        <th>분석기</th>
+                        <th>초기화(ms)</th>
+                        <th>전체 분석(ms)</th>
+                        <th>문장/초</th>
+                        <th>어절/초</th>
+                        <th>P95(ms)</th>
+                        <th>P99(ms)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">dambi</th>
+                        <td>0.43</td>
+                        <td>42.22</td>
+                        <td>28,969</td>
+                        <td>319,657</td>
+                        <td>0.1152</td>
+                        <td>0.2547</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">MeCab</th>
+                        <td>0.62</td>
+                        <td>162.95</td>
+                        <td>7,506</td>
+                        <td>82,819</td>
+                        <td>0.3012</td>
+                        <td>0.4793</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Komoran</th>
+                        <td>1,036.13</td>
+                        <td>456.36</td>
+                        <td>2,680</td>
+                        <td>29,571</td>
+                        <td>0.9550</td>
+                        <td>1.6517</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Kiwi</th>
+                        <td>1,355.63</td>
+                        <td>460.88</td>
+                        <td>2,654</td>
+                        <td>29,281</td>
+                        <td>0.8902</td>
+                        <td>1.4224</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Okt</th>
+                        <td>1,416.54</td>
+                        <td>803.69</td>
+                        <td>1,522</td>
+                        <td>16,791</td>
+                        <td>1.7630</td>
+                        <td>3.8039</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p>각 분석기에 같은 문장을 한 번에 한 문장씩 입력했습니다. 초기화에는 첫 예열을 포함했습니다. dambi는 C++ 내부에서, 나머지는 Python 호출과 결과 변환을 포함해 측정했습니다.</p>
+        <p>P95와 P99는 문장별 처리 시간의 95·99백분위수입니다.</p>
+    </section>
+    <h2>형태소 분석 결과 비교</h2>
+    <nav><b>참조 예문 유형</b><select aria-label="문장 유형">
+            <option>전체</option>
+            <option>조사</option>
+            <option>고유명사</option>
+            <option>용언 활용</option>
+            <option>문맥</option>
+            <option>실용 문장</option>
+        </select></nav>
+    <section id="scores">
+        <div class="charts">
+            <div class="chart"><label>분석 품질<select id="accuracy">
+                        <option value="4">형태+공통 품사 F1</option>
+                        <option value="3">형태 F1</option>
+                        <option value="7">문장 일치율</option>
+                    </select></label>
+                <small>0~100% · 높을수록 참조 분석과 가깝습니다.</small>
+                <div id="qualityBars" aria-live="polite"></div>
+            </div>
+            <div class="chart"><label>명사 추출<select id="nouns">
+                        <option value="5">명사 F1</option>
+                        <option value="6">고유명사 F1</option>
+                    </select></label>
+                <small>0~100% · 평가할 수 없는 항목은 —로 표시합니다.</small>
+                <div id="nounBars" aria-live="polite"></div>
+            </div>
+        </div>
+        <div class="scroll">
+            <table>
+                <tr data-group="유형">
+                    <td>유형</td>
+                    <td>문장 수</td>
+                    <td>분석기</td>
+                    <td>형태 F1</td>
+                    <td>형태+공통 품사 F1</td>
+                    <td>명사 F1</td>
+                    <td>고유명사 F1</td>
+                    <td>문장 일치율</td>
+                </tr>
+                <tr data-group="전체">
+                    <td>전체</td>
+                    <td>40</td>
+                    <td>dambi</td>
+                    <td>99.36%</td>
+                    <td>98.93%</td>
+                    <td>100.00%</td>
+                    <td>94.74%</td>
+                    <td>95.00%</td>
+                </tr>
+                <tr data-group="전체">
+                    <td>전체</td>
+                    <td>40</td>
+                    <td>MeCab</td>
+                    <td>82.51%</td>
+                    <td>80.27%</td>
+                    <td>98.46%</td>
+                    <td>100.00%</td>
+                    <td>30.00%</td>
+                </tr>
+                <tr data-group="전체">
+                    <td>전체</td>
+                    <td>40</td>
+                    <td>Kiwi</td>
+                    <td>96.58%</td>
+                    <td>96.58%</td>
+                    <td>100.00%</td>
+                    <td>100.00%</td>
+                    <td>80.00%</td>
+                </tr>
+                <tr data-group="전체">
+                    <td>전체</td>
+                    <td>40</td>
+                    <td>Okt</td>
+                    <td>61.43%</td>
+                    <td>56.02%</td>
+                    <td>85.29%</td>
+                    <td>—</td>
+                    <td>7.50%</td>
+                </tr>
+                <tr data-group="전체">
+                    <td>전체</td>
+                    <td>40</td>
+                    <td>Komoran</td>
+                    <td>95.93%</td>
+                    <td>92.93%</td>
+                    <td>93.85%</td>
+                    <td>72.00%</td>
+                    <td>72.50%</td>
+                </tr>
+                <tr data-group="조사">
+                    <td>조사</td>
+                    <td>8</td>
+                    <td>dambi</td>
+                    <td>100.00%</td>
+                    <td>100.00%</td>
+                    <td>100.00%</td>
+                    <td>—</td>
+                    <td>100.00%</td>
+                </tr>
+                <tr data-group="조사">
+                    <td>조사</td>
+                    <td>8</td>
+                    <td>MeCab</td>
+                    <td>87.50%</td>
+                    <td>87.50%</td>
+                    <td>100.00%</td>
+                    <td>—</td>
+                    <td>50.00%</td>
+                </tr>
+                <tr data-group="조사">
+                    <td>조사</td>
+                    <td>8</td>
+                    <td>Kiwi</td>
+                    <td>96.00%</td>
+                    <td>96.00%</td>
+                    <td>100.00%</td>
+                    <td>—</td>
+                    <td>75.00%</td>
+                </tr>
+                <tr data-group="조사">
+                    <td>조사</td>
+                    <td>8</td>
+                    <td>Okt</td>
+                    <td>71.11%</td>
+                    <td>68.89%</td>
+                    <td>90.91%</td>
+                    <td>—</td>
+                    <td>12.50%</td>
+                </tr>
+                <tr data-group="조사">
+                    <td>조사</td>
+                    <td>8</td>
+                    <td>Komoran</td>
+                    <td>96.97%</td>
+                    <td>96.97%</td>
+                    <td>93.33%</td>
+                    <td>0.00%</td>
+                    <td>87.50%</td>
+                </tr>
+                <tr data-group="고유명사">
+                    <td>고유명사</td>
+                    <td>8</td>
+                    <td>dambi</td>
+                    <td>100.00%</td>
+                    <td>100.00%</td>
+                    <td>100.00%</td>
+                    <td>94.74%</td>
+                    <td>100.00%</td>
+                </tr>
+                <tr data-group="고유명사">
+                    <td>고유명사</td>
+                    <td>8</td>
+                    <td>MeCab</td>
+                    <td>86.36%</td>
+                    <td>86.36%</td>
+                    <td>100.00%</td>
+                    <td>100.00%</td>
+                    <td>50.00%</td>
+                </tr>
+                <tr data-group="고유명사">
+                    <td>고유명사</td>
+                    <td>8</td>
+                    <td>Kiwi</td>
+                    <td>97.83%</td>
+                    <td>97.83%</td>
+                    <td>100.00%</td>
+                    <td>100.00%</td>
+                    <td>87.50%</td>
+                </tr>
+                <tr data-group="고유명사">
+                    <td>고유명사</td>
+                    <td>8</td>
+                    <td>Okt</td>
+                    <td>64.20%</td>
+                    <td>64.20%</td>
+                    <td>90.32%</td>
+                    <td>—</td>
+                    <td>25.00%</td>
+                </tr>
+                <tr data-group="고유명사">
+                    <td>고유명사</td>
+                    <td>8</td>
+                    <td>Komoran</td>
+                    <td>96.77%</td>
+                    <td>92.47%</td>
+                    <td>90.91%</td>
+                    <td>81.82%</td>
+                    <td>75.00%</td>
+                </tr>
+                <tr data-group="용언 활용">
+                    <td>용언 활용</td>
+                    <td>8</td>
+                    <td>dambi</td>
+                    <td>100.00%</td>
+                    <td>100.00%</td>
+                    <td>100.00%</td>
+                    <td>—</td>
+                    <td>100.00%</td>
+                </tr>
+                <tr data-group="용언 활용">
+                    <td>용언 활용</td>
+                    <td>8</td>
+                    <td>MeCab</td>
+                    <td>66.67%</td>
+                    <td>66.67%</td>
+                    <td>100.00%</td>
+                    <td>—</td>
+                    <td>12.50%</td>
+                </tr>
+                <tr data-group="용언 활용">
+                    <td>용언 활용</td>
+                    <td>8</td>
+                    <td>Kiwi</td>
+                    <td>94.87%</td>
+                    <td>94.87%</td>
+                    <td>100.00%</td>
+                    <td>—</td>
+                    <td>75.00%</td>
+                </tr>
+                <tr data-group="용언 활용">
+                    <td>용언 활용</td>
+                    <td>8</td>
+                    <td>Okt</td>
+                    <td>49.23%</td>
+                    <td>49.23%</td>
+                    <td>94.12%</td>
+                    <td>—</td>
+                    <td>0.00%</td>
+                </tr>
+                <tr data-group="용언 활용">
+                    <td>용언 활용</td>
+                    <td>8</td>
+                    <td>Komoran</td>
+                    <td>97.44%</td>
+                    <td>97.44%</td>
+                    <td>100.00%</td>
+                    <td>—</td>
+                    <td>87.50%</td>
+                </tr>
+                <tr data-group="문맥">
+                    <td>문맥</td>
+                    <td>8</td>
+                    <td>dambi</td>
+                    <td>100.00%</td>
+                    <td>100.00%</td>
+                    <td>100.00%</td>
+                    <td>—</td>
+                    <td>100.00%</td>
+                </tr>
+                <tr data-group="문맥">
+                    <td>문맥</td>
+                    <td>8</td>
+                    <td>MeCab</td>
+                    <td>86.05%</td>
+                    <td>81.40%</td>
+                    <td>100.00%</td>
+                    <td>—</td>
+                    <td>37.50%</td>
+                </tr>
+                <tr data-group="문맥">
+                    <td>문맥</td>
+                    <td>8</td>
+                    <td>Kiwi</td>
+                    <td>100.00%</td>
+                    <td>100.00%</td>
+                    <td>100.00%</td>
+                    <td>—</td>
+                    <td>100.00%</td>
+                </tr>
+                <tr data-group="문맥">
+                    <td>문맥</td>
+                    <td>8</td>
+                    <td>Okt</td>
+                    <td>67.50%</td>
+                    <td>47.50%</td>
+                    <td>69.23%</td>
+                    <td>—</td>
+                    <td>0.00%</td>
+                </tr>
+                <tr data-group="문맥">
+                    <td>문맥</td>
+                    <td>8</td>
+                    <td>Komoran</td>
+                    <td>96.63%</td>
+                    <td>89.89%</td>
+                    <td>94.74%</td>
+                    <td>0.00%</td>
+                    <td>62.50%</td>
+                </tr>
+                <tr data-group="실용 문장">
+                    <td>실용 문장</td>
+                    <td>8</td>
+                    <td>dambi</td>
+                    <td>97.25%</td>
+                    <td>95.41%</td>
+                    <td>100.00%</td>
+                    <td>—</td>
+                    <td>75.00%</td>
+                </tr>
+                <tr data-group="실용 문장">
+                    <td>실용 문장</td>
+                    <td>8</td>
+                    <td>MeCab</td>
+                    <td>82.69%</td>
+                    <td>76.92%</td>
+                    <td>93.75%</td>
+                    <td>—</td>
+                    <td>0.00%</td>
+                </tr>
+                <tr data-group="실용 문장">
+                    <td>실용 문장</td>
+                    <td>8</td>
+                    <td>Kiwi</td>
+                    <td>94.44%</td>
+                    <td>94.44%</td>
+                    <td>100.00%</td>
+                    <td>—</td>
+                    <td>62.50%</td>
+                </tr>
+                <tr data-group="실용 문장">
+                    <td>실용 문장</td>
+                    <td>8</td>
+                    <td>Okt</td>
+                    <td>52.75%</td>
+                    <td>48.35%</td>
+                    <td>82.76%</td>
+                    <td>—</td>
+                    <td>0.00%</td>
+                </tr>
+                <tr data-group="실용 문장">
+                    <td>실용 문장</td>
+                    <td>8</td>
+                    <td>Komoran</td>
+                    <td>92.59%</td>
+                    <td>88.89%</td>
+                    <td>93.75%</td>
+                    <td>0.00%</td>
+                    <td>50.00%</td>
+                </tr>
+            </table>
+        </div>
+        <small>개발에 사용한 참조 예문 40개를 기준으로 채점했습니다. 초록색은 각 열의 최고점입니다. Okt는 고유명사를 별도 태그로 구분하지 않습니다.</small>
+    </section>
+
+    <script>
+        const select = document.querySelector('nav select');
+        const rows = Array.from(document.querySelectorAll('#scores tr')).slice(1);
+        const speedRows = Array.from(document.querySelectorAll('#speed tbody tr'));
+        function chart(control, target, source, nameIndex, percent = false) {
+            const menu = document.getElementById(control), panel = document.getElementById(target);
+            function draw() {
+                const points = source().map(r => {
+                    const text = r.cells[Number(menu.value)].textContent;
+                    return { name: r.cells[nameIndex].textContent, text, value: parseFloat(text.replaceAll(',', '')) };
+                });
+                const max = percent ? 100 : Math.max(1e-9, ...points.map(p => p.value));
+                panel.replaceChildren();
+                for (const p of points) {
+                    const row = document.createElement('div'), valid = Number.isFinite(p.value);
+                    row.className = 'barrow' + (p.name === 'dambi' ? ' ours' : '') + (valid ? '' : ' na');
+                    const track = document.createElement('span'), bar = document.createElement('i'), value = document.createElement('strong');
+                    track.className = 'track';
+                    bar.style.width = (valid ? p.value / max * 100 : 0) + '%';
+                    value.textContent = p.text;
+                    track.append(bar);
+                    row.append(p.name, track, value);
+                    panel.append(row);
+                }
+            }
+            menu.onchange = draw;
+            draw();
+            return draw;
+        }
+        chart('throughput', 'rates', () => speedRows, 0);
+        chart('duration', 'times', () => speedRows, 0);
+        const current = () => rows.filter(r => !r.hidden);
+        const drawQuality = chart('accuracy', 'qualityBars', current, 2, true);
+        const drawNouns = chart('nouns', 'nounBars', current, 2, true);
+        function update() {
+            rows.forEach(r => r.hidden = r.dataset.group !== select.value);
+            const visible = rows.filter(r => !r.hidden);
+            document.querySelector('#scores').hidden = !visible.length;
+            for (let i = 3; i < 8; i++) {
+                const cells = visible.map(r => r.cells[i]);
+                const high = Math.max(...cells.map(c => parseFloat(c.textContent)).filter(Number.isFinite));
+                cells.forEach(c => c.classList.toggle('best', parseFloat(c.textContent) === high));
+            }
+            drawQuality(); drawNouns();
+        }
+        select.onchange = update; update();
+    </script>
+    <script type="text/javascript">
+        var sc_project = 13139524;
+        var sc_invisible = 1;
+        var sc_security = "83232f9f";
+    </script>
+    <script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+    <noscript>
+        <div class="statcounter">
+            <a title="Web Analytics" href="https://statcounter.com/" target="_blank"><img class="statcounter"
+                    src="https://c.statcounter.com/13139524/0/83232f9f/1/" alt="Web Analytics"
+                    referrerpolicy="no-referrer-when-downgrade" /></a>
+        </div>
+    </noscript>
+    <!-- End of Statcounter Code -->
+</body>
+
+</html>
