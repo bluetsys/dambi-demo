@@ -1,0 +1,41 @@
+유형	문장	참조 분석
+조사	학생이 책을 읽는다.	학생/NNG 이/JKS 책/NNG 을/JKO 읽/VV 는다/EF ./SF
+조사	나는 학교에 간다.	나/NP 는/JX 학교/NNG 에/JKB 가/VV ㄴ다/EF ./SF
+조사	친구와 공원에서 놀았다.	친구/NNG 와/JC 공원/NNG 에서/JKB 놀/VV 았/EP 다/EF ./SF
+조사	동생에게 편지를 쓴다.	동생/NNG 에게/JKB 편지/NNG 를/JKO 쓰/VV ㄴ다/EF ./SF
+조사	아이들이 운동장으로 달린다.	아이/NNG 들/XSN 이/JKS 운동장/NNG 으로/JKB 달리/VV ㄴ다/EF ./SF
+조사	학교에서도 책만 읽는다.	학교/NNG 에서/JKB 도/JX 책/NNG 만/JX 읽/VV 는다/EF ./SF
+조사	사과와 배를 샀다.	사과/NNG 와/JC 배/NNG 를/JKO 사/VV 았/EP 다/EF ./SF
+조사	아침부터 저녁까지	아침/NNG 부터/JX 저녁/NNG 까지/JX
+고유명사	서울에서 부산까지	서울/NNP 에서/JKB 부산/NNP 까지/JX
+고유명사	한강을 건넜다.	한강/NNP 을/JKO 건너/VV 었/EP 다/EF ./SF
+고유명사	우분투에서 형태소 분석기를 설치합니다.	우분투/NNP 에서/JKB 형태소/NNG 분석기/NNG 를/JKO 설치/NNG 하/XSV ㅂ니다/EF ./SF
+고유명사	윤동주의 시를 읽었다.	윤동주/NNP 의/JKG 시/NNG 를/JKO 읽/VV 었/EP 다/EF ./SF
+고유명사	제주도에 비가 온다.	제주도/NNP 에/JKB 비/NNG 가/JKS 오/VV ㄴ다/EF ./SF
+고유명사	민준이가 웃었다.	민준/NNP 이/XSN 가/JKS 웃/VV 었/EP 다/EF ./SF
+고유명사	대전에서 기차를 탔다.	대전/NNP 에서/JKB 기차/NNG 를/JKO 타/VV 았/EP 다/EF ./SF
+고유명사	독일과 프랑스	독일/NNP 과/JC 프랑스/NNP
+용언 활용	길을 걸었다.	길/NNG 을/JKO 걷/VV 었/EP 다/EF ./SF
+용언 활용	꽃이 예뻐요.	꽃/NNG 이/JKS 예쁘/VA 어요/EF ./SF
+용언 활용	날씨가 추워요.	날씨/NNG 가/JKS 춥/VA 어요/EF ./SF
+용언 활용	물을 마셨다.	물/NNG 을/JKO 마시/VV 었/EP 다/EF ./SF
+용언 활용	노래를 불렀다.	노래/NNG 를/JKO 부르/VV 었/EP 다/EF ./SF
+용언 활용	친구를 도왔다.	친구/NNG 를/JKO 돕/VV 았/EP 다/EF ./SF
+용언 활용	새로운 가방을 골랐다.	새롭/VA 은/ETM 가방/NNG 을/JKO 고르/VV 았/EP 다/EF ./SF
+용언 활용	눈이 하얗다.	눈/NNG 이/JKS 하얗/VA 다/EF ./SF
+문맥	나는 새를 본다.	나/NP 는/JX 새/NNG 를/JKO 보/VV ㄴ다/EF ./SF
+문맥	하늘을 나는 새	하늘/NNG 을/JKO 날/VV 는/ETM 새/NNG
+문맥	새 신발을 신었다.	새/MM 신발/NNG 을/JKO 신/VV 었/EP 다/EF ./SF
+문맥	저 사람은 의사다.	저/MM 사람/NNG 은/JX 의사/NNG 이/VCP 다/EF ./SF
+문맥	저는 학생입니다.	저/NP 는/JX 학생/NNG 이/VCP ㅂ니다/EF ./SF
+문맥	밤에 밤을 먹었다.	밤/NNG 에/JKB 밤/NNG 을/JKO 먹/VV 었/EP 다/EF ./SF
+문맥	차가 빨리 달린다.	차/NNG 가/JKS 빨리/MAG 달리/VV ㄴ다/EF ./SF
+문맥	그는 잘 웃는다.	그/NP 는/JX 잘/MAG 웃/VV 는다/EF ./SF
+실용 문장	버스가 10분 뒤에 온다.	버스/NNG 가/JKS 10/SN 분/NNB 뒤/NNG 에/JKB 오/VV ㄴ다/EF ./SF
+실용 문장	USB를 연결했다.	USB/SL 를/JKO 연결/NNG 하/XSV 였/EP 다/EF ./SF
+실용 문장	가격은 5000원입니다.	가격/NNG 은/JX 5000/SN 원/NNB 이/VCP ㅂ니다/EF ./SF
+실용 문장	오후 3시에 만나요.	오후/NNG 3/SN 시/NNB 에/JKB 만나/VV 아요/EF ./SF
+실용 문장	비가 오면 집에 있어요.	비/NNG 가/JKS 오/VV 면/EC 집/NNG 에/JKB 있/VA 어요/EF ./SF
+실용 문장	문을 닫고 불을 껐다.	문/NNG 을/JKO 닫/VV 고/EC 불/NNG 을/JKO 끄/VV 었/EP 다/EF ./SF
+실용 문장	파일을 저장하세요.	파일/NNG 을/JKO 저장/NNG 하/XSV 세요/EF ./SF
+실용 문장	오늘 회의는 끝났다.	오늘/NNG 회의/NNG 는/JX 끝나/VV 았/EP 다/EF ./SF

@@ -79,6 +79,35 @@ Get-Content -LiteralPath .\input.txt -Encoding UTF8 | .\dambi.exe --plain | Set-
 
 초기화에 첫 예열을 포함했습니다. dambi는 C++ 내부 분석 구간을 측정했고, 나머지는 Python 호출과 결과 변환 시간이 포함됩니다. P95와 P99는 문장별 처리 시간의 95·99백분위수입니다. 실제 처리량은 입력 길이와 실행 환경에 따라 달라집니다. 품질 표는 개발에 사용한 별도 참조 예문 40개에 대한 결과입니다.
 
+## 다섯 분석기 직접 비교하기
+
+[benchmark.py](benchmark/benchmark.py)는 dambi, MeCab, Kiwi, Okt, Komoran에 같은 문장을 입력해 형태소와 품사, 처리 속도를 비교합니다. 벤치마크를 실행할 때만 Python 환경이 필요합니다. Windows x64에서 uv와 Python 3.12로 확인했습니다.
+
+`dambi.exe`가 있는 폴더에서 PowerShell을 열고 처음 한 번만 환경을 준비하세요. Java 런타임도 함께 설치됩니다.
+
+```powershell
+uv venv --python 3.12 benchmark\.venv
+uv pip install --python benchmark\.venv\Scripts\python.exe -r benchmark\requirements.txt
+```
+
+아래 명령으로 측정한 뒤 보고서를 열 수 있습니다.
+
+```powershell
+.\benchmark\.venv\Scripts\python.exe -X utf8 benchmark\benchmark.py
+Start-Process .\benchmark\results\morphology\index.html
+```
+
+기본 실행은 [참조 예문 40개](benchmark/gold.tsv)로 품질을 채점하고 Kiwi 공개 예문 1,223개로 속도를 측정합니다. 참조 예문은 dambi 개발에도 사용했으므로 새로운 문장에서는 결과가 달라질 수 있습니다. 실행할 때마다 `benchmark/results/morphology/`에 다음 파일을 갱신합니다.
+
+| 파일 | 내용 |
+|---|---|
+| `index.html` | 환경, 측정 시각, 차트와 문장별 비교 |
+| `summary.tsv` | 유형별 형태·품사 F1, 명사·고유명사 F1, 문장 일치율 |
+| `details.tsv` | 입력 문장과 참조 정답, 다섯 분석기의 출력 |
+| `performance.tsv` | 초기화 시간, 처리량, P95와 P99 |
+
+직접 준비한 UTF-8 파일로 측정하려면 한 줄에 한 문장씩 저장하고 `benchmark.py` 뒤에 파일 경로를 붙이세요. 속도 측정과 출력 비교에 이 문장들을 사용하며 품질 채점 기준은 `gold.tsv`로 유지합니다. 문장 분리만 평가하려면 `--split` 옵션을 사용하세요. 이 결과는 `benchmark/results/boundaries/`에 저장됩니다.
+
 ## 실행에 문제가 있을 때
 
 - 창이 바로 닫히면 PowerShell에서 위 명령으로 실행하세요.
@@ -89,4 +118,4 @@ Get-Content -LiteralPath .\input.txt -Encoding UTF8 | .\dambi.exe --plain | Set-
 
 기본 어휘는 국립국어원의 표준국어대사전, 우리말샘, 한국어기초사전에서 추출했습니다. 추가 어휘에는 국사편찬위원회 한국근현대인물자료, 한국학중앙연구원 한국역대인명정보, 국민연금공단 가입 사업장 내역, 소상공인시장진흥공단 상가 정보, 국가데이터처 우편번호 자료, 법정동코드, 한국소비자원 생필품 가격 정보, 한국영상자료원 KMDb 영화정보 키워드를 사용했습니다.
 
-속도 테스트에는 [Kiwi 벤치마크의 공개 예문](https://github.com/bab2min/kiwipiepy/tree/bfd22dc84ea73482238c3fb121c1dc711ad43e70/benchmark/sentence_split)을 사용했습니다. 다른 분석기의 프로그램과 원본 평가 문서는 배포본에 포함하지 않았습니다.
+[Kiwi의 문장 분리 벤치마크](https://github.com/bab2min/kiwipiepy/tree/bfd22dc84ea73482238c3fb121c1dc711ad43e70/benchmark/sentence_split)를 바탕으로 다섯 분석기의 비교 코드를 작성했습니다. 원본 평가 코드와 [데이터 설명](benchmark/sentence_split/README.md), [라이선스](benchmark/sentence_split/LICENSE.txt)는 `benchmark/sentence_split/`에 포함했습니다. 형태소·품사 채점은 [quality.py](benchmark/quality.py), 속도 측정은 [latency.py](benchmark/latency.py)에서 처리합니다.

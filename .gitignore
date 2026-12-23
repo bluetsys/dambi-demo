@@ -1,3 +1,6 @@
 /lexicon.bin
 /*.tmp.*
 /*.zip
+/benchmark/.venv/
+/benchmark/results/
+__pycache__/
