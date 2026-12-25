@@ -1,0 +1,1849 @@
+model	task	dataset	n	metric	value
+dambi	disambiguate	distant	39	accuracy	0.3333333333333333
+dambi	disambiguate	irregular_verbs	157	accuracy	0.4394904458598726
+dambi	disambiguate	nouns	176	accuracy	0.48295454545454547
+dambi	disambiguate	verb_vs_adj	138	accuracy	0.43478260869565216
+dambi	tokenize	chungcheong	140	macro_f1	0.4900265132111745
+dambi	tokenize	gangwon	140	macro_f1	0.42419306703737375
+dambi	tokenize	gyeonggi	37	macro_f1	0.6198026375339459
+dambi	tokenize	gyeongsang	140	macro_f1	0.4853950844415135
+dambi	tokenize	hamgyeong	140	macro_f1	0.3092592806418233
+dambi	tokenize	hwanghae	105	macro_f1	0.4296722820089014
+dambi	tokenize	jeju	140	macro_f1	0.3777315550055009
+dambi	tokenize	jeolla	140	macro_f1	0.4642679887653003
+dambi	tokenize	pyeongan	41	macro_f1	0.37373664747703883
+dambi	tokenize	web	158	macro_f1	0.5651937954903654
+dambi	tokenize	web_with_cont_typos	97	macro_f1	0.41203077344068584
+dambi	tokenize	web_with_typos	97	macro_f1	0.4457875491908504
+dambi	tokenize	written	33	macro_f1	0.80532157875756
+dambi	tokenize	dialect-mean	9	macro_f1	0.4415650062358414
+dambi	tokenize	general-mean	4	macro_f1	0.5570834242198655
+dambi	tokenize	all-mean	13	macro_f1	0.4771091348463103
+dambi	oov	ne_1	480	labeled_recall	0.24415584415584415
+dambi	oov	ne_1	480	labeled_recall AF	0.1323529411764706
+dambi	oov	ne_1	480	labeled_recall AM	0.3076923076923077
+dambi	oov	ne_1	480	labeled_recall CV	0.16666666666666666
+dambi	oov	ne_1	480	labeled_recall EV	0.058823529411764705
+dambi	oov	ne_1	480	labeled_recall FD	0.3333333333333333
+dambi	oov	ne_1	480	labeled_recall LC	0.23214285714285715
+dambi	oov	ne_1	480	labeled_recall MT	0.3103448275862069
+dambi	oov	ne_1	480	labeled_recall OG	0.35
+dambi	oov	ne_1	480	labeled_recall PS	0.14018691588785046
+dambi	oov	ne_1	480	labeled_recall PT	0.5714285714285714
+dambi	oov	ne_1	480	labeled_recall TM	0.189873417721519
+dambi	oov	ne_1	480	labeled_recall TR	0.3
+dambi	oov	ne_1	480	precision	0.8615446178471389
+dambi	oov	ne_1	480	recall	0.6185004309106579
+dambi	oov	ne_1	480	f1	0.7200668896321071
+dambi	oov	ne_1	480	precision AF	1.0
+dambi	oov	ne_1	480	recall AF	0.1323529411764706
+dambi	oov	ne_1	480	f1 AF	0.23376623376623376
+dambi	oov	ne_1	480	precision AM	1.0
+dambi	oov	ne_1	480	recall AM	0.3076923076923077
+dambi	oov	ne_1	480	f1 AM	0.47058823529411764
+dambi	oov	ne_1	480	precision CV	1.0
+dambi	oov	ne_1	480	recall CV	0.16666666666666666
+dambi	oov	ne_1	480	f1 CV	0.2857142857142857
+dambi	oov	ne_1	480	precision EV	1.0
+dambi	oov	ne_1	480	recall EV	0.058823529411764705
+dambi	oov	ne_1	480	f1 EV	0.1111111111111111
+dambi	oov	ne_1	480	precision FD	1.0
+dambi	oov	ne_1	480	recall FD	0.3333333333333333
+dambi	oov	ne_1	480	f1 FD	0.5
+dambi	oov	ne_1	480	precision LC	1.0
+dambi	oov	ne_1	480	recall LC	0.23214285714285715
+dambi	oov	ne_1	480	f1 LC	0.37681159420289856
+dambi	oov	ne_1	480	precision MT	1.0
+dambi	oov	ne_1	480	recall MT	0.3103448275862069
+dambi	oov	ne_1	480	f1 MT	0.4736842105263158
+dambi	oov	ne_1	480	precision OG	1.0
+dambi	oov	ne_1	480	recall OG	0.35
+dambi	oov	ne_1	480	f1 OG	0.5185185185185185
+dambi	oov	ne_1	480	precision PS	1.0
+dambi	oov	ne_1	480	recall PS	0.14018691588785046
+dambi	oov	ne_1	480	f1 PS	0.2459016393442623
+dambi	oov	ne_1	480	precision PT	1.0
+dambi	oov	ne_1	480	recall PT	0.5714285714285714
+dambi	oov	ne_1	480	f1 PT	0.7272727272727273
+dambi	oov	ne_1	480	precision TM	1.0
+dambi	oov	ne_1	480	recall TM	0.189873417721519
+dambi	oov	ne_1	480	f1 TM	0.3191489361702127
+dambi	oov	ne_1	480	precision TR	1.0
+dambi	oov	ne_1	480	recall TR	0.3
+dambi	oov	ne_1	480	f1 TR	0.4615384615384615
+dambi	oov	ne_1	480	chr_precision	0.8758473064573671
+dambi	oov	ne_1	480	chr_recall	0.5161900756938604
+dambi	oov	ne_1	480	chr_f1	0.6495568196851436
+dambi	oov	ne_1	480	chr_precision AF	1.0
+dambi	oov	ne_1	480	chr_recall AF	0.09947643979057591
+dambi	oov	ne_1	480	chr_f1 AF	0.18095238095238095
+dambi	oov	ne_1	480	chr_precision AM	1.0
+dambi	oov	ne_1	480	chr_recall AM	0.27692307692307694
+dambi	oov	ne_1	480	chr_f1 AM	0.4337349397590362
+dambi	oov	ne_1	480	chr_precision CV	1.0
+dambi	oov	ne_1	480	chr_recall CV	0.13089005235602094
+dambi	oov	ne_1	480	chr_f1 CV	0.23148148148148145
+dambi	oov	ne_1	480	chr_precision EV	1.0
+dambi	oov	ne_1	480	chr_recall EV	0.043076923076923075
+dambi	oov	ne_1	480	chr_f1 EV	0.08259587020648967
+dambi	oov	ne_1	480	chr_precision FD	1.0
+dambi	oov	ne_1	480	chr_recall FD	0.2948717948717949
+dambi	oov	ne_1	480	chr_f1 FD	0.45544554455445546
+dambi	oov	ne_1	480	chr_precision LC	1.0
+dambi	oov	ne_1	480	chr_recall LC	0.1891891891891892
+dambi	oov	ne_1	480	chr_f1 LC	0.3181818181818182
+dambi	oov	ne_1	480	chr_precision MT	1.0
+dambi	oov	ne_1	480	chr_recall MT	0.2779783393501805
+dambi	oov	ne_1	480	chr_f1 MT	0.43502824858757067
+dambi	oov	ne_1	480	chr_precision OG	1.0
+dambi	oov	ne_1	480	chr_recall OG	0.3129411764705882
+dambi	oov	ne_1	480	chr_f1 OG	0.4767025089605734
+dambi	oov	ne_1	480	chr_precision PS	1.0
+dambi	oov	ne_1	480	chr_recall PS	0.09494949494949495
+dambi	oov	ne_1	480	chr_f1 PS	0.17343173431734318
+dambi	oov	ne_1	480	chr_precision PT	1.0
+dambi	oov	ne_1	480	chr_recall PT	0.5223880597014925
+dambi	oov	ne_1	480	chr_f1 PT	0.6862745098039216
+dambi	oov	ne_1	480	chr_precision TM	1.0
+dambi	oov	ne_1	480	chr_recall TM	0.12919896640826872
+dambi	oov	ne_1	480	chr_f1 TM	0.22883295194508008
+dambi	oov	ne_1	480	chr_precision TR	1.0
+dambi	oov	ne_1	480	chr_recall TR	0.22026431718061673
+dambi	oov	ne_1	480	chr_f1 TR	0.36101083032490977
+dambi	oov	ne_2	480	labeled_recall	0.2584717607973422
+dambi	oov	ne_2	480	labeled_recall AF	0.1297709923664122
+dambi	oov	ne_2	480	labeled_recall AM	0.3333333333333333
+dambi	oov	ne_2	480	labeled_recall CV	0.21481481481481482
+dambi	oov	ne_2	480	labeled_recall EV	0.07
+dambi	oov	ne_2	480	labeled_recall FD	0.3333333333333333
+dambi	oov	ne_2	480	labeled_recall LC	0.24324324324324326
+dambi	oov	ne_2	480	labeled_recall MT	0.32456140350877194
+dambi	oov	ne_2	480	labeled_recall OG	0.34394904458598724
+dambi	oov	ne_2	480	labeled_recall PS	0.15023474178403756
+dambi	oov	ne_2	480	labeled_recall PT	0.6428571428571429
+dambi	oov	ne_2	480	labeled_recall TM	0.1986754966887417
+dambi	oov	ne_2	480	labeled_recall TR	0.27835051546391754
+dambi	oov	ne_2	480	precision	0.8762425447316103
+dambi	oov	ne_2	480	recall	0.6612076509563696
+dambi	oov	ne_2	480	f1	0.753687210545066
+dambi	oov	ne_2	480	precision AF	1.0
+dambi	oov	ne_2	480	recall AF	0.1297709923664122
+dambi	oov	ne_2	480	f1 AF	0.2297297297297297
+dambi	oov	ne_2	480	precision AM	1.0
+dambi	oov	ne_2	480	recall AM	0.3333333333333333
+dambi	oov	ne_2	480	f1 AM	0.5
+dambi	oov	ne_2	480	precision CV	1.0
+dambi	oov	ne_2	480	recall CV	0.21481481481481482
+dambi	oov	ne_2	480	f1 CV	0.3536585365853659
+dambi	oov	ne_2	480	precision EV	1.0
+dambi	oov	ne_2	480	recall EV	0.07
+dambi	oov	ne_2	480	f1 EV	0.13084112149532712
+dambi	oov	ne_2	480	precision FD	1.0
+dambi	oov	ne_2	480	recall FD	0.3333333333333333
+dambi	oov	ne_2	480	f1 FD	0.5
+dambi	oov	ne_2	480	precision LC	1.0
+dambi	oov	ne_2	480	recall LC	0.24324324324324326
+dambi	oov	ne_2	480	f1 LC	0.391304347826087
+dambi	oov	ne_2	480	precision MT	1.0
+dambi	oov	ne_2	480	recall MT	0.32456140350877194
+dambi	oov	ne_2	480	f1 MT	0.490066225165563
+dambi	oov	ne_2	480	precision OG	1.0
+dambi	oov	ne_2	480	recall OG	0.34394904458598724
+dambi	oov	ne_2	480	f1 OG	0.5118483412322274
+dambi	oov	ne_2	480	precision PS	1.0
+dambi	oov	ne_2	480	recall PS	0.15023474178403756
+dambi	oov	ne_2	480	f1 PS	0.2612244897959184
+dambi	oov	ne_2	480	precision PT	1.0
+dambi	oov	ne_2	480	recall PT	0.6428571428571429
+dambi	oov	ne_2	480	f1 PT	0.782608695652174
+dambi	oov	ne_2	480	precision TM	1.0
+dambi	oov	ne_2	480	recall TM	0.1986754966887417
+dambi	oov	ne_2	480	f1 TM	0.3314917127071823
+dambi	oov	ne_2	480	precision TR	1.0
+dambi	oov	ne_2	480	recall TR	0.27835051546391754
+dambi	oov	ne_2	480	f1 TR	0.435483870967742
+dambi	oov	ne_2	480	chr_precision	0.8785039724179283
+dambi	oov	ne_2	480	chr_recall	0.5625089984162788
+dambi	oov	ne_2	480	chr_f1	0.6858597384358818
+dambi	oov	ne_2	480	chr_precision AF	1.0
+dambi	oov	ne_2	480	chr_recall AF	0.0958904109589041
+dambi	oov	ne_2	480	chr_f1 AF	0.175
+dambi	oov	ne_2	480	chr_precision AM	1.0
+dambi	oov	ne_2	480	chr_recall AM	0.296875
+dambi	oov	ne_2	480	chr_f1 AM	0.4578313253012048
+dambi	oov	ne_2	480	chr_precision CV	1.0
+dambi	oov	ne_2	480	chr_recall CV	0.1642651296829971
+dambi	oov	ne_2	480	chr_f1 CV	0.28217821782178215
+dambi	oov	ne_2	480	chr_precision EV	1.0
+dambi	oov	ne_2	480	chr_recall EV	0.0514018691588785
+dambi	oov	ne_2	480	chr_f1 EV	0.09777777777777778
+dambi	oov	ne_2	480	chr_precision FD	1.0
+dambi	oov	ne_2	480	chr_recall FD	0.2948717948717949
+dambi	oov	ne_2	480	chr_f1 FD	0.45544554455445546
+dambi	oov	ne_2	480	chr_precision LC	1.0
+dambi	oov	ne_2	480	chr_recall LC	0.19649805447470817
+dambi	oov	ne_2	480	chr_f1 LC	0.3284552845528455
+dambi	oov	ne_2	480	chr_precision MT	1.0
+dambi	oov	ne_2	480	chr_recall MT	0.28884826325411334
+dambi	oov	ne_2	480	chr_f1 MT	0.4482269503546099
+dambi	oov	ne_2	480	chr_precision OG	1.0
+dambi	oov	ne_2	480	chr_recall OG	0.3076923076923077
+dambi	oov	ne_2	480	chr_f1 OG	0.47058823529411764
+dambi	oov	ne_2	480	chr_precision PS	1.0
+dambi	oov	ne_2	480	chr_recall PS	0.1017293997965412
+dambi	oov	ne_2	480	chr_f1 PS	0.18467220683287167
+dambi	oov	ne_2	480	chr_precision PT	1.0
+dambi	oov	ne_2	480	chr_recall PT	0.5771144278606966
+dambi	oov	ne_2	480	chr_f1 PT	0.7318611987381703
+dambi	oov	ne_2	480	chr_precision TM	1.0
+dambi	oov	ne_2	480	chr_recall TM	0.13396481732070364
+dambi	oov	ne_2	480	chr_f1 TM	0.23627684964200474
+dambi	oov	ne_2	480	chr_precision TR	1.0
+dambi	oov	ne_2	480	chr_recall TR	0.21300448430493274
+dambi	oov	ne_2	480	chr_f1 TR	0.3512014787430684
+dambi	oov	ne_4	480	labeled_recall	0.29296066252587993
+dambi	oov	ne_4	480	labeled_recall AF	0.13664596273291926
+dambi	oov	ne_4	480	labeled_recall AM	0.3689655172413793
+dambi	oov	ne_4	480	labeled_recall CV	0.2884097035040431
+dambi	oov	ne_4	480	labeled_recall EV	0.072
+dambi	oov	ne_4	480	labeled_recall FD	0.3360655737704918
+dambi	oov	ne_4	480	labeled_recall LC	0.2392857142857143
+dambi	oov	ne_4	480	labeled_recall MT	0.38267148014440433
+dambi	oov	ne_4	480	labeled_recall OG	0.34438775510204084
+dambi	oov	ne_4	480	labeled_recall PS	0.1592741935483871
+dambi	oov	ne_4	480	labeled_recall PT	0.7171717171717171
+dambi	oov	ne_4	480	labeled_recall TM	0.23116883116883116
+dambi	oov	ne_4	480	labeled_recall TR	0.3269230769230769
+dambi	oov	ne_4	480	precision	0.8759607425801111
+dambi	oov	ne_4	480	recall	0.6866889136077122
+dambi	oov	ne_4	480	f1	0.7698623018965964
+dambi	oov	ne_4	480	precision AF	1.0
+dambi	oov	ne_4	480	recall AF	0.13664596273291926
+dambi	oov	ne_4	480	f1 AF	0.24043715846994537
+dambi	oov	ne_4	480	precision AM	1.0
+dambi	oov	ne_4	480	recall AM	0.3689655172413793
+dambi	oov	ne_4	480	f1 AM	0.5390428211586902
+dambi	oov	ne_4	480	precision CV	1.0
+dambi	oov	ne_4	480	recall CV	0.2884097035040431
+dambi	oov	ne_4	480	f1 CV	0.4476987447698744
+dambi	oov	ne_4	480	precision EV	1.0
+dambi	oov	ne_4	480	recall EV	0.072
+dambi	oov	ne_4	480	f1 EV	0.1343283582089552
+dambi	oov	ne_4	480	precision FD	1.0
+dambi	oov	ne_4	480	recall FD	0.3360655737704918
+dambi	oov	ne_4	480	f1 FD	0.5030674846625767
+dambi	oov	ne_4	480	precision LC	1.0
+dambi	oov	ne_4	480	recall LC	0.2392857142857143
+dambi	oov	ne_4	480	f1 LC	0.3861671469740634
+dambi	oov	ne_4	480	precision MT	1.0
+dambi	oov	ne_4	480	recall MT	0.38267148014440433
+dambi	oov	ne_4	480	f1 MT	0.5535248041775457
+dambi	oov	ne_4	480	precision OG	1.0
+dambi	oov	ne_4	480	recall OG	0.34438775510204084
+dambi	oov	ne_4	480	f1 OG	0.5123339658444023
+dambi	oov	ne_4	480	precision PS	1.0
+dambi	oov	ne_4	480	recall PS	0.1592741935483871
+dambi	oov	ne_4	480	f1 PS	0.2747826086956522
+dambi	oov	ne_4	480	precision PT	1.0
+dambi	oov	ne_4	480	recall PT	0.7171717171717171
+dambi	oov	ne_4	480	f1 PT	0.8352941176470587
+dambi	oov	ne_4	480	precision TM	1.0
+dambi	oov	ne_4	480	recall TM	0.23116883116883116
+dambi	oov	ne_4	480	f1 TM	0.3755274261603376
+dambi	oov	ne_4	480	precision TR	1.0
+dambi	oov	ne_4	480	recall TR	0.3269230769230769
+dambi	oov	ne_4	480	f1 TR	0.4927536231884058
+dambi	oov	ne_4	480	chr_precision	0.8700361010830325
+dambi	oov	ne_4	480	chr_recall	0.5880330505184939
+dambi	oov	ne_4	480	chr_f1	0.7017636742662386
+dambi	oov	ne_4	480	chr_precision AF	1.0
+dambi	oov	ne_4	480	chr_recall AF	0.09875141884222474
+dambi	oov	ne_4	480	chr_f1 AF	0.1797520661157025
+dambi	oov	ne_4	480	chr_precision AM	1.0
+dambi	oov	ne_4	480	chr_recall AM	0.3338088445078459
+dambi	oov	ne_4	480	chr_f1 AM	0.5005347593582887
+dambi	oov	ne_4	480	chr_precision CV	1.0
+dambi	oov	ne_4	480	chr_recall CV	0.2165002627430373
+dambi	oov	ne_4	480	chr_f1 CV	0.35593952483801294
+dambi	oov	ne_4	480	chr_precision EV	1.0
+dambi	oov	ne_4	480	chr_recall EV	0.053246753246753244
+dambi	oov	ne_4	480	chr_f1 EV	0.10110974106041923
+dambi	oov	ne_4	480	chr_precision FD	1.0
+dambi	oov	ne_4	480	chr_recall FD	0.2935153583617747
+dambi	oov	ne_4	480	chr_f1 FD	0.45382585751978893
+dambi	oov	ne_4	480	chr_precision LC	1.0
+dambi	oov	ne_4	480	chr_recall LC	0.19171779141104295
+dambi	oov	ne_4	480	chr_f1 LC	0.3217503217503217
+dambi	oov	ne_4	480	chr_precision MT	1.0
+dambi	oov	ne_4	480	chr_recall MT	0.34912146676852557
+dambi	oov	ne_4	480	chr_f1 MT	0.5175537938844846
+dambi	oov	ne_4	480	chr_precision OG	1.0
+dambi	oov	ne_4	480	chr_recall OG	0.3112614789753504
+dambi	oov	ne_4	480	chr_f1 OG	0.4747511979358643
+dambi	oov	ne_4	480	chr_precision PS	1.0
+dambi	oov	ne_4	480	chr_recall PS	0.10846084608460846
+dambi	oov	ne_4	480	chr_f1 PS	0.195696305318717
+dambi	oov	ne_4	480	chr_precision PT	1.0
+dambi	oov	ne_4	480	chr_recall PT	0.6569717707442259
+dambi	oov	ne_4	480	chr_f1 PT	0.7929788332472897
+dambi	oov	ne_4	480	chr_precision TM	1.0
+dambi	oov	ne_4	480	chr_recall TM	0.16574585635359115
+dambi	oov	ne_4	480	chr_f1 TM	0.2843601895734597
+dambi	oov	ne_4	480	chr_precision TR	1.0
+dambi	oov	ne_4	480	chr_recall TR	0.2426284751474305
+dambi	oov	ne_4	480	chr_f1 TR	0.39050847457627114
+dambi	sentence_split	blogs	170	predicted	178
+dambi	sentence_split	blogs	170	em	0.8941176470588236
+dambi	sentence_split	blogs	170	f1	0.9654450119415344
+dambi	sentence_split	blogs	170	normalized_f1	0.9237133712408768
+dambi	sentence_split	blogs	170	ms	1.6168998554348946
+dambi	sentence_split	blogs_ko	346	predicted	357
+dambi	sentence_split	blogs_ko	346	em	0.861271676300578
+dambi	sentence_split	blogs_ko	346	f1	0.9444423904526008
+dambi	sentence_split	blogs_ko	346	normalized_f1	0.9039299260283776
+dambi	sentence_split	blogs_ko	346	ms	3.473700489848852
+dambi	sentence_split	etn	39	predicted	42
+dambi	sentence_split	etn	39	em	0.8461538461538461
+dambi	sentence_split	etn	39	f1	0.9472115487295752
+dambi	sentence_split	etn	39	normalized_f1	0.8782775626229137
+dambi	sentence_split	etn	39	ms	0.6651000585407019
+dambi	sentence_split	nested	91	predicted	93
+dambi	sentence_split	nested	91	em	0.945054945054945
+dambi	sentence_split	nested	91	f1	0.9776778279563728
+dambi	sentence_split	nested	91	normalized_f1	0.9604785296931823
+dambi	sentence_split	nested	91	ms	1.3100000796839595
+dambi	sentence_split	sample	43	predicted	43
+dambi	sentence_split	sample	43	em	0.8604651162790697
+dambi	sentence_split	sample	43	f1	0.9368108537718763
+dambi	sentence_split	sample	43	normalized_f1	0.9368108537718763
+dambi	sentence_split	sample	43	ms	0.368500011973083
+dambi	sentence_split	tweets	178	predicted	180
+dambi	sentence_split	tweets	178	em	0.8258426966292135
+dambi	sentence_split	tweets	178	f1	0.9128771460974912
+dambi	sentence_split	tweets	178	normalized_f1	0.8774949169740864
+dambi	sentence_split	tweets	178	ms	1.4573002699762583
+dambi	sentence_split	v_ending	30	predicted	30
+dambi	sentence_split	v_ending	30	em	0.8
+dambi	sentence_split	v_ending	30	f1	0.902847023266597
+dambi	sentence_split	v_ending	30	normalized_f1	0.8820321423917771
+dambi	sentence_split	v_ending	30	ms	0.46160013880580664
+dambi	sentence_split	wikipedia	326	predicted	331
+dambi	sentence_split	wikipedia	326	em	0.9601226993865031
+dambi	sentence_split	wikipedia	326	f1	0.9952519617042095
+dambi	sentence_split	wikipedia	326	normalized_f1	0.9822566775138519
+dambi	sentence_split	wikipedia	326	ms	3.3065001480281353
+dambi	sentence_split	overall	1223	em	0.8912510220768601
+dambi	sentence_split	overall	1223	f1	0.9575839744908082
+dambi	sentence_split	overall	1223	normalized_f1	0.9277195435290172
+dambi	space	written	200	baseline	0.535189234280329
+dambi	space	written	200	f1	0.8530196690024111
+dambi	space	written	200	reset_f1	0.8825644154268598
+dambi	space	written	200	ms	286.3848997512832
+dambi	join	chungcheong	140	chrf1	0.9949168841873883
+dambi	join	chungcheong	140	chrf1_no_spaces	0.9935737236701179
+dambi	join	chungcheong	140	baseline	0.8786746387643248
+dambi	join	chungcheong	140	baseline_no_spaces	0.9423312883435583
+dambi	join	gangwon	140	chrf1	0.9949554896142433
+dambi	join	gangwon	140	chrf1_no_spaces	0.9944877399733891
+dambi	join	gangwon	140	baseline	0.9006966261439694
+dambi	join	gangwon	140	baseline_no_spaces	0.9611413553594894
+dambi	join	gyeonggi	37	chrf1	0.9919447640966629
+dambi	join	gyeonggi	37	chrf1_no_spaces	0.9896602658788775
+dambi	join	gyeonggi	37	baseline	0.860204081632653
+dambi	join	gyeonggi	37	baseline_no_spaces	0.9407514450867052
+dambi	join	gyeongsang	140	chrf1	0.9947423764458465
+dambi	join	gyeongsang	140	chrf1_no_spaces	0.9958831601646736
+dambi	join	gyeongsang	140	baseline	0.8794788273615635
+dambi	join	gyeongsang	140	baseline_no_spaces	0.953834266949971
+dambi	join	hamgyeong	140	chrf1	0.9917484041725051
+dambi	join	hamgyeong	140	chrf1_no_spaces	0.9967961553864637
+dambi	join	hamgyeong	140	baseline	0.9272807404142794
+dambi	join	hamgyeong	140	baseline_no_spaces	0.9773539928486293
+dambi	join	hwanghae	105	chrf1	0.9966603053435115
+dambi	join	hwanghae	105	chrf1_no_spaces	0.9957957957957958
+dambi	join	hwanghae	105	baseline	0.8900979325353645
+dambi	join	hwanghae	105	baseline_no_spaces	0.9544648137196925
+dambi	join	jeju	140	chrf1	0.9854074889867841
+dambi	join	jeju	140	chrf1_no_spaces	0.9973055505658344
+dambi	join	jeju	140	baseline	0.8905935613682092
+dambi	join	jeju	140	baseline_no_spaces	0.957137796670209
+dambi	join	jeolla	140	chrf1	0.994122832794593
+dambi	join	jeolla	140	chrf1_no_spaces	0.9950850661625709
+dambi	join	jeolla	140	baseline	0.8896911351784998
+dambi	join	jeolla	140	baseline_no_spaces	0.9624509620773398
+dambi	join	pyeongan	41	chrf1	0.9962311557788944
+dambi	join	pyeongan	41	chrf1_no_spaces	0.9968454258675079
+dambi	join	pyeongan	41	baseline	0.9119533527696793
+dambi	join	pyeongan	41	baseline_no_spaces	0.968798751950078
+dambi	join	web	158	chrf1	0.9842386133289207
+dambi	join	web	158	chrf1_no_spaces	0.9903371494590905
+dambi	join	web	158	baseline	0.8766306373462542
+dambi	join	web	158	baseline_no_spaces	0.9540116910661631
+dambi	join	web_with_cont_typos	97	chrf1	0.9933470979582473
+dambi	join	web_with_cont_typos	97	chrf1_no_spaces	0.9956204379562044
+dambi	join	web_with_cont_typos	97	baseline	0.9120169401799895
+dambi	join	web_with_cont_typos	97	baseline_no_spaces	0.9785569400173862
+dambi	join	web_with_typos	97	chrf1	0.9928882771277816
+dambi	join	web_with_typos	97	chrf1_no_spaces	0.995036496350365
+dambi	join	web_with_typos	97	baseline	0.9064869418702611
+dambi	join	web_with_typos	97	baseline_no_spaces	0.977545994495147
+dambi	join	written	33	chrf1	0.9891089108910891
+dambi	join	written	33	chrf1_no_spaces	0.9925229651783807
+dambi	join	written	33	baseline	0.8558071585098612
+dambi	join	written	33	baseline_no_spaces	0.9423842447098261
+baseline	sentence_split	blogs	170	predicted	151
+baseline	sentence_split	blogs	170	em	0.5352941176470588
+baseline	sentence_split	blogs	170	f1	0.6684714094676742
+baseline	sentence_split	blogs	170	normalized_f1	0.5988350898386133
+baseline	sentence_split	blogs	170	ms	0.24500011932104826
+baseline	sentence_split	blogs_ko	346	predicted	243
+baseline	sentence_split	blogs_ko	346	em	0.43641618497109824
+baseline	sentence_split	blogs_ko	346	f1	0.5572404624584087
+baseline	sentence_split	blogs_ko	346	normalized_f1	0.5260694127475705
+baseline	sentence_split	blogs_ko	346	ms	0.18179952166974545
+baseline	sentence_split	etn	39	predicted	26
+baseline	sentence_split	etn	39	em	0.46153846153846156
+baseline	sentence_split	etn	39	f1	0.598572405384838
+baseline	sentence_split	etn	39	normalized_f1	0.598572405384838
+baseline	sentence_split	etn	39	ms	0.026300083845853806
+baseline	sentence_split	nested	91	predicted	104
+baseline	sentence_split	nested	91	em	0.6813186813186813
+baseline	sentence_split	nested	91	f1	0.8543774047012218
+baseline	sentence_split	nested	91	normalized_f1	0.7599068978015928
+baseline	sentence_split	nested	91	ms	0.08880032692104578
+baseline	sentence_split	sample	43	predicted	26
+baseline	sentence_split	sample	43	em	0.3488372093023256
+baseline	sentence_split	sample	43	f1	0.5243058638358143
+baseline	sentence_split	sample	43	normalized_f1	0.5243058638358143
+baseline	sentence_split	sample	43	ms	0.02010003663599491
+baseline	sentence_split	tweets	178	predicted	140
+baseline	sentence_split	tweets	178	em	0.5112359550561798
+baseline	sentence_split	tweets	178	f1	0.6544580735529201
+baseline	sentence_split	tweets	178	normalized_f1	0.61806383439721
+baseline	sentence_split	tweets	178	ms	0.08179957512766123
+baseline	sentence_split	v_ending	30	predicted	6
+baseline	sentence_split	v_ending	30	em	0
+baseline	sentence_split	v_ending	30	f1	0.11358529772560642
+baseline	sentence_split	v_ending	30	normalized_f1	0.11358529772560642
+baseline	sentence_split	v_ending	30	ms	0.011500087566673756
+baseline	sentence_split	wikipedia	326	predicted	267
+baseline	sentence_split	wikipedia	326	em	0.6625766871165644
+baseline	sentence_split	wikipedia	326	f1	0.76664316188927
+baseline	sentence_split	wikipedia	326	normalized_f1	0.7637927431804696
+baseline	sentence_split	wikipedia	326	ms	0.2615000121295452
+baseline	sentence_split	overall	1223	em	0.526573998364677
+baseline	sentence_split	overall	1223	f1	0.6540555406401994
+baseline	sentence_split	overall	1223	normalized_f1	0.6224712522235666
+Kiwi	disambiguate	distant	39	accuracy	0.717948717948718
+Kiwi	disambiguate	irregular_verbs	157	accuracy	0.8152866242038217
+Kiwi	disambiguate	nouns	176	accuracy	0.9488636363636364
+Kiwi	disambiguate	verb_vs_adj	138	accuracy	0.8768115942028986
+Kiwi	tokenize	chungcheong	140	macro_f1	0.8066592345946417
+Kiwi	tokenize	gangwon	140	macro_f1	0.7429811024706792
+Kiwi	tokenize	gyeonggi	37	macro_f1	0.8688438720890449
+Kiwi	tokenize	gyeongsang	140	macro_f1	0.7234658126751128
+Kiwi	tokenize	hamgyeong	140	macro_f1	0.5404690487580089
+Kiwi	tokenize	hwanghae	105	macro_f1	0.6592476155919224
+Kiwi	tokenize	jeju	140	macro_f1	0.5563208117829743
+Kiwi	tokenize	jeolla	140	macro_f1	0.7329524734158849
+Kiwi	tokenize	pyeongan	41	macro_f1	0.5647676278078071
+Kiwi	tokenize	web	158	macro_f1	0.8694716466277758
+Kiwi	tokenize	web_with_cont_typos	97	macro_f1	0.7675664299319529
+Kiwi	tokenize	web_with_typos	97	macro_f1	0.8371855437024922
+Kiwi	tokenize	written	33	macro_f1	0.9179493672570169
+Kiwi	tokenize	dialect-mean	9	macro_f1	0.6884119554651196
+Kiwi	tokenize	general-mean	4	macro_f1	0.8480432468798095
+Kiwi	tokenize	all-mean	13	macro_f1	0.7375292759004087
+Kiwi	oov	ne_1	480	labeled_recall	0.5922077922077922
+Kiwi	oov	ne_1	480	labeled_recall AF	0.6617647058823529
+Kiwi	oov	ne_1	480	labeled_recall AM	0.7307692307692307
+Kiwi	oov	ne_1	480	labeled_recall CV	0.3333333333333333
+Kiwi	oov	ne_1	480	labeled_recall EV	0.29411764705882354
+Kiwi	oov	ne_1	480	labeled_recall FD	0.3333333333333333
+Kiwi	oov	ne_1	480	labeled_recall LC	0.7142857142857143
+Kiwi	oov	ne_1	480	labeled_recall MT	0.6551724137931034
+Kiwi	oov	ne_1	480	labeled_recall OG	0.7
+Kiwi	oov	ne_1	480	labeled_recall PS	0.822429906542056
+Kiwi	oov	ne_1	480	labeled_recall PT	0.7551020408163265
+Kiwi	oov	ne_1	480	labeled_recall TM	0.4936708860759494
+Kiwi	oov	ne_1	480	labeled_recall TR	0.4
+Kiwi	oov	ne_1	480	precision	0.8197720646700238
+Kiwi	oov	ne_1	480	recall	0.8885377765010054
+Kiwi	oov	ne_1	480	f1	0.8527708850289496
+Kiwi	oov	ne_1	480	precision AF	1.0
+Kiwi	oov	ne_1	480	recall AF	0.6617647058823529
+Kiwi	oov	ne_1	480	f1 AF	0.7964601769911505
+Kiwi	oov	ne_1	480	precision AM	1.0
+Kiwi	oov	ne_1	480	recall AM	0.7307692307692307
+Kiwi	oov	ne_1	480	f1 AM	0.8444444444444443
+Kiwi	oov	ne_1	480	precision CV	1.0
+Kiwi	oov	ne_1	480	recall CV	0.3333333333333333
+Kiwi	oov	ne_1	480	f1 CV	0.5
+Kiwi	oov	ne_1	480	precision EV	1.0
+Kiwi	oov	ne_1	480	recall EV	0.29411764705882354
+Kiwi	oov	ne_1	480	f1 EV	0.45454545454545453
+Kiwi	oov	ne_1	480	precision FD	1.0
+Kiwi	oov	ne_1	480	recall FD	0.3333333333333333
+Kiwi	oov	ne_1	480	f1 FD	0.5
+Kiwi	oov	ne_1	480	precision LC	1.0
+Kiwi	oov	ne_1	480	recall LC	0.7142857142857143
+Kiwi	oov	ne_1	480	f1 LC	0.8333333333333333
+Kiwi	oov	ne_1	480	precision MT	1.0
+Kiwi	oov	ne_1	480	recall MT	0.6551724137931034
+Kiwi	oov	ne_1	480	f1 MT	0.7916666666666666
+Kiwi	oov	ne_1	480	precision OG	1.0
+Kiwi	oov	ne_1	480	recall OG	0.7
+Kiwi	oov	ne_1	480	f1 OG	0.8235294117647058
+Kiwi	oov	ne_1	480	precision PS	0.9887640449438202
+Kiwi	oov	ne_1	480	recall PS	0.822429906542056
+Kiwi	oov	ne_1	480	f1 PS	0.8979591836734695
+Kiwi	oov	ne_1	480	precision PT	1.0
+Kiwi	oov	ne_1	480	recall PT	0.7551020408163265
+Kiwi	oov	ne_1	480	f1 PT	0.8604651162790697
+Kiwi	oov	ne_1	480	precision TM	1.0
+Kiwi	oov	ne_1	480	recall TM	0.4936708860759494
+Kiwi	oov	ne_1	480	f1 TM	0.6610169491525424
+Kiwi	oov	ne_1	480	precision TR	1.0
+Kiwi	oov	ne_1	480	recall TR	0.4
+Kiwi	oov	ne_1	480	f1 TR	0.5714285714285715
+Kiwi	oov	ne_1	480	chr_precision	0.8221530535580123
+Kiwi	oov	ne_1	480	chr_recall	0.8052985702270816
+Kiwi	oov	ne_1	480	chr_f1	0.8136385363003877
+Kiwi	oov	ne_1	480	chr_precision AF	1.0
+Kiwi	oov	ne_1	480	chr_recall AF	0.6256544502617801
+Kiwi	oov	ne_1	480	chr_f1 AF	0.7697262479871175
+Kiwi	oov	ne_1	480	chr_precision AM	1.0
+Kiwi	oov	ne_1	480	chr_recall AM	0.7384615384615385
+Kiwi	oov	ne_1	480	chr_f1 AM	0.8495575221238938
+Kiwi	oov	ne_1	480	chr_precision CV	1.0
+Kiwi	oov	ne_1	480	chr_recall CV	0.33507853403141363
+Kiwi	oov	ne_1	480	chr_f1 CV	0.5019607843137256
+Kiwi	oov	ne_1	480	chr_precision EV	1.0
+Kiwi	oov	ne_1	480	chr_recall EV	0.24923076923076923
+Kiwi	oov	ne_1	480	chr_f1 EV	0.39901477832512317
+Kiwi	oov	ne_1	480	chr_precision FD	1.0
+Kiwi	oov	ne_1	480	chr_recall FD	0.38461538461538464
+Kiwi	oov	ne_1	480	chr_f1 FD	0.5555555555555556
+Kiwi	oov	ne_1	480	chr_precision LC	1.0
+Kiwi	oov	ne_1	480	chr_recall LC	0.7104247104247104
+Kiwi	oov	ne_1	480	chr_f1 LC	0.8306997742663658
+Kiwi	oov	ne_1	480	chr_precision MT	1.0
+Kiwi	oov	ne_1	480	chr_recall MT	0.631768953068592
+Kiwi	oov	ne_1	480	chr_f1 MT	0.7743362831858407
+Kiwi	oov	ne_1	480	chr_precision OG	1.0
+Kiwi	oov	ne_1	480	chr_recall OG	0.6847058823529412
+Kiwi	oov	ne_1	480	chr_f1 OG	0.8128491620111732
+Kiwi	oov	ne_1	480	chr_precision PS	0.9853300733496333
+Kiwi	oov	ne_1	480	chr_recall PS	0.8141414141414142
+Kiwi	oov	ne_1	480	chr_f1 PS	0.8915929203539823
+Kiwi	oov	ne_1	480	chr_precision PT	1.0
+Kiwi	oov	ne_1	480	chr_recall PT	0.6965174129353234
+Kiwi	oov	ne_1	480	chr_f1 PT	0.8211143695014663
+Kiwi	oov	ne_1	480	chr_precision TM	1.0
+Kiwi	oov	ne_1	480	chr_recall TM	0.4108527131782946
+Kiwi	oov	ne_1	480	chr_f1 TM	0.5824175824175825
+Kiwi	oov	ne_1	480	chr_precision TR	1.0
+Kiwi	oov	ne_1	480	chr_recall TR	0.36123348017621143
+Kiwi	oov	ne_1	480	chr_f1 TR	0.5307443365695793
+Kiwi	oov	ne_2	480	labeled_recall	0.5980066445182725
+Kiwi	oov	ne_2	480	labeled_recall AF	0.6641221374045801
+Kiwi	oov	ne_2	480	labeled_recall AM	0.7549019607843137
+Kiwi	oov	ne_2	480	labeled_recall CV	0.3851851851851852
+Kiwi	oov	ne_2	480	labeled_recall EV	0.31
+Kiwi	oov	ne_2	480	labeled_recall FD	0.3333333333333333
+Kiwi	oov	ne_2	480	labeled_recall LC	0.7207207207207207
+Kiwi	oov	ne_2	480	labeled_recall MT	0.631578947368421
+Kiwi	oov	ne_2	480	labeled_recall OG	0.7006369426751592
+Kiwi	oov	ne_2	480	labeled_recall PS	0.8169014084507042
+Kiwi	oov	ne_2	480	labeled_recall PT	0.7551020408163265
+Kiwi	oov	ne_2	480	labeled_recall TM	0.4768211920529801
+Kiwi	oov	ne_2	480	labeled_recall TR	0.4020618556701031
+Kiwi	oov	ne_2	480	precision	0.8464252116650988
+Kiwi	oov	ne_2	480	recall	0.8998624828103513
+Kiwi	oov	ne_2	480	f1	0.8723262437132643
+Kiwi	oov	ne_2	480	precision AF	1.0
+Kiwi	oov	ne_2	480	recall AF	0.6641221374045801
+Kiwi	oov	ne_2	480	f1 AF	0.798165137614679
+Kiwi	oov	ne_2	480	precision AM	1.0
+Kiwi	oov	ne_2	480	recall AM	0.7549019607843137
+Kiwi	oov	ne_2	480	f1 AM	0.8603351955307262
+Kiwi	oov	ne_2	480	precision CV	1.0
+Kiwi	oov	ne_2	480	recall CV	0.3851851851851852
+Kiwi	oov	ne_2	480	f1 CV	0.5561497326203209
+Kiwi	oov	ne_2	480	precision EV	1.0
+Kiwi	oov	ne_2	480	recall EV	0.31
+Kiwi	oov	ne_2	480	f1 EV	0.47328244274809156
+Kiwi	oov	ne_2	480	precision FD	1.0
+Kiwi	oov	ne_2	480	recall FD	0.3333333333333333
+Kiwi	oov	ne_2	480	f1 FD	0.5
+Kiwi	oov	ne_2	480	precision LC	1.0
+Kiwi	oov	ne_2	480	recall LC	0.7207207207207207
+Kiwi	oov	ne_2	480	f1 LC	0.837696335078534
+Kiwi	oov	ne_2	480	precision MT	1.0
+Kiwi	oov	ne_2	480	recall MT	0.631578947368421
+Kiwi	oov	ne_2	480	f1 MT	0.7741935483870968
+Kiwi	oov	ne_2	480	precision OG	1.0
+Kiwi	oov	ne_2	480	recall OG	0.7006369426751592
+Kiwi	oov	ne_2	480	f1 OG	0.8239700374531835
+Kiwi	oov	ne_2	480	precision PS	0.9942857142857143
+Kiwi	oov	ne_2	480	recall PS	0.8169014084507042
+Kiwi	oov	ne_2	480	f1 PS	0.8969072164948453
+Kiwi	oov	ne_2	480	precision PT	1.0
+Kiwi	oov	ne_2	480	recall PT	0.7551020408163265
+Kiwi	oov	ne_2	480	f1 PT	0.8604651162790697
+Kiwi	oov	ne_2	480	precision TM	1.0
+Kiwi	oov	ne_2	480	recall TM	0.4768211920529801
+Kiwi	oov	ne_2	480	f1 TM	0.6457399103139013
+Kiwi	oov	ne_2	480	precision TR	1.0
+Kiwi	oov	ne_2	480	recall TR	0.4020618556701031
+Kiwi	oov	ne_2	480	f1 TR	0.573529411764706
+Kiwi	oov	ne_2	480	chr_precision	0.8408813922878174
+Kiwi	oov	ne_2	480	chr_recall	0.8278063060901282
+Kiwi	oov	ne_2	480	chr_f1	0.8342926239419589
+Kiwi	oov	ne_2	480	chr_precision AF	1.0
+Kiwi	oov	ne_2	480	chr_recall AF	0.6232876712328768
+Kiwi	oov	ne_2	480	chr_f1 AF	0.7679324894514769
+Kiwi	oov	ne_2	480	chr_precision AM	1.0
+Kiwi	oov	ne_2	480	chr_recall AM	0.767578125
+Kiwi	oov	ne_2	480	chr_f1 AM	0.8685082872928177
+Kiwi	oov	ne_2	480	chr_precision CV	1.0
+Kiwi	oov	ne_2	480	chr_recall CV	0.3861671469740634
+Kiwi	oov	ne_2	480	chr_f1 CV	0.5571725571725571
+Kiwi	oov	ne_2	480	chr_precision EV	1.0
+Kiwi	oov	ne_2	480	chr_recall EV	0.2601246105919003
+Kiwi	oov	ne_2	480	chr_f1 EV	0.4128553770086526
+Kiwi	oov	ne_2	480	chr_precision FD	1.0
+Kiwi	oov	ne_2	480	chr_recall FD	0.391025641025641
+Kiwi	oov	ne_2	480	chr_f1 FD	0.5622119815668203
+Kiwi	oov	ne_2	480	chr_precision LC	1.0
+Kiwi	oov	ne_2	480	chr_recall LC	0.7198443579766537
+Kiwi	oov	ne_2	480	chr_f1 LC	0.83710407239819
+Kiwi	oov	ne_2	480	chr_precision MT	1.0
+Kiwi	oov	ne_2	480	chr_recall MT	0.6124314442413162
+Kiwi	oov	ne_2	480	chr_f1 MT	0.7596371882086168
+Kiwi	oov	ne_2	480	chr_precision OG	1.0
+Kiwi	oov	ne_2	480	chr_recall OG	0.6658653846153846
+Kiwi	oov	ne_2	480	chr_f1 OG	0.7994227994227994
+Kiwi	oov	ne_2	480	chr_precision PS	0.9925650557620818
+Kiwi	oov	ne_2	480	chr_recall PS	0.814852492370295
+Kiwi	oov	ne_2	480	chr_f1 PS	0.894972067039106
+Kiwi	oov	ne_2	480	chr_precision PT	1.0
+Kiwi	oov	ne_2	480	chr_recall PT	0.7114427860696517
+Kiwi	oov	ne_2	480	chr_f1 PT	0.8313953488372093
+Kiwi	oov	ne_2	480	chr_precision TM	1.0
+Kiwi	oov	ne_2	480	chr_recall TM	0.401894451962111
+Kiwi	oov	ne_2	480	chr_f1 TM	0.5733590733590733
+Kiwi	oov	ne_2	480	chr_precision TR	1.0
+Kiwi	oov	ne_2	480	chr_recall TR	0.3744394618834081
+Kiwi	oov	ne_2	480	chr_f1 TR	0.5448613376835236
+Kiwi	oov	ne_4	480	labeled_recall	0.6141304347826086
+Kiwi	oov	ne_4	480	labeled_recall AF	0.6645962732919255
+Kiwi	oov	ne_4	480	labeled_recall AM	0.7689655172413793
+Kiwi	oov	ne_4	480	labeled_recall CV	0.431266846361186
+Kiwi	oov	ne_4	480	labeled_recall EV	0.352
+Kiwi	oov	ne_4	480	labeled_recall FD	0.3442622950819672
+Kiwi	oov	ne_4	480	labeled_recall LC	0.7142857142857143
+Kiwi	oov	ne_4	480	labeled_recall MT	0.6498194945848376
+Kiwi	oov	ne_4	480	labeled_recall OG	0.7193877551020408
+Kiwi	oov	ne_4	480	labeled_recall PS	0.8245967741935484
+Kiwi	oov	ne_4	480	labeled_recall PT	0.8080808080808081
+Kiwi	oov	ne_4	480	labeled_recall TM	0.4597402597402597
+Kiwi	oov	ne_4	480	labeled_recall TR	0.4461538461538462
+Kiwi	oov	ne_4	480	precision	0.8641011014085743
+Kiwi	oov	ne_4	480	recall	0.9126807563959956
+Kiwi	oov	ne_4	480	f1	0.8877268116758708
+Kiwi	oov	ne_4	480	precision AF	1.0
+Kiwi	oov	ne_4	480	recall AF	0.6645962732919255
+Kiwi	oov	ne_4	480	f1 AF	0.7985074626865671
+Kiwi	oov	ne_4	480	precision AM	1.0
+Kiwi	oov	ne_4	480	recall AM	0.7689655172413793
+Kiwi	oov	ne_4	480	f1 AM	0.8693957115009747
+Kiwi	oov	ne_4	480	precision CV	1.0
+Kiwi	oov	ne_4	480	recall CV	0.431266846361186
+Kiwi	oov	ne_4	480	f1 CV	0.6026365348399247
+Kiwi	oov	ne_4	480	precision EV	1.0
+Kiwi	oov	ne_4	480	recall EV	0.352
+Kiwi	oov	ne_4	480	f1 EV	0.5207100591715976
+Kiwi	oov	ne_4	480	precision FD	1.0
+Kiwi	oov	ne_4	480	recall FD	0.3442622950819672
+Kiwi	oov	ne_4	480	f1 FD	0.5121951219512195
+Kiwi	oov	ne_4	480	precision LC	1.0
+Kiwi	oov	ne_4	480	recall LC	0.7142857142857143
+Kiwi	oov	ne_4	480	f1 LC	0.8333333333333333
+Kiwi	oov	ne_4	480	precision MT	1.0
+Kiwi	oov	ne_4	480	recall MT	0.6498194945848376
+Kiwi	oov	ne_4	480	f1 MT	0.7877461706783371
+Kiwi	oov	ne_4	480	precision OG	1.0
+Kiwi	oov	ne_4	480	recall OG	0.7193877551020408
+Kiwi	oov	ne_4	480	f1 OG	0.8367952522255193
+Kiwi	oov	ne_4	480	precision PS	0.9903147699757869
+Kiwi	oov	ne_4	480	recall PS	0.8245967741935484
+Kiwi	oov	ne_4	480	f1 PS	0.8998899889988998
+Kiwi	oov	ne_4	480	precision PT	1.0
+Kiwi	oov	ne_4	480	recall PT	0.8080808080808081
+Kiwi	oov	ne_4	480	f1 PT	0.893854748603352
+Kiwi	oov	ne_4	480	precision TM	1.0
+Kiwi	oov	ne_4	480	recall TM	0.4597402597402597
+Kiwi	oov	ne_4	480	f1 TM	0.6298932384341637
+Kiwi	oov	ne_4	480	precision TR	1.0
+Kiwi	oov	ne_4	480	recall TR	0.4461538461538462
+Kiwi	oov	ne_4	480	f1 TR	0.6170212765957447
+Kiwi	oov	ne_4	480	chr_precision	0.8551375526157546
+Kiwi	oov	ne_4	480	chr_recall	0.8411800587811235
+Kiwi	oov	ne_4	480	chr_f1	0.848101383776732
+Kiwi	oov	ne_4	480	chr_precision AF	1.0
+Kiwi	oov	ne_4	480	chr_recall AF	0.6135073779795687
+Kiwi	oov	ne_4	480	chr_f1 AF	0.7604642982764684
+Kiwi	oov	ne_4	480	chr_precision AM	1.0
+Kiwi	oov	ne_4	480	chr_recall AM	0.7767475035663338
+Kiwi	oov	ne_4	480	chr_f1 AM	0.874347651545564
+Kiwi	oov	ne_4	480	chr_precision CV	1.0
+Kiwi	oov	ne_4	480	chr_recall CV	0.3988439306358382
+Kiwi	oov	ne_4	480	chr_f1 CV	0.5702479338842975
+Kiwi	oov	ne_4	480	chr_precision EV	1.0
+Kiwi	oov	ne_4	480	chr_recall EV	0.2902597402597403
+Kiwi	oov	ne_4	480	chr_f1 EV	0.4499245093105184
+Kiwi	oov	ne_4	480	chr_precision FD	1.0
+Kiwi	oov	ne_4	480	chr_recall FD	0.3993174061433447
+Kiwi	oov	ne_4	480	chr_f1 FD	0.5707317073170732
+Kiwi	oov	ne_4	480	chr_precision LC	1.0
+Kiwi	oov	ne_4	480	chr_recall LC	0.7162576687116564
+Kiwi	oov	ne_4	480	chr_f1 LC	0.8346738159070598
+Kiwi	oov	ne_4	480	chr_precision MT	1.0
+Kiwi	oov	ne_4	480	chr_recall MT	0.6203208556149733
+Kiwi	oov	ne_4	480	chr_f1 MT	0.7656765676567657
+Kiwi	oov	ne_4	480	chr_precision OG	1.0
+Kiwi	oov	ne_4	480	chr_recall OG	0.6718221362977284
+Kiwi	oov	ne_4	480	chr_f1 OG	0.8037004914715236
+Kiwi	oov	ne_4	480	chr_precision PS	0.990301724137931
+Kiwi	oov	ne_4	480	chr_recall PS	0.8271827182718272
+Kiwi	oov	ne_4	480	chr_f1 PS	0.9014222658165768
+Kiwi	oov	ne_4	480	chr_precision PT	1.0
+Kiwi	oov	ne_4	480	chr_recall PT	0.76732249786142
+Kiwi	oov	ne_4	480	chr_f1 PT	0.8683446272991288
+Kiwi	oov	ne_4	480	chr_precision TM	1.0
+Kiwi	oov	ne_4	480	chr_recall TM	0.39723756906077345
+Kiwi	oov	ne_4	480	chr_f1 TM	0.5686041913799921
+Kiwi	oov	ne_4	480	chr_precision TR	1.0
+Kiwi	oov	ne_4	480	chr_recall TR	0.42207245155855094
+Kiwi	oov	ne_4	480	chr_f1 TR	0.5936018957345971
+Kiwi	sentence_split	blogs	170	predicted	182
+Kiwi	sentence_split	blogs	170	em	0.8176470588235294
+Kiwi	sentence_split	blogs	170	f1	0.9341269779783727
+Kiwi	sentence_split	blogs	170	normalized_f1	0.8715574089291528
+Kiwi	sentence_split	blogs	170	ms	62.83079972490668
+Kiwi	sentence_split	blogs_ko	346	predicted	360
+Kiwi	sentence_split	blogs_ko	346	em	0.7803468208092486
+Kiwi	sentence_split	blogs_ko	346	f1	0.9093218797758469
+Kiwi	sentence_split	blogs_ko	346	normalized_f1	0.8513237584268549
+Kiwi	sentence_split	blogs_ko	346	ms	119.91420015692711
+Kiwi	sentence_split	etn	39	predicted	38
+Kiwi	sentence_split	etn	39	em	0.8717948717948718
+Kiwi	sentence_split	etn	39	f1	0.9328848771819594
+Kiwi	sentence_split	etn	39	normalized_f1	0.9328848771819594
+Kiwi	sentence_split	etn	39	ms	11.944699683226645
+Kiwi	sentence_split	nested	91	predicted	91
+Kiwi	sentence_split	nested	91	em	0.7912087912087912
+Kiwi	sentence_split	nested	91	f1	0.9169922232043318
+Kiwi	sentence_split	nested	91	normalized_f1	0.8796329117020117
+Kiwi	sentence_split	nested	91	ms	52.073100581765175
+Kiwi	sentence_split	sample	43	predicted	41
+Kiwi	sentence_split	sample	43	em	0.9069767441860465
+Kiwi	sentence_split	sample	43	f1	0.9418926041626493
+Kiwi	sentence_split	sample	43	normalized_f1	0.9418926041626493
+Kiwi	sentence_split	sample	43	ms	13.606799999251962
+Kiwi	sentence_split	tweets	178	predicted	176
+Kiwi	sentence_split	tweets	178	em	0.7584269662921348
+Kiwi	sentence_split	tweets	178	f1	0.8799330857656029
+Kiwi	sentence_split	tweets	178	normalized_f1	0.8323599443754826
+Kiwi	sentence_split	tweets	178	ms	39.7132997168228
+Kiwi	sentence_split	v_ending	30	predicted	19
+Kiwi	sentence_split	v_ending	30	em	0.3
+Kiwi	sentence_split	v_ending	30	f1	0.5104919507969221
+Kiwi	sentence_split	v_ending	30	normalized_f1	0.5104919507969221
+Kiwi	sentence_split	v_ending	30	ms	5.95340016297996
+Kiwi	sentence_split	wikipedia	326	predicted	326
+Kiwi	sentence_split	wikipedia	326	em	0.9846625766871165
+Kiwi	sentence_split	wikipedia	326	f1	0.9960056383310631
+Kiwi	sentence_split	wikipedia	326	normalized_f1	0.9930602546791756
+Kiwi	sentence_split	wikipedia	326	ms	160.85569991264492
+Kiwi	sentence_split	overall	1223	em	0.8331970564186427
+Kiwi	sentence_split	overall	1223	f1	0.9242827694567151
+Kiwi	sentence_split	overall	1223	normalized_f1	0.8886882573473229
+Kiwi	space	written	200	baseline	0.535189234280329
+Kiwi	space	written	200	f1	0.9373033159376755
+Kiwi	space	written	200	reset_f1	0.9388866409762585
+Kiwi	space	written	200	ms	441.9144007842988
+Kiwi	join	chungcheong	140	chrf1	0.9912087912087912
+Kiwi	join	chungcheong	140	chrf1_no_spaces	0.989657631954351
+Kiwi	join	chungcheong	140	baseline	0.7898308984240193
+Kiwi	join	chungcheong	140	baseline_no_spaces	0.8923605150214592
+Kiwi	join	gangwon	140	chrf1	0.9885773624091381
+Kiwi	join	gangwon	140	chrf1_no_spaces	0.9865095952878586
+Kiwi	join	gangwon	140	baseline	0.8034038293079715
+Kiwi	join	gangwon	140	baseline_no_spaces	0.906891495601173
+Kiwi	join	gyeonggi	37	chrf1	0.9925330269959793
+Kiwi	join	gyeonggi	37	chrf1_no_spaces	0.9904200442151806
+Kiwi	join	gyeonggi	37	baseline	0.7879078694817658
+Kiwi	join	gyeonggi	37	baseline_no_spaces	0.8928317955997161
+Kiwi	join	gyeongsang	140	chrf1	0.9915890657855212
+Kiwi	join	gyeongsang	140	chrf1_no_spaces	0.9917679341434732
+Kiwi	join	gyeongsang	140	baseline	0.8199282786885246
+Kiwi	join	gyeongsang	140	baseline_no_spaces	0.9282442748091603
+Kiwi	join	hamgyeong	140	chrf1	0.9846010265982268
+Kiwi	join	hamgyeong	140	chrf1_no_spaces	0.9878024395120976
+Kiwi	join	hamgyeong	140	baseline	0.8480109739368998
+Kiwi	join	hamgyeong	140	baseline_no_spaces	0.9368523949169111
+Kiwi	join	hwanghae	105	chrf1	0.9880952380952381
+Kiwi	join	hwanghae	105	chrf1_no_spaces	0.9850209706411025
+Kiwi	join	hwanghae	105	baseline	0.8050847457627118
+Kiwi	join	hwanghae	105	baseline_no_spaces	0.906929544795593
+Kiwi	join	jeju	140	chrf1	0.9869164026993527
+Kiwi	join	jeju	140	chrf1_no_spaces	0.9854708520179373
+Kiwi	join	jeju	140	baseline	0.8109576101074507
+Kiwi	join	jeju	140	baseline_no_spaces	0.8977547495682211
+Kiwi	join	jeolla	140	chrf1	0.9888530360809622
+Kiwi	join	jeolla	140	chrf1_no_spaces	0.9886877828054299
+Kiwi	join	jeolla	140	baseline	0.8
+Kiwi	join	jeolla	140	baseline_no_spaces	0.9053512923188933
+Kiwi	join	pyeongan	41	chrf1	0.9640644361833953
+Kiwi	join	pyeongan	41	chrf1_no_spaces	0.9565891472868217
+Kiwi	join	pyeongan	41	baseline	0.7723785166240409
+Kiwi	join	pyeongan	41	baseline_no_spaces	0.8780487804878049
+Kiwi	join	web	158	chrf1	0.9930805883571576
+Kiwi	join	web	158	chrf1_no_spaces	0.9917589627841058
+Kiwi	join	web	158	baseline	0.8042744656917885
+Kiwi	join	web	158	baseline_no_spaces	0.9070253196800652
+Kiwi	join	web_with_cont_typos	97	chrf1	0.9877588376615948
+Kiwi	join	web_with_cont_typos	97	chrf1_no_spaces	0.9851701075894155
+Kiwi	join	web_with_cont_typos	97	baseline	0.7834736036725325
+Kiwi	join	web_with_cont_typos	97	baseline_no_spaces	0.8850398100293337
+Kiwi	join	web_with_typos	97	chrf1	0.9883295194508009
+Kiwi	join	web_with_typos	97	chrf1_no_spaces	0.9860383944153578
+Kiwi	join	web_with_typos	97	baseline	0.7835564053537285
+Kiwi	join	web_with_typos	97	baseline_no_spaces	0.8883284293120358
+Kiwi	join	written	33	chrf1	0.9942043384666336
+Kiwi	join	written	33	chrf1_no_spaces	0.992519769181449
+Kiwi	join	written	33	baseline	0.8252523816294611
+Kiwi	join	written	33	baseline_no_spaces	0.9254477301124532
+Kiwi-all	tokenize	chungcheong	140	macro_f1	0.8944314680067228
+Kiwi-all	tokenize	gangwon	140	macro_f1	0.8635139015996268
+Kiwi-all	tokenize	gyeonggi	37	macro_f1	0.9086663797087997
+Kiwi-all	tokenize	gyeongsang	140	macro_f1	0.8266428673489541
+Kiwi-all	tokenize	hamgyeong	140	macro_f1	0.8245004894875938
+Kiwi-all	tokenize	hwanghae	105	macro_f1	0.8194719283790258
+Kiwi-all	tokenize	jeju	140	macro_f1	0.7967382326169187
+Kiwi-all	tokenize	jeolla	140	macro_f1	0.8444658685596599
+Kiwi-all	tokenize	pyeongan	41	macro_f1	0.8066087079989831
+Kiwi-all	tokenize	web	158	macro_f1	0.8684964565638014
+Kiwi-all	tokenize	web_with_cont_typos	97	macro_f1	0.791806418608455
+Kiwi-all	tokenize	web_with_typos	97	macro_f1	0.8619682689332728
+Kiwi-all	tokenize	written	33	macro_f1	0.9179493672570169
+Kiwi-all	tokenize	dialect-mean	9	macro_f1	0.8427822048562539
+Kiwi-all	tokenize	general-mean	4	macro_f1	0.8600551278406365
+Kiwi-all	tokenize	all-mean	13	macro_f1	0.8480969503899101
+MeCab	disambiguate	distant	39	accuracy	0.5384615384615384
+MeCab	disambiguate	irregular_verbs	157	accuracy	0.3630573248407643
+MeCab	disambiguate	nouns	176	accuracy	0.6193181818181818
+MeCab	disambiguate	verb_vs_adj	138	accuracy	0.36231884057971014
+MeCab	tokenize	chungcheong	140	macro_f1	0.6443014314457084
+MeCab	tokenize	gangwon	140	macro_f1	0.5733993840507382
+MeCab	tokenize	gyeonggi	37	macro_f1	0.6609783997575407
+MeCab	tokenize	gyeongsang	140	macro_f1	0.6044698623923278
+MeCab	tokenize	hamgyeong	140	macro_f1	0.44567858104046787
+MeCab	tokenize	hwanghae	105	macro_f1	0.5199296302032781
+MeCab	tokenize	jeju	140	macro_f1	0.46847694707319426
+MeCab	tokenize	jeolla	140	macro_f1	0.602216605778149
+MeCab	tokenize	pyeongan	41	macro_f1	0.47572477949643205
+MeCab	tokenize	web	158	macro_f1	0.7473452383231751
+MeCab	tokenize	web_with_cont_typos	97	macro_f1	0.5670826538825171
+MeCab	tokenize	web_with_typos	97	macro_f1	0.6326669700498128
+MeCab	tokenize	written	33	macro_f1	0.8552536096113673
+MeCab	tokenize	dialect-mean	9	macro_f1	0.5550195134708708
+MeCab	tokenize	general-mean	4	macro_f1	0.700587117966718
+MeCab	tokenize	all-mean	13	macro_f1	0.5998095456234391
+MeCab	oov	ne_1	480	labeled_recall	0.17012987012987013
+MeCab	oov	ne_1	480	labeled_recall AF	0.058823529411764705
+MeCab	oov	ne_1	480	labeled_recall AM	0.23076923076923078
+MeCab	oov	ne_1	480	labeled_recall CV	0.06944444444444445
+MeCab	oov	ne_1	480	labeled_recall EV	0.0
+MeCab	oov	ne_1	480	labeled_recall FD	0.041666666666666664
+MeCab	oov	ne_1	480	labeled_recall LC	0.26785714285714285
+MeCab	oov	ne_1	480	labeled_recall MT	0.22413793103448276
+MeCab	oov	ne_1	480	labeled_recall OG	0.05
+MeCab	oov	ne_1	480	labeled_recall PS	0.4485981308411215
+MeCab	oov	ne_1	480	labeled_recall PT	0.30612244897959184
+MeCab	oov	ne_1	480	labeled_recall TM	0.0759493670886076
+MeCab	oov	ne_1	480	labeled_recall TR	0.14
+MeCab	oov	ne_1	480	precision	0.6253547776726585
+MeCab	oov	ne_1	480	recall	0.7595518529158288
+MeCab	oov	ne_1	480	f1	0.685951485276949
+MeCab	oov	ne_1	480	precision AF	1.0
+MeCab	oov	ne_1	480	recall AF	0.058823529411764705
+MeCab	oov	ne_1	480	f1 AF	0.1111111111111111
+MeCab	oov	ne_1	480	precision AM	0.9230769230769231
+MeCab	oov	ne_1	480	recall AM	0.23076923076923078
+MeCab	oov	ne_1	480	f1 AM	0.36923076923076925
+MeCab	oov	ne_1	480	precision CV	1.0
+MeCab	oov	ne_1	480	recall CV	0.06944444444444445
+MeCab	oov	ne_1	480	f1 CV	0.12987012987012989
+MeCab	oov	ne_1	480	precision EV	0.0
+MeCab	oov	ne_1	480	recall EV	0.0
+MeCab	oov	ne_1	480	f1 EV	0.0
+MeCab	oov	ne_1	480	precision FD	1.0
+MeCab	oov	ne_1	480	recall FD	0.041666666666666664
+MeCab	oov	ne_1	480	f1 FD	0.07999999999999999
+MeCab	oov	ne_1	480	precision LC	1.0
+MeCab	oov	ne_1	480	recall LC	0.26785714285714285
+MeCab	oov	ne_1	480	f1 LC	0.4225352112676056
+MeCab	oov	ne_1	480	precision MT	1.0
+MeCab	oov	ne_1	480	recall MT	0.22413793103448276
+MeCab	oov	ne_1	480	f1 MT	0.36619718309859156
+MeCab	oov	ne_1	480	precision OG	1.0
+MeCab	oov	ne_1	480	recall OG	0.05
+MeCab	oov	ne_1	480	f1 OG	0.09523809523809523
+MeCab	oov	ne_1	480	precision PS	1.0
+MeCab	oov	ne_1	480	recall PS	0.4485981308411215
+MeCab	oov	ne_1	480	f1 PS	0.6193548387096773
+MeCab	oov	ne_1	480	precision PT	1.0
+MeCab	oov	ne_1	480	recall PT	0.30612244897959184
+MeCab	oov	ne_1	480	f1 PT	0.46874999999999994
+MeCab	oov	ne_1	480	precision TM	1.0
+MeCab	oov	ne_1	480	recall TM	0.0759493670886076
+MeCab	oov	ne_1	480	f1 TM	0.1411764705882353
+MeCab	oov	ne_1	480	precision TR	1.0
+MeCab	oov	ne_1	480	recall TR	0.14
+MeCab	oov	ne_1	480	f1 TR	0.24561403508771928
+MeCab	oov	ne_1	480	chr_precision	0.6253348214285714
+MeCab	oov	ne_1	480	chr_recall	0.5890454163162321
+MeCab	oov	ne_1	480	chr_f1	0.6066478995236032
+MeCab	oov	ne_1	480	chr_precision AF	1.0
+MeCab	oov	ne_1	480	chr_recall AF	0.03664921465968586
+MeCab	oov	ne_1	480	chr_f1 AF	0.07070707070707069
+MeCab	oov	ne_1	480	chr_precision AM	0.9298245614035088
+MeCab	oov	ne_1	480	chr_recall AM	0.20384615384615384
+MeCab	oov	ne_1	480	chr_f1 AM	0.33438485804416407
+MeCab	oov	ne_1	480	chr_precision CV	1.0
+MeCab	oov	ne_1	480	chr_recall CV	0.03926701570680628
+MeCab	oov	ne_1	480	chr_f1 CV	0.07556675062972293
+MeCab	oov	ne_1	480	chr_precision EV	0.0
+MeCab	oov	ne_1	480	chr_recall EV	0.0
+MeCab	oov	ne_1	480	chr_f1 EV	0.0
+MeCab	oov	ne_1	480	chr_precision FD	1.0
+MeCab	oov	ne_1	480	chr_recall FD	0.038461538461538464
+MeCab	oov	ne_1	480	chr_f1 FD	0.07407407407407407
+MeCab	oov	ne_1	480	chr_precision LC	1.0
+MeCab	oov	ne_1	480	chr_recall LC	0.20463320463320464
+MeCab	oov	ne_1	480	chr_f1 LC	0.33974358974358976
+MeCab	oov	ne_1	480	chr_precision MT	1.0
+MeCab	oov	ne_1	480	chr_recall MT	0.19133574007220217
+MeCab	oov	ne_1	480	chr_f1 MT	0.32121212121212117
+MeCab	oov	ne_1	480	chr_precision OG	1.0
+MeCab	oov	ne_1	480	chr_recall OG	0.03058823529411765
+MeCab	oov	ne_1	480	chr_f1 OG	0.05936073059360731
+MeCab	oov	ne_1	480	chr_precision PS	1.0
+MeCab	oov	ne_1	480	chr_recall PS	0.39191919191919194
+MeCab	oov	ne_1	480	chr_f1 PS	0.5631349782293179
+MeCab	oov	ne_1	480	chr_precision PT	1.0
+MeCab	oov	ne_1	480	chr_recall PT	0.27860696517412936
+MeCab	oov	ne_1	480	chr_f1 PT	0.4357976653696498
+MeCab	oov	ne_1	480	chr_precision TM	1.0
+MeCab	oov	ne_1	480	chr_recall TM	0.041343669250646
+MeCab	oov	ne_1	480	chr_f1 TM	0.07940446650124071
+MeCab	oov	ne_1	480	chr_precision TR	1.0
+MeCab	oov	ne_1	480	chr_recall TR	0.09691629955947137
+MeCab	oov	ne_1	480	chr_f1 TR	0.17670682730923695
+MeCab	oov	ne_2	480	labeled_recall	0.1700996677740864
+MeCab	oov	ne_2	480	labeled_recall AF	0.061068702290076333
+MeCab	oov	ne_2	480	labeled_recall AM	0.22549019607843138
+MeCab	oov	ne_2	480	labeled_recall CV	0.07407407407407407
+MeCab	oov	ne_2	480	labeled_recall EV	0.0
+MeCab	oov	ne_2	480	labeled_recall FD	0.041666666666666664
+MeCab	oov	ne_2	480	labeled_recall LC	0.25225225225225223
+MeCab	oov	ne_2	480	labeled_recall MT	0.22807017543859648
+MeCab	oov	ne_2	480	labeled_recall OG	0.050955414012738856
+MeCab	oov	ne_2	480	labeled_recall PS	0.4460093896713615
+MeCab	oov	ne_2	480	labeled_recall PT	0.29591836734693877
+MeCab	oov	ne_2	480	labeled_recall TM	0.07947019867549669
+MeCab	oov	ne_2	480	labeled_recall TR	0.13402061855670103
+MeCab	oov	ne_2	480	precision	0.6773321803048319
+MeCab	oov	ne_2	480	recall	0.7833479184898112
+MeCab	oov	ne_2	480	f1	0.7264927536231884
+MeCab	oov	ne_2	480	precision AF	1.0
+MeCab	oov	ne_2	480	recall AF	0.061068702290076333
+MeCab	oov	ne_2	480	f1 AF	0.11510791366906473
+MeCab	oov	ne_2	480	precision AM	0.92
+MeCab	oov	ne_2	480	recall AM	0.22549019607843138
+MeCab	oov	ne_2	480	f1 AM	0.36220472440944884
+MeCab	oov	ne_2	480	precision CV	1.0
+MeCab	oov	ne_2	480	recall CV	0.07407407407407407
+MeCab	oov	ne_2	480	f1 CV	0.13793103448275862
+MeCab	oov	ne_2	480	precision EV	0.0
+MeCab	oov	ne_2	480	recall EV	0.0
+MeCab	oov	ne_2	480	f1 EV	0.0
+MeCab	oov	ne_2	480	precision FD	1.0
+MeCab	oov	ne_2	480	recall FD	0.041666666666666664
+MeCab	oov	ne_2	480	f1 FD	0.07999999999999999
+MeCab	oov	ne_2	480	precision LC	1.0
+MeCab	oov	ne_2	480	recall LC	0.25225225225225223
+MeCab	oov	ne_2	480	f1 LC	0.40287769784172656
+MeCab	oov	ne_2	480	precision MT	1.0
+MeCab	oov	ne_2	480	recall MT	0.22807017543859648
+MeCab	oov	ne_2	480	f1 MT	0.3714285714285714
+MeCab	oov	ne_2	480	precision OG	1.0
+MeCab	oov	ne_2	480	recall OG	0.050955414012738856
+MeCab	oov	ne_2	480	f1 OG	0.09696969696969697
+MeCab	oov	ne_2	480	precision PS	1.0
+MeCab	oov	ne_2	480	recall PS	0.4460093896713615
+MeCab	oov	ne_2	480	f1 PS	0.6168831168831169
+MeCab	oov	ne_2	480	precision PT	1.0
+MeCab	oov	ne_2	480	recall PT	0.29591836734693877
+MeCab	oov	ne_2	480	f1 PT	0.4566929133858268
+MeCab	oov	ne_2	480	precision TM	1.0
+MeCab	oov	ne_2	480	recall TM	0.07947019867549669
+MeCab	oov	ne_2	480	f1 TM	0.147239263803681
+MeCab	oov	ne_2	480	precision TR	1.0
+MeCab	oov	ne_2	480	recall TR	0.13402061855670103
+MeCab	oov	ne_2	480	f1 TR	0.23636363636363636
+MeCab	oov	ne_2	480	chr_precision	0.6734327746168435
+MeCab	oov	ne_2	480	chr_recall	0.6305130297067716
+MeCab	oov	ne_2	480	chr_f1	0.6512665443910177
+MeCab	oov	ne_2	480	chr_precision AF	1.0
+MeCab	oov	ne_2	480	chr_recall AF	0.038356164383561646
+MeCab	oov	ne_2	480	chr_f1 AF	0.07387862796833773
+MeCab	oov	ne_2	480	chr_precision AM	0.926605504587156
+MeCab	oov	ne_2	480	chr_recall AM	0.197265625
+MeCab	oov	ne_2	480	chr_f1 AM	0.3252818035426731
+MeCab	oov	ne_2	480	chr_precision CV	1.0
+MeCab	oov	ne_2	480	chr_recall CV	0.043227665706051875
+MeCab	oov	ne_2	480	chr_f1 CV	0.08287292817679558
+MeCab	oov	ne_2	480	chr_precision EV	0.0
+MeCab	oov	ne_2	480	chr_recall EV	0.0
+MeCab	oov	ne_2	480	chr_f1 EV	0.0
+MeCab	oov	ne_2	480	chr_precision FD	1.0
+MeCab	oov	ne_2	480	chr_recall FD	0.038461538461538464
+MeCab	oov	ne_2	480	chr_f1 FD	0.07407407407407407
+MeCab	oov	ne_2	480	chr_precision LC	1.0
+MeCab	oov	ne_2	480	chr_recall LC	0.19455252918287938
+MeCab	oov	ne_2	480	chr_f1 LC	0.32573289902280134
+MeCab	oov	ne_2	480	chr_precision MT	1.0
+MeCab	oov	ne_2	480	chr_recall MT	0.19378427787934185
+MeCab	oov	ne_2	480	chr_f1 MT	0.3246554364471669
+MeCab	oov	ne_2	480	chr_precision OG	1.0
+MeCab	oov	ne_2	480	chr_recall OG	0.03125
+MeCab	oov	ne_2	480	chr_f1 OG	0.06060606060606061
+MeCab	oov	ne_2	480	chr_precision PS	1.0
+MeCab	oov	ne_2	480	chr_recall PS	0.3896236012207528
+MeCab	oov	ne_2	480	chr_f1 PS	0.5607613469985359
+MeCab	oov	ne_2	480	chr_precision PT	1.0
+MeCab	oov	ne_2	480	chr_recall PT	0.26865671641791045
+MeCab	oov	ne_2	480	chr_f1 PT	0.42352941176470593
+MeCab	oov	ne_2	480	chr_precision TM	1.0
+MeCab	oov	ne_2	480	chr_recall TM	0.04330175913396482
+MeCab	oov	ne_2	480	chr_f1 TM	0.08300907911802854
+MeCab	oov	ne_2	480	chr_precision TR	1.0
+MeCab	oov	ne_2	480	chr_recall TR	0.09865470852017937
+MeCab	oov	ne_2	480	chr_f1 TR	0.17959183673469387
+MeCab	oov	ne_4	480	labeled_recall	0.16899585921325053
+MeCab	oov	ne_4	480	labeled_recall AF	0.059006211180124224
+MeCab	oov	ne_4	480	labeled_recall AM	0.2103448275862069
+MeCab	oov	ne_4	480	labeled_recall CV	0.08355795148247978
+MeCab	oov	ne_4	480	labeled_recall EV	0.0
+MeCab	oov	ne_4	480	labeled_recall FD	0.045081967213114756
+MeCab	oov	ne_4	480	labeled_recall LC	0.21785714285714286
+MeCab	oov	ne_4	480	labeled_recall MT	0.2815884476534296
+MeCab	oov	ne_4	480	labeled_recall OG	0.04336734693877551
+MeCab	oov	ne_4	480	labeled_recall PS	0.4334677419354839
+MeCab	oov	ne_4	480	labeled_recall PT	0.2996632996632997
+MeCab	oov	ne_4	480	labeled_recall TM	0.08571428571428572
+MeCab	oov	ne_4	480	labeled_recall TR	0.14615384615384616
+MeCab	oov	ne_4	480	precision	0.7054956720561816
+MeCab	oov	ne_4	480	recall	0.8008435298479792
+MeCab	oov	ne_4	480	f1	0.7501519492923504
+MeCab	oov	ne_4	480	precision AF	1.0
+MeCab	oov	ne_4	480	recall AF	0.059006211180124224
+MeCab	oov	ne_4	480	f1 AF	0.11143695014662758
+MeCab	oov	ne_4	480	precision AM	0.953125
+MeCab	oov	ne_4	480	recall AM	0.2103448275862069
+MeCab	oov	ne_4	480	f1 AM	0.3446327683615819
+MeCab	oov	ne_4	480	precision CV	1.0
+MeCab	oov	ne_4	480	recall CV	0.08355795148247978
+MeCab	oov	ne_4	480	f1 CV	0.15422885572139303
+MeCab	oov	ne_4	480	precision EV	0.0
+MeCab	oov	ne_4	480	recall EV	0.0
+MeCab	oov	ne_4	480	f1 EV	0.0
+MeCab	oov	ne_4	480	precision FD	1.0
+MeCab	oov	ne_4	480	recall FD	0.045081967213114756
+MeCab	oov	ne_4	480	f1 FD	0.08627450980392157
+MeCab	oov	ne_4	480	precision LC	1.0
+MeCab	oov	ne_4	480	recall LC	0.21785714285714286
+MeCab	oov	ne_4	480	f1 LC	0.3577712609970674
+MeCab	oov	ne_4	480	precision MT	1.0
+MeCab	oov	ne_4	480	recall MT	0.2815884476534296
+MeCab	oov	ne_4	480	f1 MT	0.4394366197183099
+MeCab	oov	ne_4	480	precision OG	1.0
+MeCab	oov	ne_4	480	recall OG	0.04336734693877551
+MeCab	oov	ne_4	480	f1 OG	0.08312958435207825
+MeCab	oov	ne_4	480	precision PS	1.0
+MeCab	oov	ne_4	480	recall PS	0.4334677419354839
+MeCab	oov	ne_4	480	f1 PS	0.6047819971870604
+MeCab	oov	ne_4	480	precision PT	1.0
+MeCab	oov	ne_4	480	recall PT	0.2996632996632997
+MeCab	oov	ne_4	480	f1 PT	0.461139896373057
+MeCab	oov	ne_4	480	precision TM	1.0
+MeCab	oov	ne_4	480	recall TM	0.08571428571428572
+MeCab	oov	ne_4	480	f1 TM	0.15789473684210528
+MeCab	oov	ne_4	480	precision TR	1.0
+MeCab	oov	ne_4	480	recall TR	0.14615384615384616
+MeCab	oov	ne_4	480	f1 TR	0.2550335570469799
+MeCab	oov	ne_4	480	chr_precision	0.6981717561023817
+MeCab	oov	ne_4	480	chr_recall	0.6529510711843103
+MeCab	oov	ne_4	480	chr_f1	0.6748046688444419
+MeCab	oov	ne_4	480	chr_precision AF	1.0
+MeCab	oov	ne_4	480	chr_recall AF	0.03688989784335982
+MeCab	oov	ne_4	480	chr_f1 AF	0.07115489874110563
+MeCab	oov	ne_4	480	chr_precision AM	0.9560439560439561
+MeCab	oov	ne_4	480	chr_recall AM	0.1861626248216833
+MeCab	oov	ne_4	480	chr_f1 AM	0.3116417910447761
+MeCab	oov	ne_4	480	chr_precision CV	1.0
+MeCab	oov	ne_4	480	chr_recall CV	0.048870204939569103
+MeCab	oov	ne_4	480	chr_f1 CV	0.09318637274549099
+MeCab	oov	ne_4	480	chr_precision EV	0.0
+MeCab	oov	ne_4	480	chr_recall EV	0.0
+MeCab	oov	ne_4	480	chr_f1 EV	0.0
+MeCab	oov	ne_4	480	chr_precision FD	1.0
+MeCab	oov	ne_4	480	chr_recall FD	0.043515358361774746
+MeCab	oov	ne_4	480	chr_f1 FD	0.08340147179067867
+MeCab	oov	ne_4	480	chr_precision LC	1.0
+MeCab	oov	ne_4	480	chr_recall LC	0.17177914110429449
+MeCab	oov	ne_4	480	chr_f1 LC	0.29319371727748694
+MeCab	oov	ne_4	480	chr_precision MT	1.0
+MeCab	oov	ne_4	480	chr_recall MT	0.24598930481283424
+MeCab	oov	ne_4	480	chr_f1 MT	0.3948497854077253
+MeCab	oov	ne_4	480	chr_precision OG	1.0
+MeCab	oov	ne_4	480	chr_recall OG	0.02803286611889802
+MeCab	oov	ne_4	480	chr_f1 OG	0.054536906440996714
+MeCab	oov	ne_4	480	chr_precision PS	1.0
+MeCab	oov	ne_4	480	chr_recall PS	0.3892889288928893
+MeCab	oov	ne_4	480	chr_f1 PS	0.5604146420472951
+MeCab	oov	ne_4	480	chr_precision PT	1.0
+MeCab	oov	ne_4	480	chr_recall PT	0.2805816937553465
+MeCab	oov	ne_4	480	chr_f1 PT	0.43820975283901137
+MeCab	oov	ne_4	480	chr_precision TM	1.0
+MeCab	oov	ne_4	480	chr_recall TM	0.04861878453038674
+MeCab	oov	ne_4	480	chr_f1 TM	0.09272918861959958
+MeCab	oov	ne_4	480	chr_precision TR	1.0
+MeCab	oov	ne_4	480	chr_recall TR	0.10278011794439765
+MeCab	oov	ne_4	480	chr_f1 TR	0.186401833460657
+MeCab	sentence_split	blogs	170	predicted	169
+MeCab	sentence_split	blogs	170	em	0.611764705882353
+MeCab	sentence_split	blogs	170	f1	0.7923058588475503
+MeCab	sentence_split	blogs	170	normalized_f1	0.7216177004300109
+MeCab	sentence_split	blogs	170	ms	24.30530043784529
+MeCab	sentence_split	blogs_ko	346	predicted	268
+MeCab	sentence_split	blogs_ko	346	em	0.49710982658959535
+MeCab	sentence_split	blogs_ko	346	f1	0.6569978210764503
+MeCab	sentence_split	blogs_ko	346	normalized_f1	0.6340818166392369
+MeCab	sentence_split	blogs_ko	346	ms	40.81390064675361
+MeCab	sentence_split	etn	39	predicted	27
+MeCab	sentence_split	etn	39	em	0.46153846153846156
+MeCab	sentence_split	etn	39	f1	0.6116403353376064
+MeCab	sentence_split	etn	39	normalized_f1	0.6116403353376064
+MeCab	sentence_split	etn	39	ms	3.8297000573948026
+MeCab	sentence_split	nested	91	predicted	112
+MeCab	sentence_split	nested	91	em	0.6263736263736264
+MeCab	sentence_split	nested	91	f1	0.9116488862127964
+MeCab	sentence_split	nested	91	normalized_f1	0.7996369991648823
+MeCab	sentence_split	nested	91	ms	22.16940012294799
+MeCab	sentence_split	sample	43	predicted	31
+MeCab	sentence_split	sample	43	em	0.46511627906976744
+MeCab	sentence_split	sample	43	f1	0.6584776612313492
+MeCab	sentence_split	sample	43	normalized_f1	0.6584776612313492
+MeCab	sentence_split	sample	43	ms	4.583799978718162
+MeCab	sentence_split	tweets	178	predicted	163
+MeCab	sentence_split	tweets	178	em	0.5280898876404494
+MeCab	sentence_split	tweets	178	f1	0.7458529140761886
+MeCab	sentence_split	tweets	178	normalized_f1	0.6905137046228584
+MeCab	sentence_split	tweets	178	ms	13.135699788108468
+MeCab	sentence_split	v_ending	30	predicted	15
+MeCab	sentence_split	v_ending	30	em	0.26666666666666666
+MeCab	sentence_split	v_ending	30	f1	0.4018124378252013
+MeCab	sentence_split	v_ending	30	normalized_f1	0.4018124378252013
+MeCab	sentence_split	v_ending	30	ms	1.7778999172151089
+MeCab	sentence_split	wikipedia	326	predicted	321
+MeCab	sentence_split	wikipedia	326	em	0.6380368098159509
+MeCab	sentence_split	wikipedia	326	f1	0.9481225466465595
+MeCab	sentence_split	wikipedia	326	normalized_f1	0.9372809807189134
+MeCab	sentence_split	wikipedia	326	ms	81.59819978754967
+MeCab	sentence_split	overall	1223	em	0.5568274734260016
+MeCab	sentence_split	overall	1223	f1	0.7776336429273185
+MeCab	sentence_split	overall	1223	normalized_f1	0.7420459602104558
+Komoran	disambiguate	distant	39	accuracy	0.46153846153846156
+Komoran	disambiguate	irregular_verbs	157	accuracy	0.45222929936305734
+Komoran	disambiguate	nouns	176	accuracy	0.5170454545454546
+Komoran	disambiguate	verb_vs_adj	138	accuracy	0.43478260869565216
+Komoran	tokenize	chungcheong	140	macro_f1	0.5989160519355508
+Komoran	tokenize	gangwon	140	macro_f1	0.5392407663258273
+Komoran	tokenize	gyeonggi	37	macro_f1	0.6668968764367229
+Komoran	tokenize	gyeongsang	140	macro_f1	0.5484018238694486
+Komoran	tokenize	hamgyeong	140	macro_f1	0.35471366065317567
+Komoran	tokenize	hwanghae	105	macro_f1	0.47632428487639217
+Komoran	tokenize	jeju	140	macro_f1	0.3982074101496606
+Komoran	tokenize	jeolla	140	macro_f1	0.5082983619307092
+Komoran	tokenize	pyeongan	41	macro_f1	0.41590355712656774
+Komoran	tokenize	web	158	macro_f1	0.799293751667896
+Komoran	tokenize	web_with_cont_typos	97	macro_f1	0.5781945859203625
+Komoran	tokenize	web_with_typos	97	macro_f1	0.6391065642273752
+Komoran	tokenize	written	33	macro_f1	0.9121328880639662
+Komoran	tokenize	dialect-mean	9	macro_f1	0.5007669770337839
+Komoran	tokenize	general-mean	4	macro_f1	0.7321819474699
+Komoran	tokenize	all-mean	13	macro_f1	0.5719715833218196
+Komoran	oov	ne_1	480	labeled_recall	0.05064935064935065
+Komoran	oov	ne_1	480	labeled_recall AF	0.029411764705882353
+Komoran	oov	ne_1	480	labeled_recall AM	0.057692307692307696
+Komoran	oov	ne_1	480	labeled_recall CV	0.041666666666666664
+Komoran	oov	ne_1	480	labeled_recall EV	0.0
+Komoran	oov	ne_1	480	labeled_recall FD	0.08333333333333333
+Komoran	oov	ne_1	480	labeled_recall LC	0.07142857142857142
+Komoran	oov	ne_1	480	labeled_recall MT	0.05172413793103448
+Komoran	oov	ne_1	480	labeled_recall OG	0.025
+Komoran	oov	ne_1	480	labeled_recall PS	0.056074766355140186
+Komoran	oov	ne_1	480	labeled_recall PT	0.04081632653061224
+Komoran	oov	ne_1	480	labeled_recall TM	0.02531645569620253
+Komoran	oov	ne_1	480	labeled_recall TR	0.16
+Komoran	oov	ne_1	480	precision	0.5733178654292344
+Komoran	oov	ne_1	480	recall	0.7098534903763286
+Komoran	oov	ne_1	480	f1	0.6343216531895777
+Komoran	oov	ne_1	480	precision AF	1.0
+Komoran	oov	ne_1	480	recall AF	0.029411764705882353
+Komoran	oov	ne_1	480	f1 AF	0.05714285714285715
+Komoran	oov	ne_1	480	precision AM	1.0
+Komoran	oov	ne_1	480	recall AM	0.057692307692307696
+Komoran	oov	ne_1	480	f1 AM	0.1090909090909091
+Komoran	oov	ne_1	480	precision CV	1.0
+Komoran	oov	ne_1	480	recall CV	0.041666666666666664
+Komoran	oov	ne_1	480	f1 CV	0.07999999999999999
+Komoran	oov	ne_1	480	precision EV	0.0
+Komoran	oov	ne_1	480	recall EV	0.0
+Komoran	oov	ne_1	480	f1 EV	0.0
+Komoran	oov	ne_1	480	precision FD	1.0
+Komoran	oov	ne_1	480	recall FD	0.08333333333333333
+Komoran	oov	ne_1	480	f1 FD	0.15384615384615385
+Komoran	oov	ne_1	480	precision LC	1.0
+Komoran	oov	ne_1	480	recall LC	0.07142857142857142
+Komoran	oov	ne_1	480	f1 LC	0.13333333333333333
+Komoran	oov	ne_1	480	precision MT	1.0
+Komoran	oov	ne_1	480	recall MT	0.05172413793103448
+Komoran	oov	ne_1	480	f1 MT	0.09836065573770492
+Komoran	oov	ne_1	480	precision OG	1.0
+Komoran	oov	ne_1	480	recall OG	0.025
+Komoran	oov	ne_1	480	f1 OG	0.04878048780487806
+Komoran	oov	ne_1	480	precision PS	1.0
+Komoran	oov	ne_1	480	recall PS	0.056074766355140186
+Komoran	oov	ne_1	480	f1 PS	0.10619469026548672
+Komoran	oov	ne_1	480	precision PT	1.0
+Komoran	oov	ne_1	480	recall PT	0.04081632653061224
+Komoran	oov	ne_1	480	f1 PT	0.07843137254901959
+Komoran	oov	ne_1	480	precision TM	1.0
+Komoran	oov	ne_1	480	recall TM	0.02531645569620253
+Komoran	oov	ne_1	480	f1 TM	0.04938271604938272
+Komoran	oov	ne_1	480	precision TR	1.0
+Komoran	oov	ne_1	480	recall TR	0.16
+Komoran	oov	ne_1	480	f1 TR	0.2758620689655173
+Komoran	oov	ne_1	480	chr_precision	0.5899321266968326
+Komoran	oov	ne_1	480	chr_recall	0.5482548359966358
+Komoran	oov	ne_1	480	chr_f1	0.568330427201395
+Komoran	oov	ne_1	480	chr_precision AF	1.0
+Komoran	oov	ne_1	480	chr_recall AF	0.028795811518324606
+Komoran	oov	ne_1	480	chr_f1 AF	0.0559796437659033
+Komoran	oov	ne_1	480	chr_precision AM	1.0
+Komoran	oov	ne_1	480	chr_recall AM	0.057692307692307696
+Komoran	oov	ne_1	480	chr_f1 AM	0.1090909090909091
+Komoran	oov	ne_1	480	chr_precision CV	1.0
+Komoran	oov	ne_1	480	chr_recall CV	0.02356020942408377
+Komoran	oov	ne_1	480	chr_f1 CV	0.04603580562659846
+Komoran	oov	ne_1	480	chr_precision EV	0.0
+Komoran	oov	ne_1	480	chr_recall EV	0.0
+Komoran	oov	ne_1	480	chr_f1 EV	0.0
+Komoran	oov	ne_1	480	chr_precision FD	1.0
+Komoran	oov	ne_1	480	chr_recall FD	0.0811965811965812
+Komoran	oov	ne_1	480	chr_f1 FD	0.15019762845849804
+Komoran	oov	ne_1	480	chr_precision LC	1.0
+Komoran	oov	ne_1	480	chr_recall LC	0.05405405405405406
+Komoran	oov	ne_1	480	chr_f1 LC	0.10256410256410257
+Komoran	oov	ne_1	480	chr_precision MT	1.0
+Komoran	oov	ne_1	480	chr_recall MT	0.04332129963898917
+Komoran	oov	ne_1	480	chr_f1 MT	0.08304498269896193
+Komoran	oov	ne_1	480	chr_precision OG	1.0
+Komoran	oov	ne_1	480	chr_recall OG	0.01647058823529412
+Komoran	oov	ne_1	480	chr_f1 OG	0.03240740740740741
+Komoran	oov	ne_1	480	chr_precision PS	1.0
+Komoran	oov	ne_1	480	chr_recall PS	0.03636363636363636
+Komoran	oov	ne_1	480	chr_f1 PS	0.07017543859649122
+Komoran	oov	ne_1	480	chr_precision PT	1.0
+Komoran	oov	ne_1	480	chr_recall PT	0.03980099502487562
+Komoran	oov	ne_1	480	chr_f1 PT	0.07655502392344497
+Komoran	oov	ne_1	480	chr_precision TM	1.0
+Komoran	oov	ne_1	480	chr_recall TM	0.020671834625323
+Komoran	oov	ne_1	480	chr_f1 TM	0.04050632911392405
+Komoran	oov	ne_1	480	chr_precision TR	1.0
+Komoran	oov	ne_1	480	chr_recall TR	0.1277533039647577
+Komoran	oov	ne_1	480	chr_f1 TR	0.2265625
+Komoran	oov	ne_2	480	labeled_recall	0.04983388704318937
+Komoran	oov	ne_2	480	labeled_recall AF	0.030534351145038167
+Komoran	oov	ne_2	480	labeled_recall AM	0.058823529411764705
+Komoran	oov	ne_2	480	labeled_recall CV	0.044444444444444446
+Komoran	oov	ne_2	480	labeled_recall EV	0.0
+Komoran	oov	ne_2	480	labeled_recall FD	0.08333333333333333
+Komoran	oov	ne_2	480	labeled_recall LC	0.07207207207207207
+Komoran	oov	ne_2	480	labeled_recall MT	0.05263157894736842
+Komoran	oov	ne_2	480	labeled_recall OG	0.025477707006369428
+Komoran	oov	ne_2	480	labeled_recall PS	0.056338028169014086
+Komoran	oov	ne_2	480	labeled_recall PT	0.04081632653061224
+Komoran	oov	ne_2	480	labeled_recall TM	0.019867549668874173
+Komoran	oov	ne_2	480	labeled_recall TR	0.14432989690721648
+Komoran	oov	ne_2	480	precision	0.6194340630005339
+Komoran	oov	ne_2	480	recall	0.7252156519564945
+Komoran	oov	ne_2	480	f1	0.6681640175074868
+Komoran	oov	ne_2	480	precision AF	1.0
+Komoran	oov	ne_2	480	recall AF	0.030534351145038167
+Komoran	oov	ne_2	480	f1 AF	0.059259259259259255
+Komoran	oov	ne_2	480	precision AM	1.0
+Komoran	oov	ne_2	480	recall AM	0.058823529411764705
+Komoran	oov	ne_2	480	f1 AM	0.1111111111111111
+Komoran	oov	ne_2	480	precision CV	1.0
+Komoran	oov	ne_2	480	recall CV	0.044444444444444446
+Komoran	oov	ne_2	480	f1 CV	0.0851063829787234
+Komoran	oov	ne_2	480	precision EV	0.0
+Komoran	oov	ne_2	480	recall EV	0.0
+Komoran	oov	ne_2	480	f1 EV	0.0
+Komoran	oov	ne_2	480	precision FD	1.0
+Komoran	oov	ne_2	480	recall FD	0.08333333333333333
+Komoran	oov	ne_2	480	f1 FD	0.15384615384615385
+Komoran	oov	ne_2	480	precision LC	1.0
+Komoran	oov	ne_2	480	recall LC	0.07207207207207207
+Komoran	oov	ne_2	480	f1 LC	0.13445378151260504
+Komoran	oov	ne_2	480	precision MT	1.0
+Komoran	oov	ne_2	480	recall MT	0.05263157894736842
+Komoran	oov	ne_2	480	f1 MT	0.1
+Komoran	oov	ne_2	480	precision OG	1.0
+Komoran	oov	ne_2	480	recall OG	0.025477707006369428
+Komoran	oov	ne_2	480	f1 OG	0.04968944099378882
+Komoran	oov	ne_2	480	precision PS	1.0
+Komoran	oov	ne_2	480	recall PS	0.056338028169014086
+Komoran	oov	ne_2	480	f1 PS	0.10666666666666667
+Komoran	oov	ne_2	480	precision PT	1.0
+Komoran	oov	ne_2	480	recall PT	0.04081632653061224
+Komoran	oov	ne_2	480	f1 PT	0.07843137254901959
+Komoran	oov	ne_2	480	precision TM	1.0
+Komoran	oov	ne_2	480	recall TM	0.019867549668874173
+Komoran	oov	ne_2	480	f1 TM	0.03896103896103896
+Komoran	oov	ne_2	480	precision TR	1.0
+Komoran	oov	ne_2	480	recall TR	0.14432989690721648
+Komoran	oov	ne_2	480	f1 TR	0.25225225225225223
+Komoran	oov	ne_2	480	chr_precision	0.6259311350731885
+Komoran	oov	ne_2	480	chr_recall	0.5766665066948217
+Komoran	oov	ne_2	480	chr_f1	0.6002897537093471
+Komoran	oov	ne_2	480	chr_precision AF	1.0
+Komoran	oov	ne_2	480	chr_recall AF	0.030136986301369864
+Komoran	oov	ne_2	480	chr_f1 AF	0.05851063829787234
+Komoran	oov	ne_2	480	chr_precision AM	1.0
+Komoran	oov	ne_2	480	chr_recall AM	0.05859375
+Komoran	oov	ne_2	480	chr_f1 AM	0.11070110701107011
+Komoran	oov	ne_2	480	chr_precision CV	1.0
+Komoran	oov	ne_2	480	chr_recall CV	0.025936599423631124
+Komoran	oov	ne_2	480	chr_f1 CV	0.05056179775280899
+Komoran	oov	ne_2	480	chr_precision EV	0.0
+Komoran	oov	ne_2	480	chr_recall EV	0.0
+Komoran	oov	ne_2	480	chr_f1 EV	0.0
+Komoran	oov	ne_2	480	chr_precision FD	1.0
+Komoran	oov	ne_2	480	chr_recall FD	0.0811965811965812
+Komoran	oov	ne_2	480	chr_f1 FD	0.15019762845849804
+Komoran	oov	ne_2	480	chr_precision LC	1.0
+Komoran	oov	ne_2	480	chr_recall LC	0.054474708171206226
+Komoran	oov	ne_2	480	chr_f1 LC	0.1033210332103321
+Komoran	oov	ne_2	480	chr_precision MT	1.0
+Komoran	oov	ne_2	480	chr_recall MT	0.043875685557586835
+Komoran	oov	ne_2	480	chr_f1 MT	0.0840630472854641
+Komoran	oov	ne_2	480	chr_precision OG	1.0
+Komoran	oov	ne_2	480	chr_recall OG	0.016826923076923076
+Komoran	oov	ne_2	480	chr_f1 OG	0.03309692671394799
+Komoran	oov	ne_2	480	chr_precision PS	1.0
+Komoran	oov	ne_2	480	chr_recall PS	0.03662258392675483
+Komoran	oov	ne_2	480	chr_f1 PS	0.07065750736015701
+Komoran	oov	ne_2	480	chr_precision PT	1.0
+Komoran	oov	ne_2	480	chr_recall PT	0.03980099502487562
+Komoran	oov	ne_2	480	chr_f1 PT	0.07655502392344497
+Komoran	oov	ne_2	480	chr_precision TM	1.0
+Komoran	oov	ne_2	480	chr_recall TM	0.017591339648173207
+Komoran	oov	ne_2	480	chr_f1 TM	0.03457446808510638
+Komoran	oov	ne_2	480	chr_precision TR	1.0
+Komoran	oov	ne_2	480	chr_recall TR	0.1210762331838565
+Komoran	oov	ne_2	480	chr_f1 TR	0.21600000000000003
+Komoran	oov	ne_4	480	labeled_recall	0.050724637681159424
+Komoran	oov	ne_4	480	labeled_recall AF	0.034161490683229816
+Komoran	oov	ne_4	480	labeled_recall AM	0.05862068965517241
+Komoran	oov	ne_4	480	labeled_recall CV	0.04043126684636118
+Komoran	oov	ne_4	480	labeled_recall EV	0.0
+Komoran	oov	ne_4	480	labeled_recall FD	0.0778688524590164
+Komoran	oov	ne_4	480	labeled_recall LC	0.06428571428571428
+Komoran	oov	ne_4	480	labeled_recall MT	0.06859205776173286
+Komoran	oov	ne_4	480	labeled_recall OG	0.025510204081632654
+Komoran	oov	ne_4	480	labeled_recall PS	0.04838709677419355
+Komoran	oov	ne_4	480	labeled_recall PT	0.030303030303030304
+Komoran	oov	ne_4	480	labeled_recall TM	0.025974025974025976
+Komoran	oov	ne_4	480	labeled_recall TR	0.16923076923076924
+Komoran	oov	ne_4	480	precision	0.6482107234458332
+Komoran	oov	ne_4	480	recall	0.7379495736002967
+Komoran	oov	ne_4	480	f1	0.6901753397342812
+Komoran	oov	ne_4	480	precision AF	1.0
+Komoran	oov	ne_4	480	recall AF	0.034161490683229816
+Komoran	oov	ne_4	480	f1 AF	0.06606606606606608
+Komoran	oov	ne_4	480	precision AM	1.0
+Komoran	oov	ne_4	480	recall AM	0.05862068965517241
+Komoran	oov	ne_4	480	f1 AM	0.11074918566775244
+Komoran	oov	ne_4	480	precision CV	1.0
+Komoran	oov	ne_4	480	recall CV	0.04043126684636118
+Komoran	oov	ne_4	480	f1 CV	0.07772020725388601
+Komoran	oov	ne_4	480	precision EV	0.0
+Komoran	oov	ne_4	480	recall EV	0.0
+Komoran	oov	ne_4	480	f1 EV	0.0
+Komoran	oov	ne_4	480	precision FD	1.0
+Komoran	oov	ne_4	480	recall FD	0.0778688524590164
+Komoran	oov	ne_4	480	f1 FD	0.14448669201520914
+Komoran	oov	ne_4	480	precision LC	1.0
+Komoran	oov	ne_4	480	recall LC	0.06428571428571428
+Komoran	oov	ne_4	480	f1 LC	0.12080536912751677
+Komoran	oov	ne_4	480	precision MT	1.0
+Komoran	oov	ne_4	480	recall MT	0.06859205776173286
+Komoran	oov	ne_4	480	f1 MT	0.12837837837837837
+Komoran	oov	ne_4	480	precision OG	1.0
+Komoran	oov	ne_4	480	recall OG	0.025510204081632654
+Komoran	oov	ne_4	480	f1 OG	0.04975124378109453
+Komoran	oov	ne_4	480	precision PS	1.0
+Komoran	oov	ne_4	480	recall PS	0.04838709677419355
+Komoran	oov	ne_4	480	f1 PS	0.09230769230769231
+Komoran	oov	ne_4	480	precision PT	1.0
+Komoran	oov	ne_4	480	recall PT	0.030303030303030304
+Komoran	oov	ne_4	480	f1 PT	0.05882352941176471
+Komoran	oov	ne_4	480	precision TM	1.0
+Komoran	oov	ne_4	480	recall TM	0.025974025974025976
+Komoran	oov	ne_4	480	f1 TM	0.05063291139240507
+Komoran	oov	ne_4	480	precision TR	1.0
+Komoran	oov	ne_4	480	recall TR	0.16923076923076924
+Komoran	oov	ne_4	480	f1 TR	0.2894736842105263
+Komoran	oov	ne_4	480	chr_precision	0.6497057032677085
+Komoran	oov	ne_4	480	chr_recall	0.5917114918944897
+Komoran	oov	ne_4	480	chr_f1	0.6193539649217851
+Komoran	oov	ne_4	480	chr_precision AF	1.0
+Komoran	oov	ne_4	480	chr_recall AF	0.03518728717366629
+Komoran	oov	ne_4	480	chr_f1 AF	0.06798245614035088
+Komoran	oov	ne_4	480	chr_precision AM	1.0
+Komoran	oov	ne_4	480	chr_recall AM	0.06062767475035663
+Komoran	oov	ne_4	480	chr_f1 AM	0.11432414256893073
+Komoran	oov	ne_4	480	chr_precision CV	1.0
+Komoran	oov	ne_4	480	chr_recall CV	0.023646873357856018
+Komoran	oov	ne_4	480	chr_f1 CV	0.04620123203285421
+Komoran	oov	ne_4	480	chr_precision EV	0.0
+Komoran	oov	ne_4	480	chr_recall EV	0.0
+Komoran	oov	ne_4	480	chr_f1 EV	0.0
+Komoran	oov	ne_4	480	chr_precision FD	1.0
+Komoran	oov	ne_4	480	chr_recall FD	0.07679180887372014
+Komoran	oov	ne_4	480	chr_f1 FD	0.14263074484944535
+Komoran	oov	ne_4	480	chr_precision LC	1.0
+Komoran	oov	ne_4	480	chr_recall LC	0.05061349693251534
+Komoran	oov	ne_4	480	chr_f1 LC	0.09635036496350365
+Komoran	oov	ne_4	480	chr_precision MT	1.0
+Komoran	oov	ne_4	480	chr_recall MT	0.060351413292589765
+Komoran	oov	ne_4	480	chr_f1 MT	0.1138328530259366
+Komoran	oov	ne_4	480	chr_precision OG	1.0
+Komoran	oov	ne_4	480	chr_recall OG	0.019816336394393428
+Komoran	oov	ne_4	480	chr_f1 OG	0.03886255924170616
+Komoran	oov	ne_4	480	chr_precision PS	1.0
+Komoran	oov	ne_4	480	chr_recall PS	0.032403240324032405
+Komoran	oov	ne_4	480	chr_f1 PS	0.06277244986922406
+Komoran	oov	ne_4	480	chr_precision PT	1.0
+Komoran	oov	ne_4	480	chr_recall PT	0.03165098374679213
+Komoran	oov	ne_4	480	chr_f1 PT	0.061359867330016575
+Komoran	oov	ne_4	480	chr_precision TM	1.0
+Komoran	oov	ne_4	480	chr_recall TM	0.02430939226519337
+Komoran	oov	ne_4	480	chr_f1 TM	0.04746494066882417
+Komoran	oov	ne_4	480	chr_precision TR	1.0
+Komoran	oov	ne_4	480	chr_recall TR	0.13479359730412804
+Komoran	oov	ne_4	480	chr_f1 TR	0.2375649591685226
+Komoran	sentence_split	blogs	170	predicted	141
+Komoran	sentence_split	blogs	170	em	0.5411764705882353
+Komoran	sentence_split	blogs	170	f1	0.6775925218603172
+Komoran	sentence_split	blogs	170	normalized_f1	0.6310886891546179
+Komoran	sentence_split	blogs	170	ms	124.33049990795553
+Komoran	sentence_split	blogs_ko	346	predicted	233
+Komoran	sentence_split	blogs_ko	346	em	0.4682080924855491
+Komoran	sentence_split	blogs_ko	346	f1	0.5791259389238594
+Komoran	sentence_split	blogs_ko	346	normalized_f1	0.5623309505645887
+Komoran	sentence_split	blogs_ko	346	ms	81.73580025322735
+Komoran	sentence_split	etn	39	predicted	25
+Komoran	sentence_split	etn	39	em	0.4358974358974359
+Komoran	sentence_split	etn	39	f1	0.5700242339795237
+Komoran	sentence_split	etn	39	normalized_f1	0.5700242339795237
+Komoran	sentence_split	etn	39	ms	6.726199761033058
+Komoran	sentence_split	nested	91	predicted	114
+Komoran	sentence_split	nested	91	em	0.6703296703296703
+Komoran	sentence_split	nested	91	f1	0.9382049879347051
+Komoran	sentence_split	nested	91	normalized_f1	0.817429712376567
+Komoran	sentence_split	nested	91	ms	35.259000258520246
+Komoran	sentence_split	sample	43	predicted	26
+Komoran	sentence_split	sample	43	em	0.16279069767441862
+Komoran	sentence_split	sample	43	f1	0.4769227715216879
+Komoran	sentence_split	sample	43	normalized_f1	0.4769227715216879
+Komoran	sentence_split	sample	43	ms	10.786900063976645
+Komoran	sentence_split	tweets	178	predicted	123
+Komoran	sentence_split	tweets	178	em	0.42134831460674155
+Komoran	sentence_split	tweets	178	f1	0.589227436042941
+Komoran	sentence_split	tweets	178	normalized_f1	0.5740737789742864
+Komoran	sentence_split	tweets	178	ms	63.83830006234348
+Komoran	sentence_split	v_ending	30	predicted	6
+Komoran	sentence_split	v_ending	30	em	0
+Komoran	sentence_split	v_ending	30	f1	0.11358529772560642
+Komoran	sentence_split	v_ending	30	normalized_f1	0.11358529772560642
+Komoran	sentence_split	v_ending	30	ms	6.979900063015521
+Komoran	sentence_split	wikipedia	326	predicted	329
+Komoran	sentence_split	wikipedia	326	em	0.6748466257668712
+Komoran	sentence_split	wikipedia	326	f1	0.9800887179004779
+Komoran	sentence_split	wikipedia	326	normalized_f1	0.968934961181089
+Komoran	sentence_split	wikipedia	326	ms	231.02059995289892
+Komoran	sentence_split	overall	1223	em	0.5183973834832379
+Komoran	sentence_split	overall	1223	f1	0.7125777157559844
+Komoran	sentence_split	overall	1223	normalized_f1	0.6871968954315295
+Okt	disambiguate	nouns	176	accuracy	0.5227272727272727
+Okt	tokenize	chungcheong	140	macro_f1	0.35071318976074545
+Okt	tokenize	gangwon	140	macro_f1	0.29245373358346216
+Okt	tokenize	gyeonggi	37	macro_f1	0.3869939781819439
+Okt	tokenize	gyeongsang	140	macro_f1	0.31872389216877345
+Okt	tokenize	hamgyeong	140	macro_f1	0.20284047847180042
+Okt	tokenize	hwanghae	105	macro_f1	0.27595269596370237
+Okt	tokenize	jeju	140	macro_f1	0.2450147361172299
+Okt	tokenize	jeolla	140	macro_f1	0.30403464746178355
+Okt	tokenize	pyeongan	41	macro_f1	0.273627731517506
+Okt	tokenize	web	158	macro_f1	0.3886106309079288
+Okt	tokenize	web_with_cont_typos	97	macro_f1	0.3337162195196856
+Okt	tokenize	web_with_typos	97	macro_f1	0.3718345013557218
+Okt	tokenize	written	33	macro_f1	0.5231889307138314
+Okt	tokenize	dialect-mean	9	macro_f1	0.29448389813632747
+Okt	tokenize	general-mean	4	macro_f1	0.40433757062429193
+Okt	tokenize	all-mean	13	macro_f1	0.3282850281326242
+Okt	oov	ne_1	480	labeled_recall	0.2636363636363636
+Okt	oov	ne_1	480	labeled_recall AF	0.2647058823529412
+Okt	oov	ne_1	480	labeled_recall AM	0.3076923076923077
+Okt	oov	ne_1	480	labeled_recall CV	0.20833333333333334
+Okt	oov	ne_1	480	labeled_recall EV	0.11764705882352941
+Okt	oov	ne_1	480	labeled_recall FD	0.2708333333333333
+Okt	oov	ne_1	480	labeled_recall LC	0.35714285714285715
+Okt	oov	ne_1	480	labeled_recall MT	0.3793103448275862
+Okt	oov	ne_1	480	labeled_recall OG	0.225
+Okt	oov	ne_1	480	labeled_recall PS	0.2523364485981308
+Okt	oov	ne_1	480	labeled_recall PT	0.3673469387755102
+Okt	oov	ne_1	480	labeled_recall TM	0.21518987341772153
+Okt	oov	ne_1	480	labeled_recall TR	0.26
+Okt	oov	ne_1	480	precision	0.5349084716900809
+Okt	oov	ne_1	480	recall	0.7219189887963229
+Okt	oov	ne_1	480	f1	0.6145005501895098
+Okt	oov	ne_1	480	precision AF	1.0
+Okt	oov	ne_1	480	recall AF	0.2647058823529412
+Okt	oov	ne_1	480	f1 AF	0.4186046511627907
+Okt	oov	ne_1	480	precision AM	1.0
+Okt	oov	ne_1	480	recall AM	0.3076923076923077
+Okt	oov	ne_1	480	f1 AM	0.47058823529411764
+Okt	oov	ne_1	480	precision CV	1.0
+Okt	oov	ne_1	480	recall CV	0.20833333333333334
+Okt	oov	ne_1	480	f1 CV	0.3448275862068966
+Okt	oov	ne_1	480	precision EV	1.0
+Okt	oov	ne_1	480	recall EV	0.11764705882352941
+Okt	oov	ne_1	480	f1 EV	0.21052631578947367
+Okt	oov	ne_1	480	precision FD	1.0
+Okt	oov	ne_1	480	recall FD	0.2708333333333333
+Okt	oov	ne_1	480	f1 FD	0.4262295081967213
+Okt	oov	ne_1	480	precision LC	1.0
+Okt	oov	ne_1	480	recall LC	0.35714285714285715
+Okt	oov	ne_1	480	f1 LC	0.5263157894736842
+Okt	oov	ne_1	480	precision MT	1.0
+Okt	oov	ne_1	480	recall MT	0.3793103448275862
+Okt	oov	ne_1	480	f1 MT	0.5499999999999999
+Okt	oov	ne_1	480	precision OG	1.0
+Okt	oov	ne_1	480	recall OG	0.225
+Okt	oov	ne_1	480	f1 OG	0.36734693877551017
+Okt	oov	ne_1	480	precision PS	1.0
+Okt	oov	ne_1	480	recall PS	0.2523364485981308
+Okt	oov	ne_1	480	f1 PS	0.40298507462686567
+Okt	oov	ne_1	480	precision PT	1.0
+Okt	oov	ne_1	480	recall PT	0.3673469387755102
+Okt	oov	ne_1	480	f1 PT	0.5373134328358209
+Okt	oov	ne_1	480	precision TM	1.0
+Okt	oov	ne_1	480	recall TM	0.21518987341772153
+Okt	oov	ne_1	480	f1 TM	0.3541666666666667
+Okt	oov	ne_1	480	precision TR	1.0
+Okt	oov	ne_1	480	recall TR	0.26
+Okt	oov	ne_1	480	f1 TR	0.41269841269841273
+Okt	oov	ne_1	480	chr_precision	0.5724918433931484
+Okt	oov	ne_1	480	chr_recall	0.5903069806560135
+Okt	oov	ne_1	480	chr_f1	0.5812629399585921
+Okt	oov	ne_1	480	chr_precision AF	1.0
+Okt	oov	ne_1	480	chr_recall AF	0.2094240837696335
+Okt	oov	ne_1	480	chr_f1 AF	0.3463203463203463
+Okt	oov	ne_1	480	chr_precision AM	1.0
+Okt	oov	ne_1	480	chr_recall AM	0.2423076923076923
+Okt	oov	ne_1	480	chr_f1 AM	0.39009287925696595
+Okt	oov	ne_1	480	chr_precision CV	1.0
+Okt	oov	ne_1	480	chr_recall CV	0.13089005235602094
+Okt	oov	ne_1	480	chr_f1 CV	0.23148148148148145
+Okt	oov	ne_1	480	chr_precision EV	1.0
+Okt	oov	ne_1	480	chr_recall EV	0.07384615384615385
+Okt	oov	ne_1	480	chr_f1 EV	0.13753581661891118
+Okt	oov	ne_1	480	chr_precision FD	1.0
+Okt	oov	ne_1	480	chr_recall FD	0.23504273504273504
+Okt	oov	ne_1	480	chr_f1 FD	0.3806228373702422
+Okt	oov	ne_1	480	chr_precision LC	1.0
+Okt	oov	ne_1	480	chr_recall LC	0.30115830115830117
+Okt	oov	ne_1	480	chr_f1 LC	0.4629080118694362
+Okt	oov	ne_1	480	chr_precision MT	1.0
+Okt	oov	ne_1	480	chr_recall MT	0.35018050541516244
+Okt	oov	ne_1	480	chr_f1 MT	0.5187165775401069
+Okt	oov	ne_1	480	chr_precision OG	1.0
+Okt	oov	ne_1	480	chr_recall OG	0.14823529411764705
+Okt	oov	ne_1	480	chr_f1 OG	0.2581967213114754
+Okt	oov	ne_1	480	chr_precision PS	1.0
+Okt	oov	ne_1	480	chr_recall PS	0.19393939393939394
+Okt	oov	ne_1	480	chr_f1 PS	0.32487309644670054
+Okt	oov	ne_1	480	chr_precision PT	1.0
+Okt	oov	ne_1	480	chr_recall PT	0.3283582089552239
+Okt	oov	ne_1	480	chr_f1 PT	0.4943820224719101
+Okt	oov	ne_1	480	chr_precision TM	1.0
+Okt	oov	ne_1	480	chr_recall TM	0.14728682170542637
+Okt	oov	ne_1	480	chr_f1 TM	0.25675675675675674
+Okt	oov	ne_1	480	chr_precision TR	1.0
+Okt	oov	ne_1	480	chr_recall TR	0.21145374449339208
+Okt	oov	ne_1	480	chr_f1 TR	0.34909090909090906
+Okt	oov	ne_2	480	labeled_recall	0.26777408637873756
+Okt	oov	ne_2	480	labeled_recall AF	0.2824427480916031
+Okt	oov	ne_2	480	labeled_recall AM	0.3137254901960784
+Okt	oov	ne_2	480	labeled_recall CV	0.21481481481481482
+Okt	oov	ne_2	480	labeled_recall EV	0.13
+Okt	oov	ne_2	480	labeled_recall FD	0.2708333333333333
+Okt	oov	ne_2	480	labeled_recall LC	0.36036036036036034
+Okt	oov	ne_2	480	labeled_recall MT	0.38596491228070173
+Okt	oov	ne_2	480	labeled_recall OG	0.21019108280254778
+Okt	oov	ne_2	480	labeled_recall PS	0.24413145539906103
+Okt	oov	ne_2	480	labeled_recall PT	0.37755102040816324
+Okt	oov	ne_2	480	labeled_recall TM	0.23178807947019867
+Okt	oov	ne_2	480	labeled_recall TR	0.25773195876288657
+Okt	oov	ne_2	480	precision	0.5868475375995281
+Okt	oov	ne_2	480	recall	0.7463432929116139
+Okt	oov	ne_2	480	f1	0.6570548095971824
+Okt	oov	ne_2	480	precision AF	1.0
+Okt	oov	ne_2	480	recall AF	0.2824427480916031
+Okt	oov	ne_2	480	f1 AF	0.4404761904761905
+Okt	oov	ne_2	480	precision AM	1.0
+Okt	oov	ne_2	480	recall AM	0.3137254901960784
+Okt	oov	ne_2	480	f1 AM	0.47761194029850745
+Okt	oov	ne_2	480	precision CV	1.0
+Okt	oov	ne_2	480	recall CV	0.21481481481481482
+Okt	oov	ne_2	480	f1 CV	0.3536585365853659
+Okt	oov	ne_2	480	precision EV	1.0
+Okt	oov	ne_2	480	recall EV	0.13
+Okt	oov	ne_2	480	f1 EV	0.23008849557522126
+Okt	oov	ne_2	480	precision FD	1.0
+Okt	oov	ne_2	480	recall FD	0.2708333333333333
+Okt	oov	ne_2	480	f1 FD	0.4262295081967213
+Okt	oov	ne_2	480	precision LC	1.0
+Okt	oov	ne_2	480	recall LC	0.36036036036036034
+Okt	oov	ne_2	480	f1 LC	0.5298013245033113
+Okt	oov	ne_2	480	precision MT	1.0
+Okt	oov	ne_2	480	recall MT	0.38596491228070173
+Okt	oov	ne_2	480	f1 MT	0.5569620253164557
+Okt	oov	ne_2	480	precision OG	1.0
+Okt	oov	ne_2	480	recall OG	0.21019108280254778
+Okt	oov	ne_2	480	f1 OG	0.3473684210526316
+Okt	oov	ne_2	480	precision PS	1.0
+Okt	oov	ne_2	480	recall PS	0.24413145539906103
+Okt	oov	ne_2	480	f1 PS	0.39245283018867927
+Okt	oov	ne_2	480	precision PT	1.0
+Okt	oov	ne_2	480	recall PT	0.37755102040816324
+Okt	oov	ne_2	480	f1 PT	0.5481481481481482
+Okt	oov	ne_2	480	precision TM	1.0
+Okt	oov	ne_2	480	recall TM	0.23178807947019867
+Okt	oov	ne_2	480	f1 TM	0.3763440860215053
+Okt	oov	ne_2	480	precision TR	1.0
+Okt	oov	ne_2	480	recall TR	0.25773195876288657
+Okt	oov	ne_2	480	f1 TR	0.40983606557377045
+Okt	oov	ne_2	480	chr_precision	0.6106701732963885
+Okt	oov	ne_2	480	chr_recall	0.6240341699860824
+Okt	oov	ne_2	480	chr_f1	0.6172798480892475
+Okt	oov	ne_2	480	chr_precision AF	1.0
+Okt	oov	ne_2	480	chr_recall AF	0.2232876712328767
+Okt	oov	ne_2	480	chr_f1 AF	0.3650615901455767
+Okt	oov	ne_2	480	chr_precision AM	1.0
+Okt	oov	ne_2	480	chr_recall AM	0.24609375
+Okt	oov	ne_2	480	chr_f1 AM	0.3949843260188088
+Okt	oov	ne_2	480	chr_precision CV	1.0
+Okt	oov	ne_2	480	chr_recall CV	0.13688760806916425
+Okt	oov	ne_2	480	chr_f1 CV	0.24081115335868183
+Okt	oov	ne_2	480	chr_precision EV	1.0
+Okt	oov	ne_2	480	chr_recall EV	0.0794392523364486
+Okt	oov	ne_2	480	chr_f1 EV	0.14718614718614717
+Okt	oov	ne_2	480	chr_precision FD	1.0
+Okt	oov	ne_2	480	chr_recall FD	0.23504273504273504
+Okt	oov	ne_2	480	chr_f1 FD	0.3806228373702422
+Okt	oov	ne_2	480	chr_precision LC	1.0
+Okt	oov	ne_2	480	chr_recall LC	0.30544747081712065
+Okt	oov	ne_2	480	chr_f1 LC	0.46795827123695977
+Okt	oov	ne_2	480	chr_precision MT	1.0
+Okt	oov	ne_2	480	chr_recall MT	0.35648994515539306
+Okt	oov	ne_2	480	chr_f1 MT	0.5256064690026954
+Okt	oov	ne_2	480	chr_precision OG	1.0
+Okt	oov	ne_2	480	chr_recall OG	0.13221153846153846
+Okt	oov	ne_2	480	chr_f1 OG	0.2335456475583864
+Okt	oov	ne_2	480	chr_precision PS	1.0
+Okt	oov	ne_2	480	chr_recall PS	0.19125127161749747
+Okt	oov	ne_2	480	chr_f1 PS	0.3210930828351836
+Okt	oov	ne_2	480	chr_precision PT	1.0
+Okt	oov	ne_2	480	chr_recall PT	0.3383084577114428
+Okt	oov	ne_2	480	chr_f1 PT	0.5055762081784386
+Okt	oov	ne_2	480	chr_precision TM	1.0
+Okt	oov	ne_2	480	chr_recall TM	0.15696887686062247
+Okt	oov	ne_2	480	chr_f1 TM	0.27134502923976606
+Okt	oov	ne_2	480	chr_precision TR	1.0
+Okt	oov	ne_2	480	chr_recall TR	0.21300448430493274
+Okt	oov	ne_2	480	chr_f1 TR	0.3512014787430684
+Okt	oov	ne_4	480	labeled_recall	0.29037267080745344
+Okt	oov	ne_4	480	labeled_recall AF	0.2795031055900621
+Okt	oov	ne_4	480	labeled_recall AM	0.3620689655172414
+Okt	oov	ne_4	480	labeled_recall CV	0.24797843665768193
+Okt	oov	ne_4	480	labeled_recall EV	0.164
+Okt	oov	ne_4	480	labeled_recall FD	0.29098360655737704
+Okt	oov	ne_4	480	labeled_recall LC	0.36428571428571427
+Okt	oov	ne_4	480	labeled_recall MT	0.4223826714801444
+Okt	oov	ne_4	480	labeled_recall OG	0.22959183673469388
+Okt	oov	ne_4	480	labeled_recall PS	0.24596774193548387
+Okt	oov	ne_4	480	labeled_recall PT	0.3939393939393939
+Okt	oov	ne_4	480	labeled_recall TM	0.2545454545454545
+Okt	oov	ne_4	480	labeled_recall TR	0.29615384615384616
+Okt	oov	ne_4	480	precision	0.6094918751612071
+Okt	oov	ne_4	480	recall	0.7666388579903597
+Okt	oov	ne_4	480	f1	0.6790926819254849
+Okt	oov	ne_4	480	precision AF	1.0
+Okt	oov	ne_4	480	recall AF	0.2795031055900621
+Okt	oov	ne_4	480	f1 AF	0.4368932038834951
+Okt	oov	ne_4	480	precision AM	1.0
+Okt	oov	ne_4	480	recall AM	0.3620689655172414
+Okt	oov	ne_4	480	f1 AM	0.5316455696202532
+Okt	oov	ne_4	480	precision CV	1.0
+Okt	oov	ne_4	480	recall CV	0.24797843665768193
+Okt	oov	ne_4	480	f1 CV	0.39740820734341253
+Okt	oov	ne_4	480	precision EV	1.0
+Okt	oov	ne_4	480	recall EV	0.164
+Okt	oov	ne_4	480	f1 EV	0.28178694158075607
+Okt	oov	ne_4	480	precision FD	1.0
+Okt	oov	ne_4	480	recall FD	0.29098360655737704
+Okt	oov	ne_4	480	f1 FD	0.4507936507936508
+Okt	oov	ne_4	480	precision LC	1.0
+Okt	oov	ne_4	480	recall LC	0.36428571428571427
+Okt	oov	ne_4	480	f1 LC	0.5340314136125655
+Okt	oov	ne_4	480	precision MT	1.0
+Okt	oov	ne_4	480	recall MT	0.4223826714801444
+Okt	oov	ne_4	480	f1 MT	0.5939086294416244
+Okt	oov	ne_4	480	precision OG	1.0
+Okt	oov	ne_4	480	recall OG	0.22959183673469388
+Okt	oov	ne_4	480	f1 OG	0.37344398340248963
+Okt	oov	ne_4	480	precision PS	1.0
+Okt	oov	ne_4	480	recall PS	0.24596774193548387
+Okt	oov	ne_4	480	f1 PS	0.3948220064724919
+Okt	oov	ne_4	480	precision PT	1.0
+Okt	oov	ne_4	480	recall PT	0.3939393939393939
+Okt	oov	ne_4	480	f1 PT	0.5652173913043478
+Okt	oov	ne_4	480	precision TM	1.0
+Okt	oov	ne_4	480	recall TM	0.2545454545454545
+Okt	oov	ne_4	480	f1 TM	0.4057971014492754
+Okt	oov	ne_4	480	precision TR	1.0
+Okt	oov	ne_4	480	recall TR	0.29615384615384616
+Okt	oov	ne_4	480	f1 TR	0.45697329376854595
+Okt	oov	ne_4	480	chr_precision	0.6262537455367556
+Okt	oov	ne_4	480	chr_recall	0.6451690419416255
+Okt	oov	ne_4	480	chr_f1	0.6355706897807561
+Okt	oov	ne_4	480	chr_precision AF	1.0
+Okt	oov	ne_4	480	chr_recall AF	0.22360953461975028
+Okt	oov	ne_4	480	chr_f1 AF	0.36549165120593696
+Okt	oov	ne_4	480	chr_precision AM	1.0
+Okt	oov	ne_4	480	chr_recall AM	0.29101283880171186
+Okt	oov	ne_4	480	chr_f1 AM	0.450828729281768
+Okt	oov	ne_4	480	chr_precision CV	1.0
+Okt	oov	ne_4	480	chr_recall CV	0.1581713084603258
+Okt	oov	ne_4	480	chr_f1 CV	0.2731397459165154
+Okt	oov	ne_4	480	chr_precision EV	1.0
+Okt	oov	ne_4	480	chr_recall EV	0.1
+Okt	oov	ne_4	480	chr_f1 EV	0.18181818181818182
+Okt	oov	ne_4	480	chr_precision FD	1.0
+Okt	oov	ne_4	480	chr_recall FD	0.24914675767918087
+Okt	oov	ne_4	480	chr_f1 FD	0.3989071038251366
+Okt	oov	ne_4	480	chr_precision LC	1.0
+Okt	oov	ne_4	480	chr_recall LC	0.3121165644171779
+Okt	oov	ne_4	480	chr_f1 LC	0.4757451782583284
+Okt	oov	ne_4	480	chr_precision MT	1.0
+Okt	oov	ne_4	480	chr_recall MT	0.39037433155080214
+Okt	oov	ne_4	480	chr_f1 MT	0.5615384615384615
+Okt	oov	ne_4	480	chr_precision OG	1.0
+Okt	oov	ne_4	480	chr_recall OG	0.14644755920734653
+Okt	oov	ne_4	480	chr_f1 OG	0.2554806070826307
+Okt	oov	ne_4	480	chr_precision PS	1.0
+Okt	oov	ne_4	480	chr_recall PS	0.19441944194419442
+Okt	oov	ne_4	480	chr_f1 PS	0.32554634513941216
+Okt	oov	ne_4	480	chr_precision PT	1.0
+Okt	oov	ne_4	480	chr_recall PT	0.3592814371257485
+Okt	oov	ne_4	480	chr_f1 PT	0.5286343612334802
+Okt	oov	ne_4	480	chr_precision TM	1.0
+Okt	oov	ne_4	480	chr_recall TM	0.17790055248618786
+Okt	oov	ne_4	480	chr_f1 TM	0.30206378986866794
+Okt	oov	ne_4	480	chr_precision TR	1.0
+Okt	oov	ne_4	480	chr_recall TR	0.2375737152485257
+Okt	oov	ne_4	480	chr_f1 TR	0.38393464942137506
+Okt	sentence_split	blogs	170	predicted	141
+Okt	sentence_split	blogs	170	em	0.5352941176470588
+Okt	sentence_split	blogs	170	f1	0.6684714094676742
+Okt	sentence_split	blogs	170	normalized_f1	0.6216761208810306
+Okt	sentence_split	blogs	170	ms	22.746900096535683
+Okt	sentence_split	blogs_ko	346	predicted	224
+Okt	sentence_split	blogs_ko	346	em	0.43641618497109824
+Okt	sentence_split	blogs_ko	346	f1	0.5572404624584087
+Okt	sentence_split	blogs_ko	346	normalized_f1	0.5506434951141989
+Okt	sentence_split	blogs_ko	346	ms	5.813700263388455
+Okt	sentence_split	etn	39	predicted	26
+Okt	sentence_split	etn	39	em	0.46153846153846156
+Okt	sentence_split	etn	39	f1	0.598572405384838
+Okt	sentence_split	etn	39	normalized_f1	0.598572405384838
+Okt	sentence_split	etn	39	ms	0.995600363239646
+Okt	sentence_split	nested	91	predicted	107
+Okt	sentence_split	nested	91	em	0.7912087912087912
+Okt	sentence_split	nested	91	f1	0.9300981986259266
+Okt	sentence_split	nested	91	normalized_f1	0.8383159055803037
+Okt	sentence_split	nested	91	ms	2.100900048390031
+Okt	sentence_split	sample	43	predicted	27
+Okt	sentence_split	sample	43	em	0.37209302325581395
+Okt	sentence_split	sample	43	f1	0.5510888095722484
+Okt	sentence_split	sample	43	normalized_f1	0.5510888095722484
+Okt	sentence_split	sample	43	ms	0.4270999925211072
+Okt	sentence_split	tweets	178	predicted	145
+Okt	sentence_split	tweets	178	em	0.5337078651685393
+Okt	sentence_split	tweets	178	f1	0.6943403771969632
+Okt	sentence_split	tweets	178	normalized_f1	0.661982546612172
+Okt	sentence_split	tweets	178	ms	2.8859999729320407
+Okt	sentence_split	v_ending	30	predicted	6
+Okt	sentence_split	v_ending	30	em	0
+Okt	sentence_split	v_ending	30	f1	0.11358529772560642
+Okt	sentence_split	v_ending	30	normalized_f1	0.11358529772560642
+Okt	sentence_split	v_ending	30	ms	0.27290009893476963
+Okt	sentence_split	wikipedia	326	predicted	264
+Okt	sentence_split	wikipedia	326	em	0.6595092024539877
+Okt	sentence_split	wikipedia	326	f1	0.7663875381673886
+Okt	sentence_split	wikipedia	326	normalized_f1	0.7635371194585883
+Okt	sentence_split	wikipedia	326	ms	5.091600120067596
+Okt	sentence_split	overall	1223	em	0.5380212591986917
+Okt	sentence_split	overall	1223	f1	0.6663678674015413
+Okt	sentence_split	overall	1223	normalized_f1	0.6456983099435368
