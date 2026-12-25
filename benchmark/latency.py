@@ -1,5 +1,6 @@
 """Measure one sentence per call, with a fresh process for each analyzer."""
 import argparse
+import os
 import csv
 import re
 import subprocess
@@ -11,6 +12,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 NAMES = ("dambi", "MeCab", "Kiwi", "Okt", "Komoran")
+if os.getenv("DAMBI_BAREUN") == "1":
+    NAMES += ("Bareun",)
 BASE = [
     "우분투 서버 환경에서 한국어 형태소 분석기의 처리 속도와 지연 시간을 정밀하게 측정합니다.",
     "신조어와 오탈자가 섞인 비정형 텍스트에서도 일관된 품사 태깅 결과를 유지하는지 확인합니다.",
@@ -20,6 +23,11 @@ BASE = [
 
 
 def load_analyzer(name):
+    if name == "Bareun":
+        import bareun_local
+        start = now()
+        engine = bareun_local.client()
+        return lambda text: bareun_local.pos(engine,text), start
     if name == "MeCab":
         from mecab import MeCab
         factory = MeCab

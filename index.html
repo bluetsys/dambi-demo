@@ -367,7 +367,7 @@
         <a class="github-fork-ribbon right-top fixed" href="https://github.com/bluetsys/dambi-demo"
             data-ribbon="Fork me on GitHub" title="Fork me on GitHub" target="_blank">Fork me on GitHub</a>
         <h1><strong>dambi</strong> 한국어 형태소 분석 성능 테스트</h1>
-        <div class="run" id="evaluation-date"><b>벤치마크 6종 · 2026.12.25</b><a href="#benchmark">분석기 5종 결과 비교 ↓</a></div>
+        <div class="run" id="evaluation-date"><b>벤치마크 6종 · 2026.12.25</b><a href="#benchmark">분석기 6종 결과 비교 ↓</a><span id="kiwi-version"><a href="https://github.com/bab2min/Kiwi/releases/tag/v0.26.0">Kiwi v0.26.0</a> · 모델 0.26.0</span></div>
 
         <p><b>dambi</b>는 지금 C++로 개발하고 있는 한국어 형태소 분석기입니다. ‘나는 새를 본다’에서 ‘나는’은 대명사 ‘나’에 조사 ‘는’이 붙은 말입니다. ‘하늘을 나는 새’에서는 동사
             ‘날다’의
@@ -386,7 +386,7 @@
             </div>
             <div>
                 <h2><b>03</b>틀린 분석을 고칩니다</h2>
-                <p>같은 문장을 dambi, MeCab, Kiwi, Okt, Komoran으로 분석하고 결과가 다른 부분을 직접 살펴봅니다. 놓친 단어는 사전에 보완하고, 반복되는 오류는 규칙을 고친
+                <p>같은 문장을 dambi, MeCab, Kiwi, Okt, Komoran, 바른으로 분석하고 결과가 다른 부분을 직접 살펴봅니다. 놓친 단어는 사전에 보완하고, 반복되는 오류는 규칙을 고친
                     뒤 기존
                     예문도 다시 검사합니다.</p>
             </div>
@@ -398,1373 +398,186 @@
                 자료</a>를 사용했습니다. 아래 속도 측정과 자체 참조 예문 평가는 별도로 진행했습니다.</p>
     </header>
     <!-- benchmark:start -->
-    <style>
-        #kiwi-eval {
-            scroll-margin-top: 12px
-        }
-
-        #kiwi-eval .intro {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px
-        }
-
-        #kiwi-eval a {
-            color: #09695e
-        }
-
-        #kiwi-eval table {
-            font-size: 15px
-        }
-
-        #kiwi-eval tbody th {
-            position: sticky;
-            left: 0;
-            background: white
-        }
-
-        #kiwi-eval tbody td:nth-child(2) {
-            background: #e5f5ef;
-            color: #075d50;
-            font-weight: 700
-        }
-
-        #kiwi-eval tbody tr:hover>* {
-            background: #eef5fa
-        }
-
-        #kiwi-eval tbody tr td.top-score,
-        #speed td.best,
-        #scores td.best {
-            background: #1762bf;
-            color: #fff;
-            font-weight: 700
-        }
-
-        #kiwi-eval details {
-            border-top: 1px solid #dae3ed
-        }
-
-        #kiwi-eval summary {
-            cursor: pointer;
-            padding: 13px 0;
-            color: #16456a;
-            font-weight: bold
-        }
-
-        #kiwi-eval summary span {
-            font-size: 14px;
-            font-weight: 400;
-            color: #536780;
-            margin-left: 12px
-        }
-
-        #kiwi-eval p {
-            margin: 4px 0 12px
-        }
-
-        @media(max-width:760px) {
-            #kiwi-eval {
-                padding: 12px
-            }
-
-            #kiwi-eval table {
-                font-size: 13px
-            }
-
-            #kiwi-eval th,
-            #kiwi-eval td {
-                padding: 7px
-            }
-        }
-    </style>
-    <h2 id="benchmark">한국어 분석 벤치마크 6종</h2>
-    <section id="kiwi-eval">
-        <div class="intro"><b>2026.12.25 · 분석기 5종 비교 · 단위 %</b><a href="comparison.tsv" download>상세 결과 내려받기 (TSV)</a>
-        </div>
-        <p>각 행의 최고 점수를 파란색으로 표시했습니다. 여러 자료의 점수는 자료별 단순 평균이며 문장 분리는 정답 문장 수로 가중했습니다.</p>
-        <div class="scroll">
-            <table aria-label="주요 지표 점수 (%)">
-                <thead>
-                    <tr>
-                        <th scope="col">지표</th>
-                        <th scope="col">dambi</th>
-                        <th scope="col">Kiwi</th>
-                        <th scope="col">MeCab</th>
-                        <th scope="col">Komoran</th>
-                        <th scope="col">Okt</th>
-                        <th scope="col">Kiwi 방언</th>
-                        <th scope="col">단순 분리</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <th scope="row">중의성 정확도 · 4종</th>
-                        <td>42.26</td>
-                        <td class="top-score" title="최고 점수">83.97</td>
-                        <td>47.08</td>
-                        <td>46.64</td>
-                        <td>—</td>
-                        <td>—</td>
-                        <td>—</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">형태소 F1 · 13종</th>
-                        <td>47.71</td>
-                        <td>73.75</td>
-                        <td>59.98</td>
-                        <td>57.20</td>
-                        <td>32.83</td>
-                        <td class="top-score" title="최고 점수">84.81</td>
-                        <td>—</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">형태소 F1 · 문어·웹·오타 4종</th>
-                        <td>55.71</td>
-                        <td>84.80</td>
-                        <td>70.06</td>
-                        <td>73.22</td>
-                        <td>40.43</td>
-                        <td class="top-score" title="최고 점수">86.01</td>
-                        <td>—</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">형태소 F1 · 방언 9종</th>
-                        <td>44.16</td>
-                        <td>68.84</td>
-                        <td>55.50</td>
-                        <td>50.08</td>
-                        <td>29.45</td>
-                        <td class="top-score" title="최고 점수">84.28</td>
-                        <td>—</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">명사 F1 · 3종</th>
-                        <td>74.79</td>
-                        <td class="top-score" title="최고 점수">87.09</td>
-                        <td>72.09</td>
-                        <td>66.42</td>
-                        <td>65.02</td>
-                        <td>—</td>
-                        <td>—</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">유형 표시 개체명 재현율 · 3종</th>
-                        <td>26.52</td>
-                        <td class="top-score" title="최고 점수">60.14</td>
-                        <td>16.97</td>
-                        <td>5.04</td>
-                        <td>27.39</td>
-                        <td>—</td>
-                        <td>—</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">명사 문자 F1 · 3종</th>
-                        <td>67.91</td>
-                        <td class="top-score" title="최고 점수">83.20</td>
-                        <td>64.42</td>
-                        <td>59.60</td>
-                        <td>61.14</td>
-                        <td>—</td>
-                        <td>—</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">문장 분리 EM</th>
-                        <td class="top-score" title="최고 점수">89.13</td>
-                        <td>83.32</td>
-                        <td>55.68</td>
-                        <td>51.84</td>
-                        <td>53.80</td>
-                        <td>—</td>
-                        <td>52.66</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">문장 분리 F1</th>
-                        <td class="top-score" title="최고 점수">95.76</td>
-                        <td>92.43</td>
-                        <td>77.76</td>
-                        <td>71.26</td>
-                        <td>66.64</td>
-                        <td>—</td>
-                        <td>65.41</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">문장 분리 정규화 F1</th>
-                        <td class="top-score" title="최고 점수">92.77</td>
-                        <td>88.87</td>
-                        <td>74.20</td>
-                        <td>68.72</td>
-                        <td>64.57</td>
-                        <td>—</td>
-                        <td>62.25</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">띄어쓰기 F1 · 교란 입력</th>
-                        <td>85.30</td>
-                        <td class="top-score" title="최고 점수">93.73</td>
-                        <td>—</td>
-                        <td>—</td>
-                        <td>—</td>
-                        <td>—</td>
-                        <td>—</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">띄어쓰기 F1 · 공백 제거</th>
-                        <td>88.26</td>
-                        <td class="top-score" title="최고 점수">93.89</td>
-                        <td>—</td>
-                        <td>—</td>
-                        <td>—</td>
-                        <td>—</td>
-                        <td>—</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">재결합 ChrF1 · 13종</th>
-                        <td class="top-score" title="최고 점수">99.23</td>
-                        <td>98.77</td>
-                        <td>—</td>
-                        <td>—</td>
-                        <td>—</td>
-                        <td>—</td>
-                        <td>—</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">재결합 ChrF1 · 공백 무시</th>
-                        <td class="top-score" title="최고 점수">99.45</td>
-                        <td>98.60</td>
-                        <td>—</td>
-                        <td>—</td>
-                        <td>—</td>
-                        <td>—</td>
-                        <td>—</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">단순 연결 ChrF1 · 13종</th>
-                        <td class="top-score" title="최고 점수">89.07</td>
-                        <td>80.26</td>
-                        <td>—</td>
-                        <td>—</td>
-                        <td>—</td>
-                        <td>—</td>
-                        <td>—</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <p>Kiwi 방언은 방언 옵션을 모두 켠 결과입니다. 단순 분리는 문장 부호 뒤 공백을 기준으로 합니다. —는 미지원 또는 평가 자료 일부가 빠진 경우입니다.</p>
-        <p><b>해석 시 주의</b>　문장 분리 자료는 dambi의 각주 처리 규칙 개선에도 사용했습니다. 재결합 점수는 형태소 분석 정확도와 별개입니다.</p>
-        <h3>자료별 상세 결과</h3>
-        <details>
-            <summary>중의성 해소<span>4종 510건</span></summary>
-            <p>문장 안에서 지정한 형태와 품사를 함께 찾은 비율입니다.</p>
-            <div class="scroll">
-                <table aria-label="중의성 해소 점수 (%)">
-                    <thead>
-                        <tr>
-                            <th scope="col">자료</th>
-                            <th scope="col">지표</th>
-                            <th scope="col">dambi</th>
-                            <th scope="col">Kiwi</th>
-                            <th scope="col">MeCab</th>
-                            <th scope="col">Komoran</th>
-                            <th scope="col">Okt</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">장거리</th>
-                            <td>정확도</td>
-                            <td>33.33</td>
-                            <td class="top-score" title="최고 점수">71.79</td>
-                            <td>53.85</td>
-                            <td>46.15</td>
-                            <td>—</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">불규칙 활용</th>
-                            <td>정확도</td>
-                            <td>43.95</td>
-                            <td class="top-score" title="최고 점수">81.53</td>
-                            <td>36.31</td>
-                            <td>45.22</td>
-                            <td>—</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">명사</th>
-                            <td>정확도</td>
-                            <td>48.30</td>
-                            <td class="top-score" title="최고 점수">94.89</td>
-                            <td>61.93</td>
-                            <td>51.70</td>
-                            <td>52.27</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">동사·형용사</th>
-                            <td>정확도</td>
-                            <td>43.48</td>
-                            <td class="top-score" title="최고 점수">87.68</td>
-                            <td>36.23</td>
-                            <td>43.48</td>
-                            <td>—</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </details>
-        <details>
-            <summary>형태소 분석<span>13종 1,408건</span></summary>
-            <p>용언은 품사 앞 두 글자, 나머지는 한 글자를 비교합니다. 문장별 F1을 자료별로 평균했습니다.</p>
-            <div class="scroll">
-                <table aria-label="형태소 분석 점수 (%)">
-                    <thead>
-                        <tr>
-                            <th scope="col">자료</th>
-                            <th scope="col">지표</th>
-                            <th scope="col">dambi</th>
-                            <th scope="col">Kiwi</th>
-                            <th scope="col">MeCab</th>
-                            <th scope="col">Komoran</th>
-                            <th scope="col">Okt</th>
-                            <th scope="col">Kiwi 방언</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">충청</th>
-                            <td>평균 F1</td>
-                            <td>49.00</td>
-                            <td>80.67</td>
-                            <td>64.43</td>
-                            <td>59.89</td>
-                            <td>35.07</td>
-                            <td class="top-score" title="최고 점수">89.44</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">강원</th>
-                            <td>평균 F1</td>
-                            <td>42.42</td>
-                            <td>74.30</td>
-                            <td>57.34</td>
-                            <td>53.92</td>
-                            <td>29.25</td>
-                            <td class="top-score" title="최고 점수">86.35</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">경기</th>
-                            <td>평균 F1</td>
-                            <td>61.98</td>
-                            <td>86.88</td>
-                            <td>66.10</td>
-                            <td>66.69</td>
-                            <td>38.70</td>
-                            <td class="top-score" title="최고 점수">90.87</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">경상</th>
-                            <td>평균 F1</td>
-                            <td>48.54</td>
-                            <td>72.35</td>
-                            <td>60.45</td>
-                            <td>54.84</td>
-                            <td>31.87</td>
-                            <td class="top-score" title="최고 점수">82.66</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">함경</th>
-                            <td>평균 F1</td>
-                            <td>30.93</td>
-                            <td>54.05</td>
-                            <td>44.57</td>
-                            <td>35.47</td>
-                            <td>20.28</td>
-                            <td class="top-score" title="최고 점수">82.45</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">황해</th>
-                            <td>평균 F1</td>
-                            <td>42.97</td>
-                            <td>65.92</td>
-                            <td>51.99</td>
-                            <td>47.63</td>
-                            <td>27.60</td>
-                            <td class="top-score" title="최고 점수">81.95</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">제주</th>
-                            <td>평균 F1</td>
-                            <td>37.77</td>
-                            <td>55.63</td>
-                            <td>46.85</td>
-                            <td>39.82</td>
-                            <td>24.50</td>
-                            <td class="top-score" title="최고 점수">79.67</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">전라</th>
-                            <td>평균 F1</td>
-                            <td>46.43</td>
-                            <td>73.30</td>
-                            <td>60.22</td>
-                            <td>50.83</td>
-                            <td>30.40</td>
-                            <td class="top-score" title="최고 점수">84.45</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">평안</th>
-                            <td>평균 F1</td>
-                            <td>37.37</td>
-                            <td>56.48</td>
-                            <td>47.57</td>
-                            <td>41.59</td>
-                            <td>27.36</td>
-                            <td class="top-score" title="최고 점수">80.66</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">웹</th>
-                            <td>평균 F1</td>
-                            <td>56.52</td>
-                            <td class="top-score" title="최고 점수">86.95</td>
-                            <td>74.73</td>
-                            <td>79.93</td>
-                            <td>38.86</td>
-                            <td>86.85</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">웹 연속 오타</th>
-                            <td>평균 F1</td>
-                            <td>41.20</td>
-                            <td>76.76</td>
-                            <td>56.71</td>
-                            <td>57.82</td>
-                            <td>33.37</td>
-                            <td class="top-score" title="최고 점수">79.18</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">웹 오타</th>
-                            <td>평균 F1</td>
-                            <td>44.58</td>
-                            <td>83.72</td>
-                            <td>63.27</td>
-                            <td>63.91</td>
-                            <td>37.18</td>
-                            <td class="top-score" title="최고 점수">86.20</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">문어</th>
-                            <td>평균 F1</td>
-                            <td>80.53</td>
-                            <td class="top-score" title="최고 점수">91.79</td>
-                            <td>85.53</td>
-                            <td>91.21</td>
-                            <td>52.32</td>
-                            <td class="top-score" title="최고 점수">91.79</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">방언 평균</th>
-                            <td>평균 F1</td>
-                            <td>44.16</td>
-                            <td>68.84</td>
-                            <td>55.50</td>
-                            <td>50.08</td>
-                            <td>29.45</td>
-                            <td class="top-score" title="최고 점수">84.28</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">문어·웹·오타 평균</th>
-                            <td>평균 F1</td>
-                            <td>55.71</td>
-                            <td>84.80</td>
-                            <td>70.06</td>
-                            <td>73.22</td>
-                            <td>40.43</td>
-                            <td class="top-score" title="최고 점수">86.01</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">전체 평균</th>
-                            <td>평균 F1</td>
-                            <td>47.71</td>
-                            <td>73.75</td>
-                            <td>59.98</td>
-                            <td>57.20</td>
-                            <td>32.83</td>
-                            <td class="top-score" title="최고 점수">84.81</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </details>
-        <details>
-            <summary>미등록어<span>3종 1,440건</span></summary>
-            <p>명사 F1에는 일반 명사가 포함됩니다. 개체명 재현율은 유형이 표시된 이름을 명사로 찾아낸 비율입니다.</p>
-            <div class="scroll">
-                <table aria-label="미등록어 점수 (%)">
-                    <thead>
-                        <tr>
-                            <th scope="col">자료</th>
-                            <th scope="col">지표</th>
-                            <th scope="col">dambi</th>
-                            <th scope="col">Kiwi</th>
-                            <th scope="col">MeCab</th>
-                            <th scope="col">Komoran</th>
-                            <th scope="col">Okt</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">ne_1</th>
-                            <td>개체명 재현율</td>
-                            <td>24.42</td>
-                            <td class="top-score" title="최고 점수">59.22</td>
-                            <td>17.01</td>
-                            <td>5.06</td>
-                            <td>26.36</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">ne_1</th>
-                            <td>정밀도</td>
-                            <td class="top-score" title="최고 점수">86.15</td>
-                            <td>81.98</td>
-                            <td>62.54</td>
-                            <td>57.33</td>
-                            <td>53.49</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">ne_1</th>
-                            <td>재현율</td>
-                            <td>61.85</td>
-                            <td class="top-score" title="최고 점수">88.85</td>
-                            <td>75.96</td>
-                            <td>70.99</td>
-                            <td>72.19</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">ne_1</th>
-                            <td>F1</td>
-                            <td>72.01</td>
-                            <td class="top-score" title="최고 점수">85.28</td>
-                            <td>68.60</td>
-                            <td>63.43</td>
-                            <td>61.45</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">ne_1</th>
-                            <td>문자 정밀도</td>
-                            <td class="top-score" title="최고 점수">87.58</td>
-                            <td>82.22</td>
-                            <td>62.53</td>
-                            <td>58.99</td>
-                            <td>57.25</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">ne_1</th>
-                            <td>문자 재현율</td>
-                            <td>51.62</td>
-                            <td class="top-score" title="최고 점수">80.53</td>
-                            <td>58.90</td>
-                            <td>54.83</td>
-                            <td>59.03</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">ne_1</th>
-                            <td>문자 F1</td>
-                            <td>64.96</td>
-                            <td class="top-score" title="최고 점수">81.36</td>
-                            <td>60.66</td>
-                            <td>56.83</td>
-                            <td>58.13</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">ne_2</th>
-                            <td>개체명 재현율</td>
-                            <td>25.85</td>
-                            <td class="top-score" title="최고 점수">59.80</td>
-                            <td>17.01</td>
-                            <td>4.98</td>
-                            <td>26.78</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">ne_2</th>
-                            <td>정밀도</td>
-                            <td class="top-score" title="최고 점수">87.62</td>
-                            <td>84.64</td>
-                            <td>67.73</td>
-                            <td>61.94</td>
-                            <td>58.68</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">ne_2</th>
-                            <td>재현율</td>
-                            <td>66.12</td>
-                            <td class="top-score" title="최고 점수">89.99</td>
-                            <td>78.33</td>
-                            <td>72.52</td>
-                            <td>74.63</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">ne_2</th>
-                            <td>F1</td>
-                            <td>75.37</td>
-                            <td class="top-score" title="최고 점수">87.23</td>
-                            <td>72.65</td>
-                            <td>66.82</td>
-                            <td>65.71</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">ne_2</th>
-                            <td>문자 정밀도</td>
-                            <td class="top-score" title="최고 점수">87.85</td>
-                            <td>84.09</td>
-                            <td>67.34</td>
-                            <td>62.59</td>
-                            <td>61.07</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">ne_2</th>
-                            <td>문자 재현율</td>
-                            <td>56.25</td>
-                            <td class="top-score" title="최고 점수">82.78</td>
-                            <td>63.05</td>
-                            <td>57.67</td>
-                            <td>62.40</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">ne_2</th>
-                            <td>문자 F1</td>
-                            <td>68.59</td>
-                            <td class="top-score" title="최고 점수">83.43</td>
-                            <td>65.13</td>
-                            <td>60.03</td>
-                            <td>61.73</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">ne_4</th>
-                            <td>개체명 재현율</td>
-                            <td>29.30</td>
-                            <td class="top-score" title="최고 점수">61.41</td>
-                            <td>16.90</td>
-                            <td>5.07</td>
-                            <td>29.04</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">ne_4</th>
-                            <td>정밀도</td>
-                            <td class="top-score" title="최고 점수">87.60</td>
-                            <td>86.41</td>
-                            <td>70.55</td>
-                            <td>64.82</td>
-                            <td>60.95</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">ne_4</th>
-                            <td>재현율</td>
-                            <td>68.67</td>
-                            <td class="top-score" title="최고 점수">91.27</td>
-                            <td>80.08</td>
-                            <td>73.79</td>
-                            <td>76.66</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">ne_4</th>
-                            <td>F1</td>
-                            <td>76.99</td>
-                            <td class="top-score" title="최고 점수">88.77</td>
-                            <td>75.02</td>
-                            <td>69.02</td>
-                            <td>67.91</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">ne_4</th>
-                            <td>문자 정밀도</td>
-                            <td class="top-score" title="최고 점수">87.00</td>
-                            <td>85.51</td>
-                            <td>69.82</td>
-                            <td>64.97</td>
-                            <td>62.63</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">ne_4</th>
-                            <td>문자 재현율</td>
-                            <td>58.80</td>
-                            <td class="top-score" title="최고 점수">84.12</td>
-                            <td>65.30</td>
-                            <td>59.17</td>
-                            <td>64.52</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">ne_4</th>
-                            <td>문자 F1</td>
-                            <td>70.18</td>
-                            <td class="top-score" title="최고 점수">84.81</td>
-                            <td>67.48</td>
-                            <td>61.94</td>
-                            <td>63.56</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </details>
-        <details>
-            <summary>문장 분리<span>8종 1,223문장</span></summary>
-            <p>EM은 경계가 정확히 일치한 비율입니다. 정규화 F1은 과분할을 감점합니다. MeCab과 Komoran에는 품사 기반 후처리를 적용했습니다.</p>
-            <div class="scroll">
-                <table aria-label="문장 분리 점수 (%)">
-                    <thead>
-                        <tr>
-                            <th scope="col">자료</th>
-                            <th scope="col">지표</th>
-                            <th scope="col">dambi</th>
-                            <th scope="col">Kiwi</th>
-                            <th scope="col">MeCab</th>
-                            <th scope="col">Komoran</th>
-                            <th scope="col">Okt</th>
-                            <th scope="col">단순 분리</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">blogs</th>
-                            <td>EM</td>
-                            <td class="top-score" title="최고 점수">89.41</td>
-                            <td>81.76</td>
-                            <td>61.18</td>
-                            <td>54.12</td>
-                            <td>53.53</td>
-                            <td>53.53</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">blogs</th>
-                            <td>F1</td>
-                            <td class="top-score" title="최고 점수">96.54</td>
-                            <td>93.41</td>
-                            <td>79.23</td>
-                            <td>67.76</td>
-                            <td>66.85</td>
-                            <td>66.85</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">blogs</th>
-                            <td>정규화 F1</td>
-                            <td class="top-score" title="최고 점수">92.37</td>
-                            <td>87.16</td>
-                            <td>72.16</td>
-                            <td>63.11</td>
-                            <td>62.17</td>
-                            <td>59.88</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">blogs_ko</th>
-                            <td>EM</td>
-                            <td class="top-score" title="최고 점수">86.13</td>
-                            <td>78.03</td>
-                            <td>49.71</td>
-                            <td>46.82</td>
-                            <td>43.64</td>
-                            <td>43.64</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">blogs_ko</th>
-                            <td>F1</td>
-                            <td class="top-score" title="최고 점수">94.44</td>
-                            <td>90.93</td>
-                            <td>65.70</td>
-                            <td>57.91</td>
-                            <td>55.72</td>
-                            <td>55.72</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">blogs_ko</th>
-                            <td>정규화 F1</td>
-                            <td class="top-score" title="최고 점수">90.39</td>
-                            <td>85.13</td>
-                            <td>63.41</td>
-                            <td>56.23</td>
-                            <td>55.06</td>
-                            <td>52.61</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">etn</th>
-                            <td>EM</td>
-                            <td>84.62</td>
-                            <td class="top-score" title="최고 점수">87.18</td>
-                            <td>46.15</td>
-                            <td>43.59</td>
-                            <td>46.15</td>
-                            <td>46.15</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">etn</th>
-                            <td>F1</td>
-                            <td class="top-score" title="최고 점수">94.72</td>
-                            <td>93.29</td>
-                            <td>61.16</td>
-                            <td>57.00</td>
-                            <td>59.86</td>
-                            <td>59.86</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">etn</th>
-                            <td>정규화 F1</td>
-                            <td>87.83</td>
-                            <td class="top-score" title="최고 점수">93.29</td>
-                            <td>61.16</td>
-                            <td>57.00</td>
-                            <td>59.86</td>
-                            <td>59.86</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">nested</th>
-                            <td>EM</td>
-                            <td class="top-score" title="최고 점수">94.51</td>
-                            <td>79.12</td>
-                            <td>62.64</td>
-                            <td>67.03</td>
-                            <td>79.12</td>
-                            <td>68.13</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">nested</th>
-                            <td>F1</td>
-                            <td class="top-score" title="최고 점수">97.77</td>
-                            <td>91.70</td>
-                            <td>91.16</td>
-                            <td>93.82</td>
-                            <td>93.01</td>
-                            <td>85.44</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">nested</th>
-                            <td>정규화 F1</td>
-                            <td class="top-score" title="최고 점수">96.05</td>
-                            <td>87.96</td>
-                            <td>79.96</td>
-                            <td>81.74</td>
-                            <td>83.83</td>
-                            <td>75.99</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">sample</th>
-                            <td>EM</td>
-                            <td>86.05</td>
-                            <td class="top-score" title="최고 점수">90.70</td>
-                            <td>46.51</td>
-                            <td>16.28</td>
-                            <td>37.21</td>
-                            <td>34.88</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">sample</th>
-                            <td>F1</td>
-                            <td>93.68</td>
-                            <td class="top-score" title="최고 점수">94.19</td>
-                            <td>65.85</td>
-                            <td>47.69</td>
-                            <td>55.11</td>
-                            <td>52.43</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">sample</th>
-                            <td>정규화 F1</td>
-                            <td>93.68</td>
-                            <td class="top-score" title="최고 점수">94.19</td>
-                            <td>65.85</td>
-                            <td>47.69</td>
-                            <td>55.11</td>
-                            <td>52.43</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">tweets</th>
-                            <td>EM</td>
-                            <td class="top-score" title="최고 점수">82.58</td>
-                            <td>75.84</td>
-                            <td>52.81</td>
-                            <td>42.13</td>
-                            <td>53.37</td>
-                            <td>51.12</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">tweets</th>
-                            <td>F1</td>
-                            <td class="top-score" title="최고 점수">91.29</td>
-                            <td>87.99</td>
-                            <td>74.59</td>
-                            <td>58.92</td>
-                            <td>69.43</td>
-                            <td>65.45</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">tweets</th>
-                            <td>정규화 F1</td>
-                            <td class="top-score" title="최고 점수">87.75</td>
-                            <td>83.24</td>
-                            <td>69.05</td>
-                            <td>57.41</td>
-                            <td>66.20</td>
-                            <td>61.81</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">v_ending</th>
-                            <td>EM</td>
-                            <td class="top-score" title="최고 점수">80.00</td>
-                            <td>30.00</td>
-                            <td>26.67</td>
-                            <td>0.00</td>
-                            <td>0.00</td>
-                            <td>0.00</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">v_ending</th>
-                            <td>F1</td>
-                            <td class="top-score" title="최고 점수">90.28</td>
-                            <td>51.05</td>
-                            <td>40.18</td>
-                            <td>11.36</td>
-                            <td>11.36</td>
-                            <td>11.36</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">v_ending</th>
-                            <td>정규화 F1</td>
-                            <td class="top-score" title="최고 점수">88.20</td>
-                            <td>51.05</td>
-                            <td>40.18</td>
-                            <td>11.36</td>
-                            <td>11.36</td>
-                            <td>11.36</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">wikipedia</th>
-                            <td>EM</td>
-                            <td>96.01</td>
-                            <td class="top-score" title="최고 점수">98.47</td>
-                            <td>63.80</td>
-                            <td>67.48</td>
-                            <td>65.95</td>
-                            <td>66.26</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">wikipedia</th>
-                            <td>F1</td>
-                            <td>99.53</td>
-                            <td class="top-score" title="최고 점수">99.60</td>
-                            <td>94.81</td>
-                            <td>98.01</td>
-                            <td>76.64</td>
-                            <td>76.66</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">wikipedia</th>
-                            <td>정규화 F1</td>
-                            <td>98.23</td>
-                            <td class="top-score" title="최고 점수">99.31</td>
-                            <td>93.73</td>
-                            <td>96.89</td>
-                            <td>76.35</td>
-                            <td>76.38</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">전체</th>
-                            <td>EM</td>
-                            <td class="top-score" title="최고 점수">89.13</td>
-                            <td>83.32</td>
-                            <td>55.68</td>
-                            <td>51.84</td>
-                            <td>53.80</td>
-                            <td>52.66</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">전체</th>
-                            <td>F1</td>
-                            <td class="top-score" title="최고 점수">95.76</td>
-                            <td>92.43</td>
-                            <td>77.76</td>
-                            <td>71.26</td>
-                            <td>66.64</td>
-                            <td>65.41</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">전체</th>
-                            <td>정규화 F1</td>
-                            <td class="top-score" title="최고 점수">92.77</td>
-                            <td>88.87</td>
-                            <td>74.20</td>
-                            <td>68.72</td>
-                            <td>64.57</td>
-                            <td>62.25</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </details>
-        <details>
-            <summary>띄어쓰기 교정<span>문어 200건</span></summary>
-            <p>공백 오류가 있는 문장과 공백을 전부 제거한 문장에서 띄어쓰기 위치를 비교했습니다.</p>
-            <div class="scroll">
-                <table aria-label="띄어쓰기 교정 점수 (%)">
-                    <thead>
-                        <tr>
-                            <th scope="col">자료</th>
-                            <th scope="col">지표</th>
-                            <th scope="col">dambi</th>
-                            <th scope="col">Kiwi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">문어</th>
-                            <td>기준선</td>
-                            <td class="top-score" title="최고 점수">53.52</td>
-                            <td class="top-score" title="최고 점수">53.52</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">문어</th>
-                            <td>F1</td>
-                            <td>85.30</td>
-                            <td class="top-score" title="최고 점수">93.73</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">문어</th>
-                            <td>공백 제거 F1</td>
-                            <td>88.26</td>
-                            <td class="top-score" title="최고 점수">93.89</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </details>
-        <details>
-            <summary>형태소 재결합<span>13종 1,408건</span></summary>
-            <p>분석한 형태소로 원문을 얼마나 복원했는지 측정합니다. 단어를 분해하지 않아도 높은 점수가 나올 수 있습니다.</p>
-            <div class="scroll">
-                <table aria-label="형태소 재결합 점수 (%)">
-                    <thead>
-                        <tr>
-                            <th scope="col">자료</th>
-                            <th scope="col">지표</th>
-                            <th scope="col">dambi</th>
-                            <th scope="col">Kiwi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">충청</th>
-                            <td>ChrF1</td>
-                            <td class="top-score" title="최고 점수">99.49</td>
-                            <td>99.12</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">충청</th>
-                            <td>공백 제외 ChrF1</td>
-                            <td class="top-score" title="최고 점수">99.36</td>
-                            <td>98.97</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">충청</th>
-                            <td>기준선</td>
-                            <td class="top-score" title="최고 점수">87.87</td>
-                            <td>78.98</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">충청</th>
-                            <td>공백 제외 기준선</td>
-                            <td class="top-score" title="최고 점수">94.23</td>
-                            <td>89.24</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">강원</th>
-                            <td>ChrF1</td>
-                            <td class="top-score" title="최고 점수">99.50</td>
-                            <td>98.86</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">강원</th>
-                            <td>공백 제외 ChrF1</td>
-                            <td class="top-score" title="최고 점수">99.45</td>
-                            <td>98.65</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">강원</th>
-                            <td>기준선</td>
-                            <td class="top-score" title="최고 점수">90.07</td>
-                            <td>80.34</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">강원</th>
-                            <td>공백 제외 기준선</td>
-                            <td class="top-score" title="최고 점수">96.11</td>
-                            <td>90.69</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">경기</th>
-                            <td>ChrF1</td>
-                            <td>99.19</td>
-                            <td class="top-score" title="최고 점수">99.25</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">경기</th>
-                            <td>공백 제외 ChrF1</td>
-                            <td>98.97</td>
-                            <td class="top-score" title="최고 점수">99.04</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">경기</th>
-                            <td>기준선</td>
-                            <td class="top-score" title="최고 점수">86.02</td>
-                            <td>78.79</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">경기</th>
-                            <td>공백 제외 기준선</td>
-                            <td class="top-score" title="최고 점수">94.08</td>
-                            <td>89.28</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">경상</th>
-                            <td>ChrF1</td>
-                            <td class="top-score" title="최고 점수">99.47</td>
-                            <td>99.16</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">경상</th>
-                            <td>공백 제외 ChrF1</td>
-                            <td class="top-score" title="최고 점수">99.59</td>
-                            <td>99.18</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">경상</th>
-                            <td>기준선</td>
-                            <td class="top-score" title="최고 점수">87.95</td>
-                            <td>81.99</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">경상</th>
-                            <td>공백 제외 기준선</td>
-                            <td class="top-score" title="최고 점수">95.38</td>
-                            <td>92.82</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">함경</th>
-                            <td>ChrF1</td>
-                            <td class="top-score" title="최고 점수">99.17</td>
-                            <td>98.46</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">함경</th>
-                            <td>공백 제외 ChrF1</td>
-                            <td class="top-score" title="최고 점수">99.68</td>
-                            <td>98.78</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">함경</th>
-                            <td>기준선</td>
-                            <td class="top-score" title="최고 점수">92.73</td>
-                            <td>84.80</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">함경</th>
-                            <td>공백 제외 기준선</td>
-                            <td class="top-score" title="최고 점수">97.74</td>
-                            <td>93.69</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">황해</th>
-                            <td>ChrF1</td>
-                            <td class="top-score" title="최고 점수">99.67</td>
-                            <td>98.81</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">황해</th>
-                            <td>공백 제외 ChrF1</td>
-                            <td class="top-score" title="최고 점수">99.58</td>
-                            <td>98.50</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">황해</th>
-                            <td>기준선</td>
-                            <td class="top-score" title="최고 점수">89.01</td>
-                            <td>80.51</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">황해</th>
-                            <td>공백 제외 기준선</td>
-                            <td class="top-score" title="최고 점수">95.45</td>
-                            <td>90.69</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">제주</th>
-                            <td>ChrF1</td>
-                            <td>98.54</td>
-                            <td class="top-score" title="최고 점수">98.69</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">제주</th>
-                            <td>공백 제외 ChrF1</td>
-                            <td class="top-score" title="최고 점수">99.73</td>
-                            <td>98.55</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">제주</th>
-                            <td>기준선</td>
-                            <td class="top-score" title="최고 점수">89.06</td>
-                            <td>81.10</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">제주</th>
-                            <td>공백 제외 기준선</td>
-                            <td class="top-score" title="최고 점수">95.71</td>
-                            <td>89.78</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">전라</th>
-                            <td>ChrF1</td>
-                            <td class="top-score" title="최고 점수">99.41</td>
-                            <td>98.89</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">전라</th>
-                            <td>공백 제외 ChrF1</td>
-                            <td class="top-score" title="최고 점수">99.51</td>
-                            <td>98.87</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">전라</th>
-                            <td>기준선</td>
-                            <td class="top-score" title="최고 점수">88.97</td>
-                            <td>80.00</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">전라</th>
-                            <td>공백 제외 기준선</td>
-                            <td class="top-score" title="최고 점수">96.25</td>
-                            <td>90.54</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">평안</th>
-                            <td>ChrF1</td>
-                            <td class="top-score" title="최고 점수">99.62</td>
-                            <td>96.41</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">평안</th>
-                            <td>공백 제외 ChrF1</td>
-                            <td class="top-score" title="최고 점수">99.68</td>
-                            <td>95.66</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">평안</th>
-                            <td>기준선</td>
-                            <td class="top-score" title="최고 점수">91.20</td>
-                            <td>77.24</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">평안</th>
-                            <td>공백 제외 기준선</td>
-                            <td class="top-score" title="최고 점수">96.88</td>
-                            <td>87.80</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">웹</th>
-                            <td>ChrF1</td>
-                            <td>98.42</td>
-                            <td class="top-score" title="최고 점수">99.31</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">웹</th>
-                            <td>공백 제외 ChrF1</td>
-                            <td>99.03</td>
-                            <td class="top-score" title="최고 점수">99.18</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">웹</th>
-                            <td>기준선</td>
-                            <td class="top-score" title="최고 점수">87.66</td>
-                            <td>80.43</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">웹</th>
-                            <td>공백 제외 기준선</td>
-                            <td class="top-score" title="최고 점수">95.40</td>
-                            <td>90.70</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">웹 연속 오타</th>
-                            <td>ChrF1</td>
-                            <td class="top-score" title="최고 점수">99.33</td>
-                            <td>98.78</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">웹 연속 오타</th>
-                            <td>공백 제외 ChrF1</td>
-                            <td class="top-score" title="최고 점수">99.56</td>
-                            <td>98.52</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">웹 연속 오타</th>
-                            <td>기준선</td>
-                            <td class="top-score" title="최고 점수">91.20</td>
-                            <td>78.35</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">웹 연속 오타</th>
-                            <td>공백 제외 기준선</td>
-                            <td class="top-score" title="최고 점수">97.86</td>
-                            <td>88.50</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">웹 오타</th>
-                            <td>ChrF1</td>
-                            <td class="top-score" title="최고 점수">99.29</td>
-                            <td>98.83</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">웹 오타</th>
-                            <td>공백 제외 ChrF1</td>
-                            <td class="top-score" title="최고 점수">99.50</td>
-                            <td>98.60</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">웹 오타</th>
-                            <td>기준선</td>
-                            <td class="top-score" title="최고 점수">90.65</td>
-                            <td>78.36</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">웹 오타</th>
-                            <td>공백 제외 기준선</td>
-                            <td class="top-score" title="최고 점수">97.75</td>
-                            <td>88.83</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">문어</th>
-                            <td>ChrF1</td>
-                            <td>98.91</td>
-                            <td class="top-score" title="최고 점수">99.42</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">문어</th>
-                            <td>공백 제외 ChrF1</td>
-                            <td class="top-score" title="최고 점수">99.25</td>
-                            <td class="top-score" title="최고 점수">99.25</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">문어</th>
-                            <td>기준선</td>
-                            <td class="top-score" title="최고 점수">85.58</td>
-                            <td>82.53</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">문어</th>
-                            <td>공백 제외 기준선</td>
-                            <td class="top-score" title="최고 점수">94.24</td>
-                            <td>92.54</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </details>
-    </section>
-    <!-- benchmark:end -->
+<style>
+#kiwi-eval {scroll-margin-top:12px}
+#kiwi-eval .intro {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#kiwi-eval a {color:#09695e}
+#kiwi-eval table {font-size:15px}
+#kiwi-eval tbody th {position:sticky;left:0;background:white}
+#kiwi-eval tbody td:nth-child(2) {background:#e5f5ef;color:#075d50;font-weight:700}
+#kiwi-eval tbody tr:hover>* {background:#eef5fa}
+#kiwi-eval tbody tr td.top-score, #speed td.best, #scores td.best {background:#1762bf;color:#fff;font-weight:700}
+#kiwi-eval details {border-top:1px solid #dae3ed}
+#kiwi-eval summary {cursor:pointer;padding:13px 0;color:#16456a;font-weight:bold}
+#kiwi-eval summary span {font-size:14px;font-weight:400;color:#536780;margin-left:12px}
+#kiwi-eval p {margin:4px 0 12px}
+@media(max-width:760px){#kiwi-eval{padding:12px}#kiwi-eval table{font-size:13px}#kiwi-eval th,#kiwi-eval td{padding:7px}}
+</style>
+<h2 id="benchmark">한국어 분석 벤치마크 6종</h2><section id="kiwi-eval">
+<div class="intro"><b>2026.12.25 · 분석기 6종 비교 · 단위 %</b><a href="comparison.tsv" download>상세 결과 내려받기 (TSV)</a></div>
+<p>각 행의 최고 점수를 파란색으로 표시했습니다. 여러 자료의 점수는 자료별 단순 평균이며 문장 분리는 정답 문장 수로 가중했습니다.</p>
+<div class="scroll"><table aria-label="주요 지표 점수 (%)"><thead><tr><th scope="col">지표</th><th scope="col">dambi</th><th scope="col">Kiwi</th><th scope="col">바른</th><th scope="col">MeCab</th><th scope="col">Komoran</th><th scope="col">Okt</th><th scope="col">Kiwi 방언</th><th scope="col">단순 분리</th></tr></thead><tbody><tr><th scope="row">중의성 정확도 · 4종</th><td>42.26</td><td class="top-score" title="최고 점수">83.97</td><td>72.88</td><td>47.08</td><td>46.64</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">형태소 F1 · 13종</th><td>47.71</td><td>73.75</td><td>73.47</td><td>59.98</td><td>57.20</td><td>32.83</td><td class="top-score" title="최고 점수">84.81</td><td>—</td></tr>
+<tr><th scope="row">형태소 F1 · 문어·웹·오타 4종</th><td>55.71</td><td>84.80</td><td>80.28</td><td>70.06</td><td>73.22</td><td>40.43</td><td class="top-score" title="최고 점수">86.01</td><td>—</td></tr>
+<tr><th scope="row">형태소 F1 · 방언 9종</th><td>44.16</td><td>68.84</td><td>70.44</td><td>55.50</td><td>50.08</td><td>29.45</td><td class="top-score" title="최고 점수">84.28</td><td>—</td></tr>
+<tr><th scope="row">명사 F1 · 3종</th><td>74.79</td><td>87.09</td><td class="top-score" title="최고 점수">87.38</td><td>72.09</td><td>66.42</td><td>65.02</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">유형 표시 개체명 재현율 · 3종</th><td>26.52</td><td>60.14</td><td class="top-score" title="최고 점수">63.07</td><td>16.97</td><td>5.04</td><td>27.39</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">명사 문자 F1 · 3종</th><td>67.91</td><td>83.20</td><td class="top-score" title="최고 점수">83.88</td><td>64.42</td><td>59.60</td><td>61.14</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">문장 분리 EM</th><td class="top-score" title="최고 점수">89.13</td><td>83.32</td><td>35.24</td><td>55.68</td><td>51.84</td><td>53.80</td><td>—</td><td>52.66</td></tr>
+<tr><th scope="row">문장 분리 F1</th><td class="top-score" title="최고 점수">95.76</td><td>92.43</td><td>45.49</td><td>77.76</td><td>71.26</td><td>66.64</td><td>—</td><td>65.41</td></tr>
+<tr><th scope="row">문장 분리 정규화 F1</th><td class="top-score" title="최고 점수">92.77</td><td>88.87</td><td>45.34</td><td>74.20</td><td>68.72</td><td>64.57</td><td>—</td><td>62.25</td></tr>
+<tr><th scope="row">띄어쓰기 F1 · 교란 입력</th><td>85.30</td><td class="top-score" title="최고 점수">93.73</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">띄어쓰기 F1 · 공백 제거</th><td>88.26</td><td class="top-score" title="최고 점수">93.89</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">재결합 ChrF1 · 13종</th><td class="top-score" title="최고 점수">99.23</td><td>98.77</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">재결합 ChrF1 · 공백 무시</th><td class="top-score" title="최고 점수">99.45</td><td>98.60</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">단순 연결 ChrF1 · 13종</th><td class="top-score" title="최고 점수">89.07</td><td>80.26</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<p>Kiwi 방언은 방언 옵션을 모두 켠 결과입니다. 단순 분리는 문장 부호 뒤 공백을 기준으로 합니다. —는 미지원 또는 평가 자료 일부가 빠진 경우입니다.</p>
+<p><b>해석 시 주의</b>　문장 분리 자료는 dambi의 각주 처리 규칙 개선에도 사용했습니다. 재결합 점수는 형태소 분석 정확도와 별개입니다.</p>
+<p id="bareun-note">바른(Bareun)은 로컬 서버와 bareunpy 2.2.0으로 측정했습니다. 처리 시간에는 로컬 통신이 포함되며 서버 시작 시간은 제외했습니다. 바른은 중의성 해소, 형태소 분석, 미등록어, 문장 분리 4종을 평가했습니다.</p><h3>자료별 상세 결과</h3>
+<details><summary>중의성 해소<span>4종 510건</span></summary><p>문장 안에서 지정한 형태와 품사를 함께 찾은 비율입니다.</p>
+<div class="scroll"><table aria-label="중의성 해소 점수 (%)"><thead><tr><th scope="col">자료</th><th scope="col">지표</th><th scope="col">dambi</th><th scope="col">Kiwi</th><th scope="col">바른</th><th scope="col">MeCab</th><th scope="col">Komoran</th><th scope="col">Okt</th></tr></thead><tbody><tr><th scope="row">장거리</th><td>정확도</td><td>33.33</td><td>71.79</td><td class="top-score" title="최고 점수">74.36</td><td>53.85</td><td>46.15</td><td>—</td></tr>
+<tr><th scope="row">불규칙 활용</th><td>정확도</td><td>43.95</td><td class="top-score" title="최고 점수">81.53</td><td>73.89</td><td>36.31</td><td>45.22</td><td>—</td></tr>
+<tr><th scope="row">명사</th><td>정확도</td><td>48.30</td><td class="top-score" title="최고 점수">94.89</td><td>74.43</td><td>61.93</td><td>51.70</td><td>52.27</td></tr>
+<tr><th scope="row">동사·형용사</th><td>정확도</td><td>43.48</td><td class="top-score" title="최고 점수">87.68</td><td>68.84</td><td>36.23</td><td>43.48</td><td>—</td></tr>
+</tbody></table></div>
+</details>
+<details><summary>형태소 분석<span>13종 1,408건</span></summary><p>용언은 품사 앞 두 글자, 나머지는 한 글자를 비교합니다. 문장별 F1을 자료별로 평균했습니다.</p>
+<div class="scroll"><table aria-label="형태소 분석 점수 (%)"><thead><tr><th scope="col">자료</th><th scope="col">지표</th><th scope="col">dambi</th><th scope="col">Kiwi</th><th scope="col">바른</th><th scope="col">MeCab</th><th scope="col">Komoran</th><th scope="col">Okt</th><th scope="col">Kiwi 방언</th></tr></thead><tbody><tr><th scope="row">충청</th><td>평균 F1</td><td>49.00</td><td>80.67</td><td>80.44</td><td>64.43</td><td>59.89</td><td>35.07</td><td class="top-score" title="최고 점수">89.44</td></tr>
+<tr><th scope="row">강원</th><td>평균 F1</td><td>42.42</td><td>74.30</td><td>72.24</td><td>57.34</td><td>53.92</td><td>29.25</td><td class="top-score" title="최고 점수">86.35</td></tr>
+<tr><th scope="row">경기</th><td>평균 F1</td><td>61.98</td><td>86.88</td><td>85.30</td><td>66.10</td><td>66.69</td><td>38.70</td><td class="top-score" title="최고 점수">90.87</td></tr>
+<tr><th scope="row">경상</th><td>평균 F1</td><td>48.54</td><td>72.35</td><td>74.78</td><td>60.45</td><td>54.84</td><td>31.87</td><td class="top-score" title="최고 점수">82.66</td></tr>
+<tr><th scope="row">함경</th><td>평균 F1</td><td>30.93</td><td>54.05</td><td>58.85</td><td>44.57</td><td>35.47</td><td>20.28</td><td class="top-score" title="최고 점수">82.45</td></tr>
+<tr><th scope="row">황해</th><td>평균 F1</td><td>42.97</td><td>65.92</td><td>70.36</td><td>51.99</td><td>47.63</td><td>27.60</td><td class="top-score" title="최고 점수">81.95</td></tr>
+<tr><th scope="row">제주</th><td>평균 F1</td><td>37.77</td><td>55.63</td><td>55.77</td><td>46.85</td><td>39.82</td><td>24.50</td><td class="top-score" title="최고 점수">79.67</td></tr>
+<tr><th scope="row">전라</th><td>평균 F1</td><td>46.43</td><td>73.30</td><td>73.38</td><td>60.22</td><td>50.83</td><td>30.40</td><td class="top-score" title="최고 점수">84.45</td></tr>
+<tr><th scope="row">평안</th><td>평균 F1</td><td>37.37</td><td>56.48</td><td>62.81</td><td>47.57</td><td>41.59</td><td>27.36</td><td class="top-score" title="최고 점수">80.66</td></tr>
+<tr><th scope="row">웹</th><td>평균 F1</td><td>56.52</td><td class="top-score" title="최고 점수">86.95</td><td>86.71</td><td>74.73</td><td>79.93</td><td>38.86</td><td>86.85</td></tr>
+<tr><th scope="row">웹 연속 오타</th><td>평균 F1</td><td>41.20</td><td>76.76</td><td>66.34</td><td>56.71</td><td>57.82</td><td>33.37</td><td class="top-score" title="최고 점수">79.18</td></tr>
+<tr><th scope="row">웹 오타</th><td>평균 F1</td><td>44.58</td><td>83.72</td><td>73.11</td><td>63.27</td><td>63.91</td><td>37.18</td><td class="top-score" title="최고 점수">86.20</td></tr>
+<tr><th scope="row">문어</th><td>평균 F1</td><td>80.53</td><td>91.79</td><td class="top-score" title="최고 점수">94.96</td><td>85.53</td><td>91.21</td><td>52.32</td><td>91.79</td></tr>
+<tr><th scope="row">방언 평균</th><td>평균 F1</td><td>44.16</td><td>68.84</td><td>70.44</td><td>55.50</td><td>50.08</td><td>29.45</td><td class="top-score" title="최고 점수">84.28</td></tr>
+<tr><th scope="row">문어·웹·오타 평균</th><td>평균 F1</td><td>55.71</td><td>84.80</td><td>80.28</td><td>70.06</td><td>73.22</td><td>40.43</td><td class="top-score" title="최고 점수">86.01</td></tr>
+<tr><th scope="row">전체 평균</th><td>평균 F1</td><td>47.71</td><td>73.75</td><td>73.47</td><td>59.98</td><td>57.20</td><td>32.83</td><td class="top-score" title="최고 점수">84.81</td></tr>
+</tbody></table></div>
+</details>
+<details><summary>미등록어<span>3종 1,440건</span></summary><p>명사 F1에는 일반 명사가 포함됩니다. 개체명 재현율은 유형이 표시된 이름을 명사로 찾아낸 비율입니다.</p>
+<div class="scroll"><table aria-label="미등록어 점수 (%)"><thead><tr><th scope="col">자료</th><th scope="col">지표</th><th scope="col">dambi</th><th scope="col">Kiwi</th><th scope="col">바른</th><th scope="col">MeCab</th><th scope="col">Komoran</th><th scope="col">Okt</th></tr></thead><tbody><tr><th scope="row">ne_1</th><td>개체명 재현율</td><td>24.42</td><td>59.22</td><td class="top-score" title="최고 점수">62.34</td><td>17.01</td><td>5.06</td><td>26.36</td></tr>
+<tr><th scope="row">ne_1</th><td>정밀도</td><td class="top-score" title="최고 점수">86.15</td><td>81.98</td><td>82.90</td><td>62.54</td><td>57.33</td><td>53.49</td></tr>
+<tr><th scope="row">ne_1</th><td>재현율</td><td>61.85</td><td class="top-score" title="최고 점수">88.85</td><td>88.31</td><td>75.96</td><td>70.99</td><td>72.19</td></tr>
+<tr><th scope="row">ne_1</th><td>F1</td><td>72.01</td><td>85.28</td><td class="top-score" title="최고 점수">85.52</td><td>68.60</td><td>63.43</td><td>61.45</td></tr>
+<tr><th scope="row">ne_1</th><td>문자 정밀도</td><td class="top-score" title="최고 점수">87.58</td><td>82.22</td><td>82.94</td><td>62.53</td><td>58.99</td><td>57.25</td></tr>
+<tr><th scope="row">ne_1</th><td>문자 재현율</td><td>51.62</td><td>80.53</td><td class="top-score" title="최고 점수">81.09</td><td>58.90</td><td>54.83</td><td>59.03</td></tr>
+<tr><th scope="row">ne_1</th><td>문자 F1</td><td>64.96</td><td>81.36</td><td class="top-score" title="최고 점수">82.01</td><td>60.66</td><td>56.83</td><td>58.13</td></tr>
+<tr><th scope="row">ne_2</th><td>개체명 재현율</td><td>25.85</td><td>59.80</td><td class="top-score" title="최고 점수">62.86</td><td>17.01</td><td>4.98</td><td>26.78</td></tr>
+<tr><th scope="row">ne_2</th><td>정밀도</td><td class="top-score" title="최고 점수">87.62</td><td>84.64</td><td>85.47</td><td>67.73</td><td>61.94</td><td>58.68</td></tr>
+<tr><th scope="row">ne_2</th><td>재현율</td><td>66.12</td><td class="top-score" title="최고 점수">89.99</td><td>89.91</td><td>78.33</td><td>72.52</td><td>74.63</td></tr>
+<tr><th scope="row">ne_2</th><td>F1</td><td>75.37</td><td>87.23</td><td class="top-score" title="최고 점수">87.63</td><td>72.65</td><td>66.82</td><td>65.71</td></tr>
+<tr><th scope="row">ne_2</th><td>문자 정밀도</td><td class="top-score" title="최고 점수">87.85</td><td>84.09</td><td>85.00</td><td>67.34</td><td>62.59</td><td>61.07</td></tr>
+<tr><th scope="row">ne_2</th><td>문자 재현율</td><td>56.25</td><td>82.78</td><td class="top-score" title="최고 점수">83.57</td><td>63.05</td><td>57.67</td><td>62.40</td></tr>
+<tr><th scope="row">ne_2</th><td>문자 F1</td><td>68.59</td><td>83.43</td><td class="top-score" title="최고 점수">84.28</td><td>65.13</td><td>60.03</td><td>61.73</td></tr>
+<tr><th scope="row">ne_4</th><td>개체명 재현율</td><td>29.30</td><td>61.41</td><td class="top-score" title="최고 점수">64.03</td><td>16.90</td><td>5.07</td><td>29.04</td></tr>
+<tr><th scope="row">ne_4</th><td>정밀도</td><td class="top-score" title="최고 점수">87.60</td><td>86.41</td><td>86.95</td><td>70.55</td><td>64.82</td><td>60.95</td></tr>
+<tr><th scope="row">ne_4</th><td>재현율</td><td>68.67</td><td class="top-score" title="최고 점수">91.27</td><td>91.13</td><td>80.08</td><td>73.79</td><td>76.66</td></tr>
+<tr><th scope="row">ne_4</th><td>F1</td><td>76.99</td><td>88.77</td><td class="top-score" title="최고 점수">88.99</td><td>75.02</td><td>69.02</td><td>67.91</td></tr>
+<tr><th scope="row">ne_4</th><td>문자 정밀도</td><td class="top-score" title="최고 점수">87.00</td><td>85.51</td><td>86.08</td><td>69.82</td><td>64.97</td><td>62.63</td></tr>
+<tr><th scope="row">ne_4</th><td>문자 재현율</td><td>58.80</td><td>84.12</td><td class="top-score" title="최고 점수">84.66</td><td>65.30</td><td>59.17</td><td>64.52</td></tr>
+<tr><th scope="row">ne_4</th><td>문자 F1</td><td>70.18</td><td>84.81</td><td class="top-score" title="최고 점수">85.36</td><td>67.48</td><td>61.94</td><td>63.56</td></tr>
+</tbody></table></div>
+</details>
+<details><summary>문장 분리<span>8종 1,223문장</span></summary><p>EM은 경계가 정확히 일치한 비율입니다. 정규화 F1은 과분할을 감점합니다. MeCab과 Komoran에는 품사 기반 후처리를 적용했습니다.</p>
+<div class="scroll"><table aria-label="문장 분리 점수 (%)"><thead><tr><th scope="col">자료</th><th scope="col">지표</th><th scope="col">dambi</th><th scope="col">Kiwi</th><th scope="col">바른</th><th scope="col">MeCab</th><th scope="col">Komoran</th><th scope="col">Okt</th><th scope="col">단순 분리</th></tr></thead><tbody><tr><th scope="row">blogs</th><td>EM</td><td class="top-score" title="최고 점수">89.41</td><td>81.76</td><td>34.12</td><td>61.18</td><td>54.12</td><td>53.53</td><td>53.53</td></tr>
+<tr><th scope="row">blogs</th><td>F1</td><td class="top-score" title="최고 점수">96.54</td><td>93.41</td><td>45.85</td><td>79.23</td><td>67.76</td><td>66.85</td><td>66.85</td></tr>
+<tr><th scope="row">blogs</th><td>정규화 F1</td><td class="top-score" title="최고 점수">92.37</td><td>87.16</td><td>45.85</td><td>72.16</td><td>63.11</td><td>62.17</td><td>59.88</td></tr>
+<tr><th scope="row">blogs_ko</th><td>EM</td><td class="top-score" title="최고 점수">86.13</td><td>78.03</td><td>27.75</td><td>49.71</td><td>46.82</td><td>43.64</td><td>43.64</td></tr>
+<tr><th scope="row">blogs_ko</th><td>F1</td><td class="top-score" title="최고 점수">94.44</td><td>90.93</td><td>35.32</td><td>65.70</td><td>57.91</td><td>55.72</td><td>55.72</td></tr>
+<tr><th scope="row">blogs_ko</th><td>정규화 F1</td><td class="top-score" title="최고 점수">90.39</td><td>85.13</td><td>34.78</td><td>63.41</td><td>56.23</td><td>55.06</td><td>52.61</td></tr>
+<tr><th scope="row">etn</th><td>EM</td><td>84.62</td><td class="top-score" title="최고 점수">87.18</td><td>28.21</td><td>46.15</td><td>43.59</td><td>46.15</td><td>46.15</td></tr>
+<tr><th scope="row">etn</th><td>F1</td><td class="top-score" title="최고 점수">94.72</td><td>93.29</td><td>44.52</td><td>61.16</td><td>57.00</td><td>59.86</td><td>59.86</td></tr>
+<tr><th scope="row">etn</th><td>정규화 F1</td><td>87.83</td><td class="top-score" title="최고 점수">93.29</td><td>44.52</td><td>61.16</td><td>57.00</td><td>59.86</td><td>59.86</td></tr>
+<tr><th scope="row">nested</th><td>EM</td><td class="top-score" title="최고 점수">94.51</td><td>79.12</td><td>67.03</td><td>62.64</td><td>67.03</td><td>79.12</td><td>68.13</td></tr>
+<tr><th scope="row">nested</th><td>F1</td><td class="top-score" title="최고 점수">97.77</td><td>91.70</td><td>74.65</td><td>91.16</td><td>93.82</td><td>93.01</td><td>85.44</td></tr>
+<tr><th scope="row">nested</th><td>정규화 F1</td><td class="top-score" title="최고 점수">96.05</td><td>87.96</td><td>74.65</td><td>79.96</td><td>81.74</td><td>83.83</td><td>75.99</td></tr>
+<tr><th scope="row">sample</th><td>EM</td><td>86.05</td><td class="top-score" title="최고 점수">90.70</td><td>13.95</td><td>46.51</td><td>16.28</td><td>37.21</td><td>34.88</td></tr>
+<tr><th scope="row">sample</th><td>F1</td><td>93.68</td><td class="top-score" title="최고 점수">94.19</td><td>24.19</td><td>65.85</td><td>47.69</td><td>55.11</td><td>52.43</td></tr>
+<tr><th scope="row">sample</th><td>정규화 F1</td><td>93.68</td><td class="top-score" title="최고 점수">94.19</td><td>24.19</td><td>65.85</td><td>47.69</td><td>55.11</td><td>52.43</td></tr>
+<tr><th scope="row">tweets</th><td>EM</td><td class="top-score" title="최고 점수">82.58</td><td>75.84</td><td>26.97</td><td>52.81</td><td>42.13</td><td>53.37</td><td>51.12</td></tr>
+<tr><th scope="row">tweets</th><td>F1</td><td class="top-score" title="최고 점수">91.29</td><td>87.99</td><td>39.60</td><td>74.59</td><td>58.92</td><td>69.43</td><td>65.45</td></tr>
+<tr><th scope="row">tweets</th><td>정규화 F1</td><td class="top-score" title="최고 점수">87.75</td><td>83.24</td><td>39.60</td><td>69.05</td><td>57.41</td><td>66.20</td><td>61.81</td></tr>
+<tr><th scope="row">v_ending</th><td>EM</td><td class="top-score" title="최고 점수">80.00</td><td>30.00</td><td>0.00</td><td>26.67</td><td>0.00</td><td>0.00</td><td>0.00</td></tr>
+<tr><th scope="row">v_ending</th><td>F1</td><td class="top-score" title="최고 점수">90.28</td><td>51.05</td><td>11.36</td><td>40.18</td><td>11.36</td><td>11.36</td><td>11.36</td></tr>
+<tr><th scope="row">v_ending</th><td>정규화 F1</td><td class="top-score" title="최고 점수">88.20</td><td>51.05</td><td>11.36</td><td>40.18</td><td>11.36</td><td>11.36</td><td>11.36</td></tr>
+<tr><th scope="row">wikipedia</th><td>EM</td><td>96.01</td><td class="top-score" title="최고 점수">98.47</td><td>46.32</td><td>63.80</td><td>67.48</td><td>65.95</td><td>66.26</td></tr>
+<tr><th scope="row">wikipedia</th><td>F1</td><td>99.53</td><td class="top-score" title="최고 점수">99.60</td><td>57.25</td><td>94.81</td><td>98.01</td><td>76.64</td><td>76.66</td></tr>
+<tr><th scope="row">wikipedia</th><td>정규화 F1</td><td>98.23</td><td class="top-score" title="최고 점수">99.31</td><td>57.25</td><td>93.73</td><td>96.89</td><td>76.35</td><td>76.38</td></tr>
+<tr><th scope="row">전체</th><td>EM</td><td class="top-score" title="최고 점수">89.13</td><td>83.32</td><td>35.24</td><td>55.68</td><td>51.84</td><td>53.80</td><td>52.66</td></tr>
+<tr><th scope="row">전체</th><td>F1</td><td class="top-score" title="최고 점수">95.76</td><td>92.43</td><td>45.49</td><td>77.76</td><td>71.26</td><td>66.64</td><td>65.41</td></tr>
+<tr><th scope="row">전체</th><td>정규화 F1</td><td class="top-score" title="최고 점수">92.77</td><td>88.87</td><td>45.34</td><td>74.20</td><td>68.72</td><td>64.57</td><td>62.25</td></tr>
+</tbody></table></div>
+</details>
+<details><summary>띄어쓰기 교정<span>문어 200건</span></summary><p>공백 오류가 있는 문장과 공백을 전부 제거한 문장에서 띄어쓰기 위치를 비교했습니다.</p>
+<div class="scroll"><table aria-label="띄어쓰기 교정 점수 (%)"><thead><tr><th scope="col">자료</th><th scope="col">지표</th><th scope="col">dambi</th><th scope="col">Kiwi</th></tr></thead><tbody><tr><th scope="row">문어</th><td>기준선</td><td class="top-score" title="최고 점수">53.52</td><td class="top-score" title="최고 점수">53.52</td></tr>
+<tr><th scope="row">문어</th><td>F1</td><td>85.30</td><td class="top-score" title="최고 점수">93.73</td></tr>
+<tr><th scope="row">문어</th><td>공백 제거 F1</td><td>88.26</td><td class="top-score" title="최고 점수">93.89</td></tr>
+</tbody></table></div>
+</details>
+<details><summary>형태소 재결합<span>13종 1,408건</span></summary><p>분석한 형태소로 원문을 얼마나 복원했는지 측정합니다. 단어를 분해하지 않아도 높은 점수가 나올 수 있습니다.</p>
+<div class="scroll"><table aria-label="형태소 재결합 점수 (%)"><thead><tr><th scope="col">자료</th><th scope="col">지표</th><th scope="col">dambi</th><th scope="col">Kiwi</th></tr></thead><tbody><tr><th scope="row">충청</th><td>ChrF1</td><td class="top-score" title="최고 점수">99.49</td><td>99.12</td></tr>
+<tr><th scope="row">충청</th><td>공백 제외 ChrF1</td><td class="top-score" title="최고 점수">99.36</td><td>98.97</td></tr>
+<tr><th scope="row">충청</th><td>기준선</td><td class="top-score" title="최고 점수">87.87</td><td>78.98</td></tr>
+<tr><th scope="row">충청</th><td>공백 제외 기준선</td><td class="top-score" title="최고 점수">94.23</td><td>89.24</td></tr>
+<tr><th scope="row">강원</th><td>ChrF1</td><td class="top-score" title="최고 점수">99.50</td><td>98.86</td></tr>
+<tr><th scope="row">강원</th><td>공백 제외 ChrF1</td><td class="top-score" title="최고 점수">99.45</td><td>98.65</td></tr>
+<tr><th scope="row">강원</th><td>기준선</td><td class="top-score" title="최고 점수">90.07</td><td>80.34</td></tr>
+<tr><th scope="row">강원</th><td>공백 제외 기준선</td><td class="top-score" title="최고 점수">96.11</td><td>90.69</td></tr>
+<tr><th scope="row">경기</th><td>ChrF1</td><td>99.19</td><td class="top-score" title="최고 점수">99.25</td></tr>
+<tr><th scope="row">경기</th><td>공백 제외 ChrF1</td><td>98.97</td><td class="top-score" title="최고 점수">99.04</td></tr>
+<tr><th scope="row">경기</th><td>기준선</td><td class="top-score" title="최고 점수">86.02</td><td>78.79</td></tr>
+<tr><th scope="row">경기</th><td>공백 제외 기준선</td><td class="top-score" title="최고 점수">94.08</td><td>89.28</td></tr>
+<tr><th scope="row">경상</th><td>ChrF1</td><td class="top-score" title="최고 점수">99.47</td><td>99.16</td></tr>
+<tr><th scope="row">경상</th><td>공백 제외 ChrF1</td><td class="top-score" title="최고 점수">99.59</td><td>99.18</td></tr>
+<tr><th scope="row">경상</th><td>기준선</td><td class="top-score" title="최고 점수">87.95</td><td>81.99</td></tr>
+<tr><th scope="row">경상</th><td>공백 제외 기준선</td><td class="top-score" title="최고 점수">95.38</td><td>92.82</td></tr>
+<tr><th scope="row">함경</th><td>ChrF1</td><td class="top-score" title="최고 점수">99.17</td><td>98.46</td></tr>
+<tr><th scope="row">함경</th><td>공백 제외 ChrF1</td><td class="top-score" title="최고 점수">99.68</td><td>98.78</td></tr>
+<tr><th scope="row">함경</th><td>기준선</td><td class="top-score" title="최고 점수">92.73</td><td>84.80</td></tr>
+<tr><th scope="row">함경</th><td>공백 제외 기준선</td><td class="top-score" title="최고 점수">97.74</td><td>93.69</td></tr>
+<tr><th scope="row">황해</th><td>ChrF1</td><td class="top-score" title="최고 점수">99.67</td><td>98.81</td></tr>
+<tr><th scope="row">황해</th><td>공백 제외 ChrF1</td><td class="top-score" title="최고 점수">99.58</td><td>98.50</td></tr>
+<tr><th scope="row">황해</th><td>기준선</td><td class="top-score" title="최고 점수">89.01</td><td>80.51</td></tr>
+<tr><th scope="row">황해</th><td>공백 제외 기준선</td><td class="top-score" title="최고 점수">95.45</td><td>90.69</td></tr>
+<tr><th scope="row">제주</th><td>ChrF1</td><td>98.54</td><td class="top-score" title="최고 점수">98.69</td></tr>
+<tr><th scope="row">제주</th><td>공백 제외 ChrF1</td><td class="top-score" title="최고 점수">99.73</td><td>98.55</td></tr>
+<tr><th scope="row">제주</th><td>기준선</td><td class="top-score" title="최고 점수">89.06</td><td>81.10</td></tr>
+<tr><th scope="row">제주</th><td>공백 제외 기준선</td><td class="top-score" title="최고 점수">95.71</td><td>89.78</td></tr>
+<tr><th scope="row">전라</th><td>ChrF1</td><td class="top-score" title="최고 점수">99.41</td><td>98.89</td></tr>
+<tr><th scope="row">전라</th><td>공백 제외 ChrF1</td><td class="top-score" title="최고 점수">99.51</td><td>98.87</td></tr>
+<tr><th scope="row">전라</th><td>기준선</td><td class="top-score" title="최고 점수">88.97</td><td>80.00</td></tr>
+<tr><th scope="row">전라</th><td>공백 제외 기준선</td><td class="top-score" title="최고 점수">96.25</td><td>90.54</td></tr>
+<tr><th scope="row">평안</th><td>ChrF1</td><td class="top-score" title="최고 점수">99.62</td><td>96.41</td></tr>
+<tr><th scope="row">평안</th><td>공백 제외 ChrF1</td><td class="top-score" title="최고 점수">99.68</td><td>95.66</td></tr>
+<tr><th scope="row">평안</th><td>기준선</td><td class="top-score" title="최고 점수">91.20</td><td>77.24</td></tr>
+<tr><th scope="row">평안</th><td>공백 제외 기준선</td><td class="top-score" title="최고 점수">96.88</td><td>87.80</td></tr>
+<tr><th scope="row">웹</th><td>ChrF1</td><td>98.42</td><td class="top-score" title="최고 점수">99.31</td></tr>
+<tr><th scope="row">웹</th><td>공백 제외 ChrF1</td><td>99.03</td><td class="top-score" title="최고 점수">99.18</td></tr>
+<tr><th scope="row">웹</th><td>기준선</td><td class="top-score" title="최고 점수">87.66</td><td>80.43</td></tr>
+<tr><th scope="row">웹</th><td>공백 제외 기준선</td><td class="top-score" title="최고 점수">95.40</td><td>90.70</td></tr>
+<tr><th scope="row">웹 연속 오타</th><td>ChrF1</td><td class="top-score" title="최고 점수">99.33</td><td>98.78</td></tr>
+<tr><th scope="row">웹 연속 오타</th><td>공백 제외 ChrF1</td><td class="top-score" title="최고 점수">99.56</td><td>98.52</td></tr>
+<tr><th scope="row">웹 연속 오타</th><td>기준선</td><td class="top-score" title="최고 점수">91.20</td><td>78.35</td></tr>
+<tr><th scope="row">웹 연속 오타</th><td>공백 제외 기준선</td><td class="top-score" title="최고 점수">97.86</td><td>88.50</td></tr>
+<tr><th scope="row">웹 오타</th><td>ChrF1</td><td class="top-score" title="최고 점수">99.29</td><td>98.83</td></tr>
+<tr><th scope="row">웹 오타</th><td>공백 제외 ChrF1</td><td class="top-score" title="최고 점수">99.50</td><td>98.60</td></tr>
+<tr><th scope="row">웹 오타</th><td>기준선</td><td class="top-score" title="최고 점수">90.65</td><td>78.36</td></tr>
+<tr><th scope="row">웹 오타</th><td>공백 제외 기준선</td><td class="top-score" title="최고 점수">97.75</td><td>88.83</td></tr>
+<tr><th scope="row">문어</th><td>ChrF1</td><td>98.91</td><td class="top-score" title="최고 점수">99.42</td></tr>
+<tr><th scope="row">문어</th><td>공백 제외 ChrF1</td><td class="top-score" title="최고 점수">99.25</td><td class="top-score" title="최고 점수">99.25</td></tr>
+<tr><th scope="row">문어</th><td>기준선</td><td class="top-score" title="최고 점수">85.58</td><td>82.53</td></tr>
+<tr><th scope="row">문어</th><td>공백 제외 기준선</td><td class="top-score" title="최고 점수">94.24</td><td>92.54</td></tr>
+</tbody></table></div>
+</details>
+</section>
+<!-- benchmark:end -->
     <h2>개발 및 테스트 환경</h2>
     <section class="machine">
         <div><b>CPU</b>13th Gen Intel(R) Core(TM) i9-13900K · 24코어 32스레드</div>
@@ -1772,8 +585,7 @@
         <div><b>실행 환경</b>Microsoft Windows 11 Pro · Python 3.12.16</div>
     </section>
     <h2>형태소 분석 성능 테스트</h2>
-    <div class="run"><span><b>기존 속도·예문 테스트 시작</b><time datetime="2026-12-23T11:29:36+09:00">2026년 12월 23일 11:29:36
-                (한국시간)</time></span><span><b>속도·예문 테스트 소요 시간</b>16.06초</span></div>
+    <div class="run"><span><b>속도·예문 테스트 시작</b><time datetime="2026-12-25T13:08:51+09:00">2026년 12월 25일 13:08:51 (한국시간)</time></span><span><b>속도·예문 테스트 소요 시간</b>339.40초</span></div>
     <section id="speed">
         <b>1,223문장 · 13,495어절</b>
         <div class="charts">
@@ -1807,53 +619,7 @@
                         <th>P99(ms)</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <th scope="row">dambi</th>
-                        <td>0.43</td>
-                        <td>42.22</td>
-                        <td>28,969</td>
-                        <td>319,657</td>
-                        <td>0.1152</td>
-                        <td>0.2547</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">MeCab</th>
-                        <td>0.62</td>
-                        <td>162.95</td>
-                        <td>7,506</td>
-                        <td>82,819</td>
-                        <td>0.3012</td>
-                        <td>0.4793</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Komoran</th>
-                        <td>1,036.13</td>
-                        <td>456.36</td>
-                        <td>2,680</td>
-                        <td>29,571</td>
-                        <td>0.9550</td>
-                        <td>1.6517</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Kiwi</th>
-                        <td>1,355.63</td>
-                        <td>460.88</td>
-                        <td>2,654</td>
-                        <td>29,281</td>
-                        <td>0.8902</td>
-                        <td>1.4224</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Okt</th>
-                        <td>1,416.54</td>
-                        <td>803.69</td>
-                        <td>1,522</td>
-                        <td>16,791</td>
-                        <td>1.7630</td>
-                        <td>3.8039</td>
-                    </tr>
-                </tbody>
+                <tbody><tr><th scope="row">dambi</th><td>0.43</td><td>40.65</td><td>30,090</td><td>332,021</td><td>0.1093</td><td>0.2371</td></tr><tr><th scope="row">MeCab</th><td>0.74</td><td>170.65</td><td>7,167</td><td>79,081</td><td>0.3173</td><td>0.5036</td></tr><tr><th scope="row">Komoran</th><td>912.59</td><td>373.93</td><td>3,271</td><td>36,090</td><td>0.7194</td><td>1.2606</td></tr><tr><th scope="row">Kiwi</th><td>1,274.14</td><td>432.43</td><td>2,828</td><td>31,207</td><td>0.8214</td><td>1.2310</td></tr><tr><th scope="row">Okt</th><td>1,286.73</td><td>795.08</td><td>1,538</td><td>16,973</td><td>1.5878</td><td>3.6380</td></tr><tr><th scope="row">Bareun</th><td>202.86</td><td>193,147.55</td><td>6</td><td>70</td><td>333.9273</td><td>505.4116</td></tr></tbody>
             </table>
         </div>
         <p>각 분석기에 같은 문장을 한 번에 한 문장씩 입력했습니다. 초기화에는 첫 예열을 포함했습니다. dambi는 C++ 내부에서, 나머지는 Python 호출과 결과 변환을 포함해 측정했습니다.</p>
@@ -1887,318 +653,43 @@
             </div>
         </div>
         <div class="scroll">
-            <table>
-                <tr data-group="유형">
-                    <td>유형</td>
-                    <td>문장 수</td>
-                    <td>분석기</td>
-                    <td>형태 F1</td>
-                    <td>형태+공통 품사 F1</td>
-                    <td>명사 F1</td>
-                    <td>고유명사 F1</td>
-                    <td>문장 일치율</td>
-                </tr>
-                <tr data-group="전체">
-                    <td>전체</td>
-                    <td>40</td>
-                    <td>dambi</td>
-                    <td>99.36%</td>
-                    <td>98.93%</td>
-                    <td>100.00%</td>
-                    <td>94.74%</td>
-                    <td>95.00%</td>
-                </tr>
-                <tr data-group="전체">
-                    <td>전체</td>
-                    <td>40</td>
-                    <td>MeCab</td>
-                    <td>82.51%</td>
-                    <td>80.27%</td>
-                    <td>98.46%</td>
-                    <td>100.00%</td>
-                    <td>30.00%</td>
-                </tr>
-                <tr data-group="전체">
-                    <td>전체</td>
-                    <td>40</td>
-                    <td>Kiwi</td>
-                    <td>96.58%</td>
-                    <td>96.58%</td>
-                    <td>100.00%</td>
-                    <td>100.00%</td>
-                    <td>80.00%</td>
-                </tr>
-                <tr data-group="전체">
-                    <td>전체</td>
-                    <td>40</td>
-                    <td>Okt</td>
-                    <td>61.43%</td>
-                    <td>56.02%</td>
-                    <td>85.29%</td>
-                    <td>—</td>
-                    <td>7.50%</td>
-                </tr>
-                <tr data-group="전체">
-                    <td>전체</td>
-                    <td>40</td>
-                    <td>Komoran</td>
-                    <td>95.93%</td>
-                    <td>92.93%</td>
-                    <td>93.85%</td>
-                    <td>72.00%</td>
-                    <td>72.50%</td>
-                </tr>
-                <tr data-group="조사">
-                    <td>조사</td>
-                    <td>8</td>
-                    <td>dambi</td>
-                    <td>100.00%</td>
-                    <td>100.00%</td>
-                    <td>100.00%</td>
-                    <td>—</td>
-                    <td>100.00%</td>
-                </tr>
-                <tr data-group="조사">
-                    <td>조사</td>
-                    <td>8</td>
-                    <td>MeCab</td>
-                    <td>87.50%</td>
-                    <td>87.50%</td>
-                    <td>100.00%</td>
-                    <td>—</td>
-                    <td>50.00%</td>
-                </tr>
-                <tr data-group="조사">
-                    <td>조사</td>
-                    <td>8</td>
-                    <td>Kiwi</td>
-                    <td>96.00%</td>
-                    <td>96.00%</td>
-                    <td>100.00%</td>
-                    <td>—</td>
-                    <td>75.00%</td>
-                </tr>
-                <tr data-group="조사">
-                    <td>조사</td>
-                    <td>8</td>
-                    <td>Okt</td>
-                    <td>71.11%</td>
-                    <td>68.89%</td>
-                    <td>90.91%</td>
-                    <td>—</td>
-                    <td>12.50%</td>
-                </tr>
-                <tr data-group="조사">
-                    <td>조사</td>
-                    <td>8</td>
-                    <td>Komoran</td>
-                    <td>96.97%</td>
-                    <td>96.97%</td>
-                    <td>93.33%</td>
-                    <td>0.00%</td>
-                    <td>87.50%</td>
-                </tr>
-                <tr data-group="고유명사">
-                    <td>고유명사</td>
-                    <td>8</td>
-                    <td>dambi</td>
-                    <td>100.00%</td>
-                    <td>100.00%</td>
-                    <td>100.00%</td>
-                    <td>94.74%</td>
-                    <td>100.00%</td>
-                </tr>
-                <tr data-group="고유명사">
-                    <td>고유명사</td>
-                    <td>8</td>
-                    <td>MeCab</td>
-                    <td>86.36%</td>
-                    <td>86.36%</td>
-                    <td>100.00%</td>
-                    <td>100.00%</td>
-                    <td>50.00%</td>
-                </tr>
-                <tr data-group="고유명사">
-                    <td>고유명사</td>
-                    <td>8</td>
-                    <td>Kiwi</td>
-                    <td>97.83%</td>
-                    <td>97.83%</td>
-                    <td>100.00%</td>
-                    <td>100.00%</td>
-                    <td>87.50%</td>
-                </tr>
-                <tr data-group="고유명사">
-                    <td>고유명사</td>
-                    <td>8</td>
-                    <td>Okt</td>
-                    <td>64.20%</td>
-                    <td>64.20%</td>
-                    <td>90.32%</td>
-                    <td>—</td>
-                    <td>25.00%</td>
-                </tr>
-                <tr data-group="고유명사">
-                    <td>고유명사</td>
-                    <td>8</td>
-                    <td>Komoran</td>
-                    <td>96.77%</td>
-                    <td>92.47%</td>
-                    <td>90.91%</td>
-                    <td>81.82%</td>
-                    <td>75.00%</td>
-                </tr>
-                <tr data-group="용언 활용">
-                    <td>용언 활용</td>
-                    <td>8</td>
-                    <td>dambi</td>
-                    <td>100.00%</td>
-                    <td>100.00%</td>
-                    <td>100.00%</td>
-                    <td>—</td>
-                    <td>100.00%</td>
-                </tr>
-                <tr data-group="용언 활용">
-                    <td>용언 활용</td>
-                    <td>8</td>
-                    <td>MeCab</td>
-                    <td>66.67%</td>
-                    <td>66.67%</td>
-                    <td>100.00%</td>
-                    <td>—</td>
-                    <td>12.50%</td>
-                </tr>
-                <tr data-group="용언 활용">
-                    <td>용언 활용</td>
-                    <td>8</td>
-                    <td>Kiwi</td>
-                    <td>94.87%</td>
-                    <td>94.87%</td>
-                    <td>100.00%</td>
-                    <td>—</td>
-                    <td>75.00%</td>
-                </tr>
-                <tr data-group="용언 활용">
-                    <td>용언 활용</td>
-                    <td>8</td>
-                    <td>Okt</td>
-                    <td>49.23%</td>
-                    <td>49.23%</td>
-                    <td>94.12%</td>
-                    <td>—</td>
-                    <td>0.00%</td>
-                </tr>
-                <tr data-group="용언 활용">
-                    <td>용언 활용</td>
-                    <td>8</td>
-                    <td>Komoran</td>
-                    <td>97.44%</td>
-                    <td>97.44%</td>
-                    <td>100.00%</td>
-                    <td>—</td>
-                    <td>87.50%</td>
-                </tr>
-                <tr data-group="문맥">
-                    <td>문맥</td>
-                    <td>8</td>
-                    <td>dambi</td>
-                    <td>100.00%</td>
-                    <td>100.00%</td>
-                    <td>100.00%</td>
-                    <td>—</td>
-                    <td>100.00%</td>
-                </tr>
-                <tr data-group="문맥">
-                    <td>문맥</td>
-                    <td>8</td>
-                    <td>MeCab</td>
-                    <td>86.05%</td>
-                    <td>81.40%</td>
-                    <td>100.00%</td>
-                    <td>—</td>
-                    <td>37.50%</td>
-                </tr>
-                <tr data-group="문맥">
-                    <td>문맥</td>
-                    <td>8</td>
-                    <td>Kiwi</td>
-                    <td>100.00%</td>
-                    <td>100.00%</td>
-                    <td>100.00%</td>
-                    <td>—</td>
-                    <td>100.00%</td>
-                </tr>
-                <tr data-group="문맥">
-                    <td>문맥</td>
-                    <td>8</td>
-                    <td>Okt</td>
-                    <td>67.50%</td>
-                    <td>47.50%</td>
-                    <td>69.23%</td>
-                    <td>—</td>
-                    <td>0.00%</td>
-                </tr>
-                <tr data-group="문맥">
-                    <td>문맥</td>
-                    <td>8</td>
-                    <td>Komoran</td>
-                    <td>96.63%</td>
-                    <td>89.89%</td>
-                    <td>94.74%</td>
-                    <td>0.00%</td>
-                    <td>62.50%</td>
-                </tr>
-                <tr data-group="실용 문장">
-                    <td>실용 문장</td>
-                    <td>8</td>
-                    <td>dambi</td>
-                    <td>97.25%</td>
-                    <td>95.41%</td>
-                    <td>100.00%</td>
-                    <td>—</td>
-                    <td>75.00%</td>
-                </tr>
-                <tr data-group="실용 문장">
-                    <td>실용 문장</td>
-                    <td>8</td>
-                    <td>MeCab</td>
-                    <td>82.69%</td>
-                    <td>76.92%</td>
-                    <td>93.75%</td>
-                    <td>—</td>
-                    <td>0.00%</td>
-                </tr>
-                <tr data-group="실용 문장">
-                    <td>실용 문장</td>
-                    <td>8</td>
-                    <td>Kiwi</td>
-                    <td>94.44%</td>
-                    <td>94.44%</td>
-                    <td>100.00%</td>
-                    <td>—</td>
-                    <td>62.50%</td>
-                </tr>
-                <tr data-group="실용 문장">
-                    <td>실용 문장</td>
-                    <td>8</td>
-                    <td>Okt</td>
-                    <td>52.75%</td>
-                    <td>48.35%</td>
-                    <td>82.76%</td>
-                    <td>—</td>
-                    <td>0.00%</td>
-                </tr>
-                <tr data-group="실용 문장">
-                    <td>실용 문장</td>
-                    <td>8</td>
-                    <td>Komoran</td>
-                    <td>92.59%</td>
-                    <td>88.89%</td>
-                    <td>93.75%</td>
-                    <td>0.00%</td>
-                    <td>50.00%</td>
-                </tr>
-            </table>
+            <table><tr data-group="유형"><td>유형</td><td>문장 수</td><td>분석기</td><td>형태 F1</td><td>형태+공통 품사 F1</td><td>명사 F1</td><td>고유명사 F1</td><td>문장 일치율</td></tr>
+<tr data-group="전체"><td>전체</td><td>40</td><td>dambi</td><td>99.36%</td><td>98.93%</td><td>100.00%</td><td>94.74%</td><td>95.00%</td></tr>
+<tr data-group="전체"><td>전체</td><td>40</td><td>MeCab</td><td>82.51%</td><td>80.27%</td><td>98.46%</td><td>100.00%</td><td>30.00%</td></tr>
+<tr data-group="전체"><td>전체</td><td>40</td><td>Kiwi</td><td>96.58%</td><td>96.58%</td><td>100.00%</td><td>100.00%</td><td>80.00%</td></tr>
+<tr data-group="전체"><td>전체</td><td>40</td><td>Okt</td><td>61.43%</td><td>56.02%</td><td>85.29%</td><td>—</td><td>7.50%</td></tr>
+<tr data-group="전체"><td>전체</td><td>40</td><td>Komoran</td><td>95.93%</td><td>92.93%</td><td>93.85%</td><td>72.00%</td><td>72.50%</td></tr>
+<tr data-group="전체"><td>전체</td><td>40</td><td>Bareun</td><td>97.44%</td><td>95.73%</td><td>97.71%</td><td>84.21%</td><td>82.50%</td></tr>
+<tr data-group="조사"><td>조사</td><td>8</td><td>dambi</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>—</td><td>100.00%</td></tr>
+<tr data-group="조사"><td>조사</td><td>8</td><td>MeCab</td><td>87.50%</td><td>87.50%</td><td>100.00%</td><td>—</td><td>50.00%</td></tr>
+<tr data-group="조사"><td>조사</td><td>8</td><td>Kiwi</td><td>96.00%</td><td>96.00%</td><td>100.00%</td><td>—</td><td>75.00%</td></tr>
+<tr data-group="조사"><td>조사</td><td>8</td><td>Okt</td><td>71.11%</td><td>68.89%</td><td>90.91%</td><td>—</td><td>12.50%</td></tr>
+<tr data-group="조사"><td>조사</td><td>8</td><td>Komoran</td><td>96.97%</td><td>96.97%</td><td>93.33%</td><td>0.00%</td><td>87.50%</td></tr>
+<tr data-group="조사"><td>조사</td><td>8</td><td>Bareun</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>—</td><td>100.00%</td></tr>
+<tr data-group="고유명사"><td>고유명사</td><td>8</td><td>dambi</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>94.74%</td><td>100.00%</td></tr>
+<tr data-group="고유명사"><td>고유명사</td><td>8</td><td>MeCab</td><td>86.36%</td><td>86.36%</td><td>100.00%</td><td>100.00%</td><td>50.00%</td></tr>
+<tr data-group="고유명사"><td>고유명사</td><td>8</td><td>Kiwi</td><td>97.83%</td><td>97.83%</td><td>100.00%</td><td>100.00%</td><td>87.50%</td></tr>
+<tr data-group="고유명사"><td>고유명사</td><td>8</td><td>Okt</td><td>64.20%</td><td>64.20%</td><td>90.32%</td><td>—</td><td>25.00%</td></tr>
+<tr data-group="고유명사"><td>고유명사</td><td>8</td><td>Komoran</td><td>96.77%</td><td>92.47%</td><td>90.91%</td><td>81.82%</td><td>75.00%</td></tr>
+<tr data-group="고유명사"><td>고유명사</td><td>8</td><td>Bareun</td><td>96.70%</td><td>96.70%</td><td>93.75%</td><td>84.21%</td><td>87.50%</td></tr>
+<tr data-group="용언 활용"><td>용언 활용</td><td>8</td><td>dambi</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>—</td><td>100.00%</td></tr>
+<tr data-group="용언 활용"><td>용언 활용</td><td>8</td><td>MeCab</td><td>66.67%</td><td>66.67%</td><td>100.00%</td><td>—</td><td>12.50%</td></tr>
+<tr data-group="용언 활용"><td>용언 활용</td><td>8</td><td>Kiwi</td><td>94.87%</td><td>94.87%</td><td>100.00%</td><td>—</td><td>75.00%</td></tr>
+<tr data-group="용언 활용"><td>용언 활용</td><td>8</td><td>Okt</td><td>49.23%</td><td>49.23%</td><td>94.12%</td><td>—</td><td>0.00%</td></tr>
+<tr data-group="용언 활용"><td>용언 활용</td><td>8</td><td>Komoran</td><td>97.44%</td><td>97.44%</td><td>100.00%</td><td>—</td><td>87.50%</td></tr>
+<tr data-group="용언 활용"><td>용언 활용</td><td>8</td><td>Bareun</td><td>97.44%</td><td>97.44%</td><td>100.00%</td><td>—</td><td>87.50%</td></tr>
+<tr data-group="문맥"><td>문맥</td><td>8</td><td>dambi</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>—</td><td>100.00%</td></tr>
+<tr data-group="문맥"><td>문맥</td><td>8</td><td>MeCab</td><td>86.05%</td><td>81.40%</td><td>100.00%</td><td>—</td><td>37.50%</td></tr>
+<tr data-group="문맥"><td>문맥</td><td>8</td><td>Kiwi</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>—</td><td>100.00%</td></tr>
+<tr data-group="문맥"><td>문맥</td><td>8</td><td>Okt</td><td>67.50%</td><td>47.50%</td><td>69.23%</td><td>—</td><td>0.00%</td></tr>
+<tr data-group="문맥"><td>문맥</td><td>8</td><td>Komoran</td><td>96.63%</td><td>89.89%</td><td>94.74%</td><td>0.00%</td><td>62.50%</td></tr>
+<tr data-group="문맥"><td>문맥</td><td>8</td><td>Bareun</td><td>97.78%</td><td>91.11%</td><td>100.00%</td><td>—</td><td>62.50%</td></tr>
+<tr data-group="실용 문장"><td>실용 문장</td><td>8</td><td>dambi</td><td>97.25%</td><td>95.41%</td><td>100.00%</td><td>—</td><td>75.00%</td></tr>
+<tr data-group="실용 문장"><td>실용 문장</td><td>8</td><td>MeCab</td><td>82.69%</td><td>76.92%</td><td>93.75%</td><td>—</td><td>0.00%</td></tr>
+<tr data-group="실용 문장"><td>실용 문장</td><td>8</td><td>Kiwi</td><td>94.44%</td><td>94.44%</td><td>100.00%</td><td>—</td><td>62.50%</td></tr>
+<tr data-group="실용 문장"><td>실용 문장</td><td>8</td><td>Okt</td><td>52.75%</td><td>48.35%</td><td>82.76%</td><td>—</td><td>0.00%</td></tr>
+<tr data-group="실용 문장"><td>실용 문장</td><td>8</td><td>Komoran</td><td>92.59%</td><td>88.89%</td><td>93.75%</td><td>0.00%</td><td>50.00%</td></tr>
+<tr data-group="실용 문장"><td>실용 문장</td><td>8</td><td>Bareun</td><td>95.41%</td><td>93.58%</td><td>96.97%</td><td>—</td><td>75.00%</td></tr></table>
         </div>
         <small>개발에 사용한 참조 예문 40개를 기준으로 채점했습니다. 초록색은 각 열의 최고점입니다. Okt는 고유명사를 별도 태그로 구분하지 않습니다.</small>
     </section>

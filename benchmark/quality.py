@@ -47,6 +47,9 @@ def metrics(gold, pred):
 
 
 def analyze(name, lines):
+    if name == "Bareun":
+        import bareun_local
+        return bareun_local.batch_pos(bareun_local.client(), lines)
     if name == "dambi":
         return cpp_rows(lines, 1)[0]
     proc = subprocess.run([sys.executable, "-X", "utf8", __file__, "--worker", name],
@@ -143,12 +146,14 @@ def report(rows, predictions, folder, *, started, timer, export_details=True):
     ])
     if export_details:
         write("details.tsv", detail)
-    for row in summary[:6]:
+    for row in summary[:len(NAMES)+1]:
         print(" | ".join(map(str, row)))
     table = "".join('<tr data-group="'+html.escape(str(r[0]))+'">' +
                     "".join(f"<td>{html.escape(str(v))}</td>" for v in r)+"</tr>" for r in summary)
     options = "".join(f"<option>{html.escape(g)}</option>" for g in ["전체", *groups, "미채점"])
     template = (HERE / "quality.html").read_text(encoding="utf8")
+    if "Bareun" in NAMES:
+        template = template.replace("다섯 분석기","여섯 분석기").replace("Kiwi, Okt, Komoran으로","Kiwi, Okt, Komoran, 바른으로")
     page = template.replace("@COUNT@", str(sum(bool(r[2]) for r in rows)))
     page = page.replace("@START@", stamp).replace("@ELAPSED@", f"{duration:.2f}초")
     page = page.replace("@MACHINE@", machine).replace("@SAMPLE@", sample).replace("@TIMINGS@", timings)

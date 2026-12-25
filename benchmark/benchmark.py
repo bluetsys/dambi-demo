@@ -167,7 +167,14 @@ def main():
     parser.add_argument("datasets", nargs="*", type=Path, help="한 줄에 한 문장, 문서 사이는 빈 줄")
     parser.add_argument("--split", action="store_true", help="별도 문장 분리 평가")
     parser.add_argument("-o", type=Path, help="결과 폴더")
+    parser.add_argument("--bareun", action="store_true", help="Include Bareun on 127.0.0.1:5656")
     args = parser.parse_args()
+    import os
+    if args.bareun:
+        import getpass
+        if not os.getenv("BAREUN_API_KEY"):
+            os.environ["BAREUN_API_KEY"] = getpass.getpass("Bareun API key: ")
+        os.environ["DAMBI_BAREUN"] = "1"
     if args.o is None:
         args.o = HERE / "results" / ("boundaries" if args.split else "morphology")
     paths = args.datasets or sorted(DATA.glob("*.txt"))
@@ -199,6 +206,10 @@ def main():
     run("Okt", lambda s: [str(part.text()) for part in okt.splitSentences(s)] or [s])
     komoran = Komoran(jvmpath=jvm)
     run("Komoran", lambda s: pos_split(s, komoran_tokens(komoran, s)))
+    if os.getenv("DAMBI_BAREUN") == "1":
+        import bareun_local
+        engine = bareun_local.client()
+        run("Bareun", lambda text: [s.text.content for s in bareun_local.tag(engine, text, True).sentences()])
     save(results, args.o, details)
 
 
