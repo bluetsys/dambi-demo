@@ -10,14 +10,51 @@
 |---|---|---|
 | 기본 분석 | `.\dambi.exe "나는 학교에 갔어요."` | 어절별 형태소, 품사, 출처를 표로 표시 |
 | 간략 분석 | `.\dambi.exe --plain "우분투에서"` | 입력과 형태소/품사를 탭으로 구분 |
+| 띄어쓰기 보정 | `.\dambi.exe --space "아버지가방에들어가신다"` | 아버지가 방에 들어가신다 |
+| 보정 후 분석 | `.\dambi.exe --space --plain "아버지가방에들어가신다"` | 보정된 어절별 형태소와 품사 출력 |
 | 여러 문장 분석 | `.\dambi.exe "비가 온다." "우산을 챙겼다."` | 따옴표로 구분한 문장마다 표를 출력 |
 | 연속 입력 | `.\dambi.exe` | 한 줄씩 입력받아 분석 |
 | 문장 분리 | `.\dambi.exe --split "비가 온다. 우산을 챙겼다."` | 문장마다 한 줄씩 출력 |
 | 문서별 문장 분리 | `.\dambi.exe --split-stream "첫 문서입니다." "다음 문서입니다."` | 문서가 끝날 때마다 빈 줄 추가 |
 
-한 번에 한 가지 모드를 선택하세요. 문장을 생략하면 한 줄씩 입력할 수 있습니다. 종료하려면 Ctrl+Z를 누른 뒤 Enter를 누르세요.
+문장을 생략하면 한 줄씩 입력할 수 있습니다. 종료하려면 Ctrl+Z를 누른 뒤 Enter를 누르세요.
 
 [파일 입력과 결과 저장](#파일-입력과-결과-저장) · [사용자 사전](#사용자-사전) · [주요 품사 태그](#주요-품사-태그)
+
+## PowerShell에서 한글 입력하기
+
+Windows PowerShell 5.1에서 파이프 입력이 `????`로 나오면 새 창을 열 때마다 아래 첫 줄로 UTF-8을 설정하세요. 한 문장을 직접 인수로 전달하면 파이프 설정 없이도 실행할 수 있습니다.
+
+```powershell
+$OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+"아버지가방에들어가신다" | .\dambi.exe --space --plain
+"오늘 날씨가 좋네요. 내일도 맑을까요?" | .\dambi.exe --split
+```
+
+## 1만 문장 처리 시간 측정
+
+아래 명령은 예문 네 개를 2,500번 반복한 UTF-8 파일을 만듭니다. 기존 `test_corpus.txt`가 있으면 그대로 사용하며 `output.txt`는 덮어씁니다. 측정에는 파일 읽기, PowerShell 파이프 전송, 프로그램 초기화, 분석 및 결과 저장 시간이 포함됩니다.
+
+```powershell
+$OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+if (-not (Test-Path -LiteralPath .\test_corpus.txt)) {
+    $samples = @(
+        "우분투 서버 환경에서 한국어 형태소 분석기의 처리 속도와 지연 시간을 정밀하게 측정합니다."
+        "신조어와 오탈자가 섞인 비정형 텍스트에서도 일관된 품사 태깅 결과를 유지하는지 확인합니다."
+        "대규모 뉴스 데이터 수집 파이프라인에서는 초당 처리량(Throughput)과 메모리 점유율이 핵심 지표입니다."
+        "제네시스와 그랜저 같은 고유명사 및 복합명사 분리 정확도는 검색 품질에 직접적인 영향을 줍니다."
+    )
+    ($samples * 2500) | Set-Content -LiteralPath .\test_corpus.txt -Encoding UTF8 -ErrorAction Stop
+}
+$time = Measure-Command {
+    Get-Content -LiteralPath .\test_corpus.txt -Encoding UTF8 -ErrorAction Stop |
+        .\dambi.exe --plain |
+        Set-Content -LiteralPath .\output.txt -Encoding UTF8 -ErrorAction Stop
+    if ($LASTEXITCODE -ne 0 -or !(Get-Item -LiteralPath .\output.txt).Length) { throw "분석 실패" }
+}
+$time.TotalSeconds
+Get-Content -LiteralPath .\output.txt -Encoding UTF8 -TotalCount 5
+```
 
 ## 첫 문장 분석하기
 
